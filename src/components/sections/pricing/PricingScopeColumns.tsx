@@ -27,7 +27,7 @@ const DEFAULT_PLANS: Plan[] = [
   {
     title: "Starter Site",
     description: "Essential high-trust digital presence for ambitious local businesses.",
-    price: "$3,500",
+    price: "$695",
     period: "USD / Starting investment",
     specs: [
       { label: "Scope", value: "Up to 5 bespoke pages" },
@@ -40,7 +40,7 @@ const DEFAULT_PLANS: Plan[] = [
   {
     title: "Growth Site",
     description: "Full brand platform with custom interaction systems and automated booking funnels.",
-    price: "$7,500",
+    price: "$1,095",
     period: "USD / Starting investment",
     highlighted: true,
     specs: [
@@ -54,7 +54,7 @@ const DEFAULT_PLANS: Plan[] = [
   {
     title: "Premium Custom Build",
     description: "Uncompromising flagship architecture engineered for market leadership.",
-    price: "$14,000",
+    price: "$1,495",
     period: "USD / Starting investment",
     specs: [
       { label: "Scope", value: "Full custom architecture" },
