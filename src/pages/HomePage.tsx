@@ -9,10 +9,13 @@ import ContactUnderlineForm from "@/components/sections/contact/ContactUnderline
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import KyzyneSculpturalK from "@/components/models/KyzyneSculpturalK";
+import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 
 export default function HomePage() {
   return (
     <>
+      <ParticleDriftStage variant="drift" />
+
       <ModelStage
         model={<KyzyneSculpturalK />}
         fixed={{

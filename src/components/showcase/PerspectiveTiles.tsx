@@ -167,7 +167,7 @@ export default function PerspectiveTiles({
                 onClick={() => onSelect?.(item)}
                 className="group flex w-[min(82vw,24rem)] lg:w-[min(38vw,30rem)] flex-col gap-4 will-change-transform [grid-area:1/1] cursor-pointer"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--border)] bg-[var(--card)]/80 backdrop-blur-md shadow-2xl transition-all duration-300 group-hover:border-[var(--cyan)] group-hover:shadow-[0_0_25px_rgba(34,211,238,0.2)]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/20 bg-black backdrop-blur-md shadow-2xl transition-all duration-300 group-hover:border-white/50 group-hover:shadow-[0_0_25px_rgba(255,255,255,0.15)]">
                   <img
                     src={item.imageSrc}
                     alt={item.imageAlt ?? item.title}
@@ -177,27 +177,27 @@ export default function PerspectiveTiles({
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-[var(--background)] transition-opacity duration-300"
+                    className="absolute inset-0 bg-black transition-opacity duration-300"
                     style={{ opacity: "var(--shade, 0)" }}
                   />
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none z-10">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--cyan)] bg-[var(--background)]/90 px-2.5 py-1 backdrop-blur-md border border-[var(--cyan)]/30">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-white bg-black/90 px-2.5 py-1 backdrop-blur-md border border-white/30">
                       {item.category}
                     </span>
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--coral)] bg-[var(--coral)]/15 px-2 py-0.5 backdrop-blur-md border border-[var(--coral)]/30 rounded-full">
+                    <span className="font-mono text-[9px] uppercase tracking-wider text-white bg-black/80 px-2 py-0.5 backdrop-blur-md border border-white/30 rounded-full">
                       {item.badge ?? "Fictional Concept Build"}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center text-center gap-1.5 opacity-40 transition-opacity duration-500 group-aria-[hidden=false]:opacity-100">
-                  <h3 className="font-heading text-[length:var(--text-h3)] leading-none text-foreground font-medium tracking-tight">
+                <div className="flex flex-col items-center text-center gap-1.5 opacity-60 transition-opacity duration-500 group-aria-[hidden=false]:opacity-100">
+                  <h3 className="font-heading text-[length:var(--text-h3)] leading-none text-white font-medium tracking-tight">
                     {item.title}
                   </h3>
-                  <p className="font-sans text-xs text-muted-foreground max-w-[90%] truncate">
+                  <p className="font-sans text-xs text-white/90 max-w-[90%] truncate">
                     {item.tagline}
                   </p>
-                  <span className="mt-1 font-mono text-[11px] uppercase tracking-wider text-[var(--cyan)] flex items-center gap-1 group-hover:underline">
+                  <span className="mt-1 font-mono text-[11px] uppercase tracking-wider text-white flex items-center gap-1 group-hover:underline">
                     Explore Breakdown <span className="transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </div>
@@ -212,22 +212,22 @@ export default function PerspectiveTiles({
             type="button"
             aria-label="Previous photo"
             onClick={() => goRef.current(-1)}
-            className="group/ctrl cursor-pointer rounded-full p-3.5 bg-[var(--card)]/90 border border-[var(--border)] text-foreground hover:border-[var(--cyan)] hover:bg-[var(--primary)]/20 transition-all duration-300 shadow-lg active:scale-95"
+            className="group/ctrl cursor-pointer rounded-full p-3.5 bg-black border border-white/20 text-white hover:border-white hover:bg-white/10 transition-all duration-300 shadow-lg active:scale-95"
           >
             <svg viewBox="0 0 24 24" fill="none" className="size-5 transition-transform group-hover/ctrl:-translate-x-1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
           </button>
 
-          <div className="font-mono text-xs text-muted-foreground uppercase tracking-widest px-3 py-1.5 border border-[var(--border)] bg-[var(--card)]/50 rounded-full">
-            <span className="text-[var(--cyan)] font-bold">{String(active + 1).padStart(2, "0")}</span> / {String(items.length).padStart(2, "0")}
+          <div className="font-mono text-xs text-white uppercase tracking-widest px-3 py-1.5 border border-white/20 bg-black rounded-full">
+            <span className="text-white font-bold">{String(active + 1).padStart(2, "0")}</span> / {String(items.length).padStart(2, "0")}
           </div>
 
           <button
             type="button"
             aria-label="Next photo"
             onClick={() => goRef.current(1)}
-            className="group/ctrl cursor-pointer rounded-full p-3.5 bg-[var(--card)]/90 border border-[var(--border)] text-foreground hover:border-[var(--cyan)] hover:bg-[var(--primary)]/20 transition-all duration-300 shadow-lg active:scale-95"
+            className="group/ctrl cursor-pointer rounded-full p-3.5 bg-black border border-white/20 text-white hover:border-white hover:bg-white/10 transition-all duration-300 shadow-lg active:scale-95"
           >
             <svg viewBox="0 0 24 24" fill="none" className="size-5 transition-transform group-hover/ctrl:translate-x-1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7" />
