@@ -85,7 +85,7 @@ const RollLink = ({ button }: { button: Button }) => (
 );
 
 const CtaFloatingScreens = ({
-  tag = "11 / Next chapter",
+  tag = "NEXT CHAPTER",
   title = "Have an idea? Let's give it shape.",
   word = "Shape",
   primaryButton = { text: "Start a project", href: "#contact" },

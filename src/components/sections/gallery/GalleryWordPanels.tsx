@@ -69,7 +69,7 @@ const DEFAULT_ITEMS: CaseStudy[] = [
 ];
 
 export default function GalleryWordPanels({
-  label = "01 / FLAGSHIP WORK",
+  label = "FLAGSHIP WORK",
   title = "Case Studies built to earn trust.",
   items = DEFAULT_ITEMS,
   ariaLabel,

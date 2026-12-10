@@ -38,21 +38,21 @@ export default function HomePage() {
 
       <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
         <GalleryWordPanels
-          label="01 / FLAGSHIP WORK"
+          label="FLAGSHIP WORK"
           title="Case Studies built to earn trust."
         />
       </div>
 
       <div id="about" data-webild-section="AboutStatementBand" data-webild-section-id="AboutStatementBand-1" data-section="about" className="relative z-[45]">
         <AboutStatementBand
-          tag="02 / FOUNDER-LED STUDIO"
+          tag="FOUNDER-LED STUDIO"
           title="Direct collaboration with founder Jakai Flagg. Zero agency layers."
           description="Based in South Florida and serving ambitious local businesses nationwide. We engineer high-converting digital flagships that turn passive visitors into loyal clients."
           button={{
             text: "Our process",
             href: "#process"
           }}
-          visionTag="03 / CORE PHILOSOPHY"
+          visionTag="CORE PHILOSOPHY"
           items={[
             { title: "PRECISION" },
             { title: "PRESENCE" },
@@ -71,7 +71,7 @@ export default function HomePage() {
 
       <div id="services" data-webild-section="PricingScopeColumns" data-webild-section-id="PricingScopeColumns-1" data-section="services" className="relative z-[45]">
         <PricingScopeColumns
-          tag="04B / TIERED INVESTMENT SCOPE"
+          tag="TIERED INVESTMENT SCOPE"
           title="Transparent scope. Direct investment."
           description="No bloated agency retainers. Every build includes direct founder engineering, responsive optimization, and clean code delivery."
         />
@@ -79,7 +79,7 @@ export default function HomePage() {
 
       <div id="process" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="process" className="relative z-[45]">
         <ProcessBentoPanels
-          tag="05 / THE FOUR-STEP METHODOLOGY"
+          tag="THE FOUR-STEP METHODOLOGY"
           title="Our Process."
           description="A deliberate, founder-guided journey from strategy to live digital flagship."
         />
@@ -87,7 +87,7 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" className="relative z-[45]">
         <FaqHairlineIndex
-          tag="07 / FREQUENTLY ASKED QUESTIONS"
+          tag="FREQUENTLY ASKED QUESTIONS"
           title="Clear answers before kickoff."
         />
       </div>
