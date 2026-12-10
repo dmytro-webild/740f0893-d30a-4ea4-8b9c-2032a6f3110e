@@ -104,12 +104,14 @@ const ProcessBentoPanels = ({
               whileInView={{ clipPath: "" }}
               viewport={{ once: true, margin: "" }}
               transition={{ duration: kit.slow, ease: kit.ease, delay: i * 0.08 }}
-              className={cn("flex min-h-[15rem] flex-col justify-between gap-[2rem] p-[1.75rem] lg:min-h-[19rem]", i === 0 ? "bg-accent text-accent-foreground" : "kit-card")}
+              className={cn(
+                "flex min-h-[15rem] flex-col justify-between gap-[2rem] p-[1.75rem] lg:min-h-[19rem] kit-card rounded-[var(--radius-card)] custom-cursor-on-hover bg-black text-white border border-white/10 shadow-xl transition-colors hover:border-white/30"
+              )}
             >
-              <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">{`${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}</p>
+              <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-white/60">{`${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}</p>
               <div className="flex flex-col gap-[0.75rem]">
-                <h3 className="font-heading text-balance text-[length:var(--text-h3)] leading-[1.02] [overflow-wrap:anywhere]">{item.title}</h3>
-                {item.description && <p className="max-w-[26rem] text-[length:var(--text-body)] leading-[1.5] opacity-90">{item.description}</p>}
+                <h3 className="font-heading text-balance text-[length:var(--text-h3)] leading-[1.02] [overflow-wrap:anywhere] text-white">{item.title}</h3>
+                {item.description && <p className="max-w-[26rem] text-[length:var(--text-body)] leading-[1.5] text-white/80">{item.description}</p>}
               </div>
             </motion.li>
           ))}
