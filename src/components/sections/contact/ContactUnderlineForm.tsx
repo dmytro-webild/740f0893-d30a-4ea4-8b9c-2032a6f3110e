@@ -26,7 +26,7 @@ type ContactUnderlineFormProps = {
 };
 
 const DEFAULT_FIELDS: Field[] = [
-  { name: "name", label: "Full Name", placeholder: "Jakai Flagg", required: true },
+  { name: "name", label: "Full Name", placeholder: "Enter your name here", required: true },
   { name: "email", label: "Email Address", type: "email", placeholder: "", required: true },
   { name: "business", label: "Business / Brand Name", placeholder: "Your company or local business", required: false },
   {
