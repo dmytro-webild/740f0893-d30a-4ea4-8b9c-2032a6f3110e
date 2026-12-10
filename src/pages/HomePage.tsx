@@ -65,7 +65,7 @@ export default function HomePage() {
 
       <div id="services-list" data-webild-section="ServicesGhostList" data-webild-section-id="ServicesGhostList-1" data-section="services-list" className="relative z-[45]">
         <ServicesGhostList
-          tag="04 / STUDIO SERVICES & SCOPE"
+          tag="STUDIO SERVICES & SCOPE"
         />
       </div>
 

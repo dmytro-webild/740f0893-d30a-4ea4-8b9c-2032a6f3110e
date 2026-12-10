@@ -40,7 +40,7 @@ const DEFAULT_SERVICES: Service[] = [
 ];
 
 export default function ServicesGhostList({
-  tag = "04 / STUDIO SERVICES & SCOPE",
+  tag = "STUDIO SERVICES & SCOPE",
   items = DEFAULT_SERVICES,
   description = "Every build is directly engineered by founder Jakai Flagg with responsive optimization and clean code delivery.",
   ariaLabel,
