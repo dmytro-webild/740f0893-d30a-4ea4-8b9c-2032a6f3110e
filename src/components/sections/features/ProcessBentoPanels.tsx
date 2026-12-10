@@ -6,29 +6,41 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Principle = { title: string; description?: string };
+type Step = { title: string; description?: string };
 
 type ProcessBentoPanelsProps = {
   tag?: string;
   title?: string;
   description?: string;
-  items?: Principle[];
+  items?: Step[];
   ariaLabel?: string;
   className?: string;
 };
 
-const defaultItems: Principle[] = [
-  { title: "Listen first", description: "We start with your goals, your customers and what is not working yet." },
-  { title: "Keep it clear", description: "One idea at a time, said simply, so people understand you fast." },
-  { title: "Build to last", description: "Work that holds up as you grow, and that your team can run on its own." },
-  { title: "Stay close", description: "A small team, regular check-ins and one person who owns the timeline." },
+const DEFAULT_STEPS: Step[] = [
+  {
+    title: "Discover",
+    description: "Uncovering your business positioning, audience expectations, conversion friction points, and technical scope.",
+  },
+  {
+    title: "Shape",
+    description: "Designing asymmetrical layout grids, spatial typography systems, and high-contrast editorial brand direction.",
+  },
+  {
+    title: "Build & Refine",
+    description: "Developing clean, high-performance TypeScript code, interactive motion physics, and custom 3D web stages.",
+  },
+  {
+    title: "Launch & Handover",
+    description: "Exhaustive QA, speed optimization, domain configuration, analytics routing, and direct founder handover.",
+  },
 ];
 
 const ProcessBentoPanels = ({
-  tag = "03 / Our approach",
-  title = "How we work.",
-  description = "A few simple principles behind every project.",
-  items = defaultItems,
+  tag = "05 / THE FOUR-STEP METHODOLOGY",
+  title = "Our Process.",
+  description = "A deliberate, founder-guided journey from strategy to live digital flagship.",
+  items = DEFAULT_STEPS,
   ariaLabel,
   className,
 }: ProcessBentoPanelsProps) => {
@@ -43,17 +55,17 @@ const ProcessBentoPanels = ({
         {tag && (
           <motion.p
             initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
-            whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+            whileInView={{ clipPath: "" }}
             viewport={{ once: true }}
             transition={{ duration: labelSteps * 0.02, ease: (t: number) => Math.ceil(t * labelSteps) / labelSteps }}
-            className="self-start whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5]"
+            className="self-start whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-accent"
           >
             {tag}
           </motion.p>
         )}
 
         <div className="mt-[1.75rem] flex flex-col gap-[1.5rem] lg:mt-[2.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[5rem]">
-          <h2 className="min-w-0 text-balance text-[length:var(--text-h2)] [overflow-wrap:anywhere]">
+          <h2 className="min-w-0 font-heading text-balance text-[length:var(--text-h2)] [overflow-wrap:anywhere]">
             {words.map((word, i) => (
               <Fragment key={i}>
                 <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
@@ -77,7 +89,7 @@ const ProcessBentoPanels = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-              className="max-w-[18rem] shrink-0 text-balance text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.045em]"
+              className="max-w-[18rem] shrink-0 text-balance text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground"
             >
               {description}
             </motion.p>
@@ -89,15 +101,15 @@ const ProcessBentoPanels = ({
             <motion.li
               key={i}
               initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
-              whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-              viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+              whileInView={{ clipPath: "" }}
+              viewport={{ once: true, margin: "" }}
               transition={{ duration: kit.slow, ease: kit.ease, delay: i * 0.08 }}
               className={cn("flex min-h-[15rem] flex-col justify-between gap-[2rem] p-[1.75rem] lg:min-h-[19rem]", i === 0 ? "bg-accent text-accent-foreground" : "kit-card")}
             >
-              <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5]">{`${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}</p>
+              <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">{`${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}</p>
               <div className="flex flex-col gap-[0.75rem]">
-                <h3 className="text-balance text-[length:var(--text-h3)] leading-[1.02] [overflow-wrap:anywhere]">{item.title}</h3>
-                {item.description && <p className="max-w-[26rem] text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] opacity-80">{item.description}</p>}
+                <h3 className="font-heading text-balance text-[length:var(--text-h3)] leading-[1.02] [overflow-wrap:anywhere]">{item.title}</h3>
+                {item.description && <p className="max-w-[26rem] text-[length:var(--text-body)] leading-[1.5] opacity-90">{item.description}</p>}
               </div>
             </motion.li>
           ))}

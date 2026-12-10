@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
@@ -27,29 +27,30 @@
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
   --muted: #14181e;
-  --muted-foreground: #a29f99;
-  --accent: var(--background-accent);
-  --accent-foreground: #484742;
+  --muted-foreground: #9da3af;
+  --accent: #cbb68a;
+  --accent-foreground: #090b0e;
+  --cyan: #83e7f2;
   --deep: #14181e;
   --deep-foreground: #f3f0e9;
   --destructive: #e5484d;
   --destructive-foreground: #161616;
-  --border: #35383c;
-  --input: #474a4e;
+  --border: #262b34;
+  --input: #1f242c;
   --ring: var(--primary-cta);
-  --tint-1: #7b4d00;
-  --tint-2: #5f3e00;
-  --tint-3: #432f00;
-  --glow: var(--accent);
-  --glass: var(--background);
+  --tint-1: #cbb68a;
+  --tint-2: #83e7f2;
+  --tint-3: #14181e;
+  --glow: var(--primary-cta);
+  --glass: rgba(20, 24, 30, 0.7);
   --accent-glass: color-mix(in srgb, var(--accent) 70%, transparent);
   --model-tone: dark;
 
-  --font-heading: "Syne", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
   --font-label: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --heading-weight: 400;
-  --heading-tracking: -0.045em;
+  --heading-weight: 500;
+  --heading-tracking: -0.04em;
   --heading-leading: 1;
   --text-display: clamp(3.625rem, 1.9071rem + 7.048vw, 8.25rem);
   --text-h1: clamp(2.9375rem, 1.8rem + 4.667vw, 6rem);
@@ -59,7 +60,7 @@
   --text-body: 1rem;
   --text-small: 0.8125rem;
   --text-label: 0.75rem;
-  --label-tracking: 0.02em;
+  --label-tracking: 0.04em;
   --label-case: uppercase;
 
   --gutter: clamp(0.75rem, 0.4714rem + 1.143vw, 1.5rem);
@@ -130,14 +131,14 @@
     margin: 0;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-weight: 400;
     letter-spacing: -0.01em;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Syne", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Space Grotesk", sans-serif;
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);

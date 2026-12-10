@@ -55,12 +55,12 @@ const RollLink = ({ text, href, show, delay }: Button & { show: boolean; delay: 
 };
 
 const HeroShapeSplit = ({
-  tag = "00 / Intro",
-  title = "Brands people remember.",
-  description = "Identity, websites and digital products for founders with something to say.",
-  primaryButton = { text: "Start a project", href: "#contact" },
-  secondaryButton = { text: "See our work", href: "#gallery" },
-  scrollLabel = "Scroll to discover",
+  tag = "KYZYNE STUDIO — SOUTH FLORIDA",
+  title = "Make your business impossible to ignore.",
+  description = "Custom websites built to earn trust and turn interest into inquiries.",
+  primaryButton = { text: "Book a Free Call", href: "#contact" },
+  secondaryButton = { text: "Explore Work", href: "#gallery" },
+  scrollLabel = "Scroll to explore",
   introDelay = 0,
   ariaLabel,
   className,
@@ -90,7 +90,7 @@ const HeroShapeSplit = ({
       <div className="relative min-h-svh overflow-hidden">
         <div className="relative mx-auto flex min-h-svh w-[var(--container)] flex-col pb-[clamp(4rem,12svh,7rem)] pt-[clamp(6.5rem,15svh,10rem)] lg:pt-[clamp(7rem,17svh,10rem)]">
           <div className="relative z-10 flex flex-col items-start lg:w-1/2 lg:pr-[var(--gap)]">
-            <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
+            <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-accent">
               <p className="sr-only">{tag}</p>
               <div aria-hidden="true" className="flex whitespace-nowrap">
                 {tagChars.map((char, i) => (
@@ -109,7 +109,7 @@ const HeroShapeSplit = ({
 
             <h1
               aria-label={title}
-              className="mt-[1.75rem] text-balance text-[length:calc(var(--text-h1)*0.85)] leading-[1] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
+              className="mt-[1.75rem] text-balance font-heading text-[length:calc(var(--text-h1)*0.85)] leading-[1] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
             >
               {words.map((word, i) => (
                 <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
@@ -129,7 +129,7 @@ const HeroShapeSplit = ({
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={go ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: slow, ease, delay: 0.12 }}
-                className="mt-[1.25rem] max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] lg:mt-[1.5rem]"
+                className="mt-[1.25rem] max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] text-muted-foreground lg:mt-[1.5rem]"
               >
                 {description}
               </motion.p>

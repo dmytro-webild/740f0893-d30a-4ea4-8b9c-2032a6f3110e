@@ -18,18 +18,20 @@ type NavbarMenuPillProps = {
 
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
+const DEFAULT_NAV: NavItem[] = [
+  { name: "Work", href: "#gallery" },
+  { name: "Approach", href: "#about" },
+  { name: "Services", href: "#services" },
+  { name: "Process", href: "#process" },
+  { name: "Contact", href: "#contact" },
+];
+
 const NavbarMenuPill = ({
-  brand = "Ostra",
+  brand = "KYZYNE",
   logoSrc,
-  mark,
-  navItems = [
-    { name: "Studio", href: "#about" },
-    { name: "Work", href: "#gallery" },
-    { name: "Services", href: "#services" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Contact", href: "#contact" },
-  ],
-  contact = { text: "hello@ostra.studio", href: "mailto:hello@ostra.studio" },
+  mark = "★",
+  navItems = DEFAULT_NAV,
+  contact = { text: "Kyzyne.studio@gmail.com", href: "mailto:Kyzyne.studio@gmail.com" },
   menuText = "Menu",
   closeText = "Close",
 }: NavbarMenuPillProps) => {
@@ -61,34 +63,53 @@ const NavbarMenuPill = ({
             <img src={logoSrc} alt="" loading="eager" decoding="async" className="size-[1.125rem] object-contain" />
           ) : (
             <svg aria-hidden="true" viewBox="0 0 18 18" className="size-[1.125rem] shrink-0 fill-current">
-              <path d="M0 9a9 9 0 0 1 9-9v5.5A3.5 3.5 0 0 0 5.5 9Z" />
-              <path d="M9 0a9 9 0 0 1 9 9h-5.5A3.5 3.5 0 0 0 9 5.5Z" opacity="0.55" />
-              <path d="M18 9a9 9 0 0 1-9 9v-5.5A3.5 3.5 0 0 0 12.5 9Z" />
-              <path d="M9 18a9 9 0 0 1-9-9h5.5A3.5 3.5 0 0 0 9 12.5Z" opacity="0.55" />
+              <path d="M 2 2 L 6 2 L 6 16 L 2 16 Z" />
+              <path d="M 6 9 L 14 2 L 17 4 L 9 10 Z" opacity="0.85" />
+              <path d="M 9 10 L 17 16 L 14 16 L 6 11 Z" opacity="0.85" />
             </svg>
           )}
-          <div className="flex items-start">
-            <p className="truncate text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em]">{brand}</p>
-            {mark && <p className="text-[length:var(--text-label)] leading-none text-accent">{mark}</p>}
+          <div className="flex items-start gap-[0.25rem]">
+            <p className="truncate font-heading text-[length:var(--text-body)] font-bold uppercase leading-[1.5] tracking-[-0.025em]">{brand}</p>
+            {mark && <p className="font-mono text-[length:var(--text-label)] leading-none text-accent">{mark}</p>}
           </div>
         </a>
 
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-label={open ? closeText : menuText}
-          onClick={() => setOpen((value) => !value)}
-          className="flex h-[2.75rem] shrink-0 items-center justify-center gap-[0.5625rem] rounded-full border border-foreground px-[1.0625rem] transition-colors duration-300 hover:bg-foreground hover:text-background"
-        >
-          <div aria-hidden="true" className="grid font-mono text-[length:var(--text-label)] uppercase leading-none">
-            <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}>{menuText}</p>
-            <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}>{closeText}</p>
-          </div>
-          <div aria-hidden="true" className="relative h-[0.5rem] w-[1.125rem]">
-            <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 rotate-45" : "top-0"}`} />
-            <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -rotate-45" : "bottom-0"}`} />
-          </div>
-        </button>
+        {/* Desktop Links */}
+        <div className="hidden lg:flex items-center gap-[2rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.2] tracking-[var(--label-tracking)] text-muted-foreground">
+          {navItems.map((item) => (
+            <a key={item.name} href={item.href} className="transition-colors duration-300 hover:text-foreground">
+              {item.name}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-[0.75rem]">
+          {contact && (
+            <a
+              href={contact.href}
+              className="hidden sm:inline-flex btn-secondary !min-h-[2.25rem] !px-[1rem] !py-[0.35rem]"
+            >
+              <span className="btn-label">{contact.text}</span>
+            </a>
+          )}
+
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label={open ? closeText : menuText}
+            onClick={() => setOpen((value) => !value)}
+            className="flex h-[2.75rem] shrink-0 items-center justify-center gap-[0.5625rem] rounded-full border border-foreground px-[1.0625rem] transition-colors duration-300 hover:bg-foreground hover:text-background lg:hidden"
+          >
+            <div aria-hidden="true" className="grid font-mono text-[length:var(--text-label)] uppercase leading-none">
+              <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}>{menuText}</p>
+              <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}>{closeText}</p>
+            </div>
+            <div aria-hidden="true" className="relative h-[0.5rem] w-[1.125rem]">
+              <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 rotate-45" : "top-0"}`} />
+              <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -rotate-45" : "bottom-0"}`} />
+            </div>
+          </button>
+        </div>
       </motion.nav>
 
       <AnimatePresence>
@@ -115,7 +136,7 @@ const NavbarMenuPill = ({
                         initial={reduce ? false : { y: "110%" }}
                         animate={{ y: "0%" }}
                         transition={{ duration: 1, ease: EXPO_OUT, delay: 0.2 + i * 0.06 }}
-                        className="text-[length:var(--text-h2)] leading-none tracking-[-0.045em] [overflow-wrap:anywhere] transition-colors duration-300 group-hover:text-accent"
+                        className="font-heading text-[length:var(--text-h2)] leading-none tracking-[-0.045em] [overflow-wrap:anywhere] transition-colors duration-300 group-hover:text-accent"
                       >
                         {item.name}
                       </motion.p>
