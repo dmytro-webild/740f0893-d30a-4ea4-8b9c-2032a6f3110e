@@ -157,7 +157,7 @@ export default function PricingScopeColumns({
                   <p className="shrink-0 whitespace-nowrap font-mono text-[length:var(--text-label)] text-muted-foreground">{`[ ${pad(index + 1)} ]`}</p>
                 </div>
                 {item.badge && (
-                  <span className="self-start rounded-full border border-foreground/30 bg-foreground/10 px-2.5 py-0.5 font-mono text-[length:var(--text-label)] tracking-wider text-foreground">
+                  <span className="self-start rounded-full border border-white bg-white px-2.5 py-0.5 font-mono text-[length:var(--text-label)] font-semibold tracking-wider text-black">
                     {item.badge}
                   </span>
                 )}
