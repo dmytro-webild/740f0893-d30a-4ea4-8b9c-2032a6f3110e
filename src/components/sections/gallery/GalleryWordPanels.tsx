@@ -5,6 +5,8 @@ import { twMerge } from "tailwind-merge";
 import HorizontalScrollSection from "@/components/animation/HorizontalScrollSection";
 import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
 import { useKitMotion, type KitMotion } from "@/components/kit/kitMotion";
+import SwingPosterCarousel, { type SwingPosterItem } from "@/components/showcase/SwingPosterCarousel";
+import LiquidGlassCarousel, { type LiquidGlassItem } from "@/components/sliders/LiquidGlassCarousel";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -253,8 +255,32 @@ export default function GalleryWordPanels({
   const x = useMotionValue(0);
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
 
+  // Grooming and Athletic items prioritized for Swing Poster Carousel
+  const groomingAndAthleticItems = items.filter(
+    (item) => item.category.toLowerCase().includes("grooming") || item.category.toLowerCase().includes("fitness") || item.category.toLowerCase().includes("athletic")
+  );
+  const swingItems: SwingPosterItem[] = (groomingAndAthleticItems.length > 0 ? groomingAndAthleticItems : items).concat(
+    items.filter((item) => !groomingAndAthleticItems.includes(item))
+  );
+
+  const liquidItems: LiquidGlassItem[] = items.map((item) => ({
+    image: item.imageSrc,
+    title: item.title,
+    subtitle: item.tagline,
+    category: item.category,
+    alt: item.imageAlt ?? item.title,
+    badge: item.badge,
+    impactMetric: item.impactMetric,
+  }));
+
+  const handleLiquidGlassSelect = (liquidItem: LiquidGlassItem) => {
+    const match = items.find((i) => i.title === liquidItem.title);
+    if (match) setSelectedCase(match);
+  };
+
   return (
-    <section aria-label={ariaLabel ?? "Selected work"} className={cn("relative overflow-x-clip text-foreground", className)}>
+    <section aria-label={ariaLabel ?? "Selected work"} className={cn("relative overflow-x-clip text-foreground space-y-16 lg:space-y-24", className)}>
+      {/* 1. Original Flagship Horizontal Panels */}
       <HorizontalScrollSection
         compact
         progress={false}
@@ -268,6 +294,28 @@ export default function GalleryWordPanels({
           <Panel key={index} item={item} index={index} total={items.length} x={x} kit={kit} reduce={reduce} onSelect={setSelectedCase} />
         ))}
       </HorizontalScrollSection>
+
+      {/* 2. Swing Poster Carousel (Highlighting Grooming and Athletic Case Studies) */}
+      <div className="pt-8 border-t border-border/40">
+        <SwingPosterCarousel
+          items={swingItems}
+          label="01A / GROOMING & ATHLETIC CASE STUDIES"
+          title="Swing Poster Showcase"
+          ariaLabel="Grooming and Athletic Case Studies Swing Carousel"
+          onSelect={(item) => setSelectedCase(item as CaseStudy)}
+        />
+      </div>
+
+      {/* 3. Liquid Glass Lens Carousel */}
+      <div className="pt-8 border-t border-border/40">
+        <LiquidGlassCarousel
+          items={liquidItems}
+          label="01B / LIQUID GLASS INTERACTIVE GALLERY"
+          title="Liquid Glass Case Study Lens"
+          description="Photos bend through a precision liquid glass lens as visitors drag."
+          onSelect={handleLiquidGlassSelect}
+        />
+      </div>
 
       {/* Expandable Case Study Modal */}
       <AnimatePresence>
