@@ -13,12 +13,24 @@ type Plan = {
   highlighted?: boolean;
 };
 
+type CarePlan = {
+  title: string;
+  price: string;
+  period?: string;
+  description: string;
+  features?: string[];
+};
+
 type PricingScopeColumnsProps = {
   tag?: string;
   title?: string;
   description?: string;
   items?: Plan[];
   paymentTerms?: string;
+  carePlansTag?: string;
+  carePlansTitle?: string;
+  carePlans?: CarePlan[];
+  careNotes?: string;
   hostingTerms?: string;
   ariaLabel?: string;
   className?: string;
@@ -73,13 +85,44 @@ const DEFAULT_PLANS: Plan[] = [
   },
 ];
 
+const DEFAULT_CARE_PLANS: CarePlan[] = [
+  {
+    title: "Care",
+    price: "$59",
+    period: "/month",
+    description: "Managed hosting, HTTPS, uptime monitoring, and up to 15 minutes of small edits per month.",
+    features: [
+      "Managed hosting & HTTPS",
+      "Uptime monitoring",
+      "Up to 15 minutes small edits/mo",
+    ],
+  },
+  {
+    title: "Care Plus",
+    price: "$99",
+    period: "/month",
+    description: "Everything in Care, with 30 minutes total for small edits each month and a monthly test to make sure quote requests reach your inbox.",
+    features: [
+      "Everything in Care",
+      "30 minutes total small edits/mo",
+      "Monthly quote request inbox test",
+    ],
+  },
+];
+
+const DEFAULT_CARE_NOTES = "Both plans are month-to-month. You own your domain. Unused edit time doesn’t roll over. New pages, redesigns, and domain renewals are separate.";
+
 export default function PricingScopeColumns({
   tag = "04B / TIERED INVESTMENT SCOPE",
   title = "Transparent scope. Direct investment.",
   description = "No bloated agency retainers. Every build includes direct founder engineering, responsive optimization, and clean code delivery.",
   items = DEFAULT_PLANS,
   paymentTerms = "50% to book the project and 50% after final approval, before launch.",
-  hostingTerms = "Optional hosting and care: $59 or $99/month.",
+  carePlansTag = "04C / HOSTING & CARE PLANS",
+  carePlansTitle = "Optional Hosting & Care",
+  carePlans = DEFAULT_CARE_PLANS,
+  careNotes = DEFAULT_CARE_NOTES,
+  hostingTerms,
   ariaLabel,
   className,
 }: PricingScopeColumnsProps) {
@@ -149,7 +192,55 @@ export default function PricingScopeColumns({
           ))}
         </div>
 
-        {(paymentTerms || hostingTerms) && (
+        {carePlans && carePlans.length > 0 && (
+          <div className="flex flex-col gap-5 border-t border-border pt-8">
+            <div className="flex flex-col gap-1.5">
+              {carePlansTag && (
+                <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                  {carePlansTag}
+                </BlurReveal>
+              )}
+              {carePlansTitle && (
+                <BlurReveal as="h3" words={carePlansTitle} delay={0.05} className="text-[length:var(--text-h2)] font-light text-foreground" />
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {carePlans.map((plan, index) => (
+                <BlurReveal
+                  key={index}
+                  as="article"
+                  delay={0.1 + index * 0.1}
+                  className="flex h-full flex-col justify-between gap-5 border border-zinc-800 bg-black p-[1.375rem] lg:p-6 text-white"
+                >
+                  <div className="flex flex-col gap-3">
+                    <div className="flex items-baseline justify-between gap-4 border-b border-zinc-800 pb-3">
+                      <h4 className="text-[length:var(--text-h3)] font-light text-white">{plan.title}</h4>
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-[length:var(--text-h2)] font-light tracking-[-0.035em] text-white">{plan.price}</span>
+                        {plan.period && <span className="font-mono text-[length:var(--text-small)] text-zinc-400">{plan.period}</span>}
+                      </div>
+                    </div>
+                    <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-zinc-300">{plan.description}</p>
+                  </div>
+
+                  {plan.features && plan.features.length > 0 && (
+                    <ul className="flex flex-col border-t border-zinc-800/80 pt-3 gap-2">
+                      {plan.features.map((feat, f) => (
+                        <li key={f} className="flex items-center gap-2 text-[length:var(--text-small)] text-zinc-300">
+                          <span className="text-zinc-500 font-mono text-[length:var(--text-label)]">✦</span>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </BlurReveal>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {(paymentTerms || careNotes || hostingTerms) && (
           <BlurReveal delay={0.3} className="grid grid-cols-1 gap-3 border-t border-border pt-6 md:grid-cols-2">
             {paymentTerms && (
               <div className="flex flex-col gap-1.5 border border-zinc-800 bg-black/60 p-4.5 lg:p-5">
@@ -161,13 +252,13 @@ export default function PricingScopeColumns({
                 </p>
               </div>
             )}
-            {hostingTerms && (
+            {(careNotes || hostingTerms) && (
               <div className="flex flex-col gap-1.5 border border-zinc-800 bg-black/60 p-4.5 lg:p-5">
                 <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-zinc-400">
-                  Hosting & Care
+                  Plan Terms & Details
                 </p>
                 <p className="text-[length:var(--text-body)] leading-[1.45] font-light text-zinc-200">
-                  {hostingTerms}
+                  {careNotes || hostingTerms}
                 </p>
               </div>
             )}
