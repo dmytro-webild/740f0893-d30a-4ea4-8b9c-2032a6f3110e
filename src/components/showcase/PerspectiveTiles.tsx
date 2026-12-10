@@ -9,6 +9,12 @@ gsap.registerPlugin(CustomEase);
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
+export type ConceptImage = {
+  src: string;
+  alt: string;
+  label: string;
+};
+
 export type CaseStudyTile = {
   title: string;
   category: string;
@@ -18,6 +24,7 @@ export type CaseStudyTile = {
   intendedAction: string;
   imageSrc: string;
   imageAlt?: string;
+  images?: ConceptImage[];
   badge?: string;
   clientType?: string;
   impactMetric?: string;
@@ -186,6 +193,12 @@ export default function PerspectiveTiles({
                     </span>
                     <span className="font-mono text-[9px] uppercase tracking-wider text-white bg-black/80 px-2 py-0.5 backdrop-blur-md border border-white/30 rounded-full">
                       {item.badge ?? "Fictional Concept Build"}
+                    </span>
+                  </div>
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">
+                    <span className="font-mono text-[9px] uppercase tracking-wider text-white bg-black/90 px-2 py-0.5 backdrop-blur-md border border-white/30 rounded flex items-center gap-1.5">
+                      <span className="size-1.5 rounded-full bg-emerald-400" />
+                      4 Imagery Views
                     </span>
                   </div>
                 </div>
