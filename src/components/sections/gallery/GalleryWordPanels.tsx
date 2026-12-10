@@ -79,7 +79,7 @@ export default function GalleryWordPanels({
 
   return (
     <section data-drift="hero" aria-label={ariaLabel ?? "Selected work"} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 lg:p-8 backdrop-blur-[14px]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between border-b border-border pb-6">
           <div>
             {label && (
@@ -87,7 +87,7 @@ export default function GalleryWordPanels({
                 {label}
               </BlurReveal>
             )}
-            <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
+            <BlurReveal as="h2" words={title} delay={0.05} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
           </div>
           <BlurReveal delay={0.15} className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">
             3D Interactive Photo Ring · Click any project to explore
@@ -138,7 +138,7 @@ export default function GalleryWordPanels({
                 </span>
               </div>
 
-              <h2 className="mt-4 font-heading text-[length:var(--text-h2)] font-light text-foreground">{selectedCase.title}</h2>
+              <h3 className="mt-4 font-heading text-[length:var(--text-h3)] font-light text-foreground">{selectedCase.title}</h3>
               <p className="mt-2 text-[length:var(--text-body-lg)] text-muted-foreground font-sans">{selectedCase.tagline}</p>
 
               {/* Showcase Preview */}

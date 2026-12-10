@@ -128,56 +128,56 @@ export default function PricingScopeColumns({
 }: PricingScopeColumnsProps) {
   return (
     <section data-drift="galaxy" aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 lg:p-8 backdrop-blur-[14px]">
         <div className="flex flex-col gap-4 border-b border-border pb-6">
           {tag && (
             <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
               {tag}
             </BlurReveal>
           )}
-          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
+          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
           {description && (
-            <BlurReveal as="p" delay={0.15} className="max-w-[28rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
+            <BlurReveal as="p" delay={0.15} className="max-w-[65ch] text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">
               {description}
             </BlurReveal>
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
             <BlurReveal
               key={index}
               as="article"
               delay={(index % 3) * 0.1}
-              className={`flex h-full flex-col gap-6 border bg-black p-[1.375rem] lg:p-8 text-white ${item.highlighted ? "border-white" : "border-zinc-800"}`}
+              className={`flex h-full flex-col gap-6 border bg-card p-6 lg:p-8 text-foreground ${item.highlighted ? "border-foreground shadow-lg" : "border-border"}`}
             >
               <div className="flex flex-col gap-2">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="min-w-0 text-[length:var(--text-h3)] font-light text-white [overflow-wrap:anywhere]">{item.title}</h3>
-                  <p className="shrink-0 whitespace-nowrap font-mono text-[length:var(--text-label)] text-zinc-400">{`[ ${pad(index + 1)} ]`}</p>
+                  <h3 className="min-w-0 text-[length:var(--text-h3)] font-light text-foreground [overflow-wrap:anywhere]">{item.title}</h3>
+                  <p className="shrink-0 whitespace-nowrap font-mono text-[length:var(--text-label)] text-muted-foreground">{`[ ${pad(index + 1)} ]`}</p>
                 </div>
                 {item.badge && (
-                  <span className="self-start rounded-full border border-white/30 bg-white/10 px-2.5 py-0.5 font-mono text-[length:var(--text-label)] tracking-wider text-white">
+                  <span className="self-start rounded-full border border-foreground/30 bg-foreground/10 px-2.5 py-0.5 font-mono text-[length:var(--text-label)] tracking-wider text-foreground">
                     {item.badge}
                   </span>
                 )}
               </div>
 
               {item.price && (
-                <div className="flex flex-col gap-1.5 border-l border-zinc-700 pl-3.5">
-                  <p className="whitespace-nowrap text-[length:var(--text-h2)] font-light leading-[1] tracking-[-0.035em] tabular-nums text-white">{item.price}</p>
-                  {item.period && <p className="whitespace-nowrap text-[length:var(--text-small)] font-mono text-zinc-400">{item.period}</p>}
+                <div className="flex flex-col gap-1.5 border-l border-border pl-3.5">
+                  <p className="whitespace-nowrap text-[length:var(--text-h2)] font-light leading-[1.1] tracking-[-0.035em] tabular-nums text-foreground">{item.price}</p>
+                  {item.period && <p className="whitespace-nowrap text-[length:var(--text-small)] font-mono text-muted-foreground">{item.period}</p>}
                 </div>
               )}
 
-              {item.description && <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-zinc-300">{item.description}</p>}
+              {item.description && <p className="text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{item.description}</p>}
 
               {item.specs && item.specs.length > 0 && (
-                <ul className="flex flex-col border-t border-zinc-800 mt-auto pt-4">
+                <ul className="flex flex-col border-t border-border mt-auto pt-4">
                   {item.specs.map((spec, s) => (
-                    <li key={s} className="flex flex-col gap-1 border-b border-zinc-800 py-2.5 text-[length:var(--text-small)]">
-                      <p className="font-mono text-[length:var(--text-label)] uppercase text-zinc-400">{spec.label}</p>
-                      <p className="text-white">{spec.value}</p>
+                    <li key={s} className="flex flex-col gap-1 border-b border-border/60 py-2.5 text-[length:var(--text-small)]">
+                      <p className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">{spec.label}</p>
+                      <p className="text-foreground">{spec.value}</p>
                     </li>
                   ))}
                 </ul>
@@ -193,7 +193,7 @@ export default function PricingScopeColumns({
         </div>
 
         {carePlans && carePlans.length > 0 && (
-          <div className="flex flex-col gap-5 border-t border-border pt-8">
+          <div className="flex flex-col gap-6 border-t border-border pt-8">
             <div className="flex flex-col gap-1.5">
               {carePlansTag && (
                 <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
@@ -205,30 +205,30 @@ export default function PricingScopeColumns({
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {carePlans.map((plan, index) => (
                 <BlurReveal
                   key={index}
                   as="article"
                   delay={0.1 + index * 0.1}
-                  className="flex h-full flex-col justify-between gap-5 border border-zinc-800 bg-black p-[1.375rem] lg:p-6 text-white"
+                  className="flex h-full flex-col justify-between gap-5 border border-border bg-card p-6 lg:p-8 text-foreground"
                 >
                   <div className="flex flex-col gap-3">
-                    <div className="flex items-baseline justify-between gap-4 border-b border-zinc-800 pb-3">
-                      <h4 className="text-[length:var(--text-h3)] font-light text-white">{plan.title}</h4>
+                    <div className="flex items-baseline justify-between gap-4 border-b border-border pb-3">
+                      <h3 className="text-[length:var(--text-h3)] font-light text-foreground">{plan.title}</h3>
                       <div className="flex items-baseline gap-1">
-                        <span className="text-[length:var(--text-h2)] font-light tracking-[-0.035em] text-white">{plan.price}</span>
-                        {plan.period && <span className="font-mono text-[length:var(--text-small)] text-zinc-400">{plan.period}</span>}
+                        <span className="text-[length:var(--text-h2)] font-light tracking-[-0.035em] text-foreground">{plan.price}</span>
+                        {plan.period && <span className="font-mono text-[length:var(--text-small)] text-muted-foreground">{plan.period}</span>}
                       </div>
                     </div>
-                    <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-zinc-300">{plan.description}</p>
+                    <p className="text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{plan.description}</p>
                   </div>
 
                   {plan.features && plan.features.length > 0 && (
-                    <ul className="flex flex-col border-t border-zinc-800/80 pt-3 gap-2">
+                    <ul className="flex flex-col border-t border-border pt-3 gap-2">
                       {plan.features.map((feat, f) => (
-                        <li key={f} className="flex items-center gap-2 text-[length:var(--text-small)] text-zinc-300">
-                          <span className="text-zinc-500 font-mono text-[length:var(--text-label)]">✦</span>
+                        <li key={f} className="flex items-center gap-2 text-[length:var(--text-small)] text-foreground">
+                          <span className="text-muted-foreground font-mono text-[length:var(--text-label)]">✦</span>
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -241,23 +241,23 @@ export default function PricingScopeColumns({
         )}
 
         {(paymentTerms || careNotes || hostingTerms) && (
-          <BlurReveal delay={0.3} className="grid grid-cols-1 gap-3 border-t border-border pt-6 md:grid-cols-2">
+          <BlurReveal delay={0.3} className="grid grid-cols-1 gap-6 border-t border-border pt-6 md:grid-cols-2">
             {paymentTerms && (
-              <div className="flex flex-col gap-1.5 border border-zinc-800 bg-black/60 p-4.5 lg:p-5">
-                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-zinc-400">
+              <div className="flex flex-col gap-1.5 border border-border bg-card p-5 lg:p-6">
+                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                   Payment Structure
                 </p>
-                <p className="text-[length:var(--text-body)] leading-[1.45] font-light text-zinc-200">
+                <p className="text-[length:var(--text-body)] leading-[1.6] font-light text-foreground">
                   {paymentTerms}
                 </p>
               </div>
             )}
             {(careNotes || hostingTerms) && (
-              <div className="flex flex-col gap-1.5 border border-zinc-800 bg-black/60 p-4.5 lg:p-5">
-                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-zinc-400">
+              <div className="flex flex-col gap-1.5 border border-border bg-card p-5 lg:p-6">
+                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                   Plan Terms & Details
                 </p>
-                <p className="text-[length:var(--text-body)] leading-[1.45] font-light text-zinc-200">
+                <p className="text-[length:var(--text-body)] leading-[1.6] font-light text-foreground">
                   {careNotes || hostingTerms}
                 </p>
               </div>

@@ -40,14 +40,14 @@ export default function AboutStatementBand({
 
   return (
     <section data-drift="hero" aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 lg:p-8 backdrop-blur-[14px]">
         <div className="flex flex-col gap-4">
           {tag && (
             <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
               {tag}
             </BlurReveal>
           )}
-          <SweepText tag="h2" scrub text={title} className="max-w-[22ch] text-balance text-[length:var(--text-h1)] font-light" />
+          <SweepText tag="h2" scrub text={title} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
         </div>
 
         <div ref={ruleRef} aria-hidden="true" className="relative h-px w-full overflow-hidden">
@@ -77,7 +77,7 @@ export default function AboutStatementBand({
             </div>
 
             {description && (
-              <BlurReveal as="p" delay={0.15} className="text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">
+              <BlurReveal as="p" delay={0.15} className="max-w-[65ch] text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
                 {description}
               </BlurReveal>
             )}
