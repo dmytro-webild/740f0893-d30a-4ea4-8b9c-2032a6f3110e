@@ -92,7 +92,7 @@ export default function AboutStatementBand({
           </div>
 
           <div className="lg:col-span-5 flex flex-col gap-6 border-t lg:border-t-0 lg:border-l border-border pt-6 lg:pt-0 lg:pl-8">
-            <div className="flex items-center gap-4 border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] p-4">
+            <div className="flex items-center gap-4 border border-border bg-black p-4">
               <div className="size-12 border border-border bg-background flex items-center justify-center font-mono font-bold text-foreground">
                 JF
               </div>
