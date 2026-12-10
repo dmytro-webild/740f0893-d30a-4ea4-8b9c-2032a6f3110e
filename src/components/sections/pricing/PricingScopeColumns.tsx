@@ -97,28 +97,28 @@ export default function PricingScopeColumns({
               key={index}
               as="article"
               delay={(index % 3) * 0.1}
-              className={`flex h-full flex-col gap-6 border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] p-[1.375rem] lg:p-8 ${item.highlighted ? "border-foreground" : "border-border"}`}
+              className={`flex h-full flex-col gap-6 border bg-black p-[1.375rem] lg:p-8 text-white ${item.highlighted ? "border-white" : "border-zinc-800"}`}
             >
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="min-w-0 text-[length:var(--text-h3)] font-light [overflow-wrap:anywhere]">{item.title}</h3>
-                <p className="shrink-0 whitespace-nowrap font-mono text-[length:var(--text-label)] text-muted-foreground">{`[ ${pad(index + 1)} ]`}</p>
+                <h3 className="min-w-0 text-[length:var(--text-h3)] font-light text-white [overflow-wrap:anywhere]">{item.title}</h3>
+                <p className="shrink-0 whitespace-nowrap font-mono text-[length:var(--text-label)] text-zinc-400">{`[ ${pad(index + 1)} ]`}</p>
               </div>
 
               {item.price && (
-                <div className="flex flex-col gap-1.5 border-l border-muted-foreground pl-3.5">
-                  <p className="whitespace-nowrap text-[length:var(--text-h2)] font-light leading-[1] tracking-[-0.035em] tabular-nums">{item.price}</p>
-                  {item.period && <p className="whitespace-nowrap text-[length:var(--text-small)] font-mono text-muted-foreground">{item.period}</p>}
+                <div className="flex flex-col gap-1.5 border-l border-zinc-700 pl-3.5">
+                  <p className="whitespace-nowrap text-[length:var(--text-h2)] font-light leading-[1] tracking-[-0.035em] tabular-nums text-white">{item.price}</p>
+                  {item.period && <p className="whitespace-nowrap text-[length:var(--text-small)] font-mono text-zinc-400">{item.period}</p>}
                 </div>
               )}
 
-              {item.description && <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.description}</p>}
+              {item.description && <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-zinc-300">{item.description}</p>}
 
               {item.specs && item.specs.length > 0 && (
-                <ul className="flex flex-col border-t border-border mt-auto pt-4">
+                <ul className="flex flex-col border-t border-zinc-800 mt-auto pt-4">
                   {item.specs.map((spec, s) => (
-                    <li key={s} className="flex flex-col gap-1 border-b border-border py-2.5 text-[length:var(--text-small)]">
-                      <p className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">{spec.label}</p>
-                      <p className="text-foreground">{spec.value}</p>
+                    <li key={s} className="flex flex-col gap-1 border-b border-zinc-800 py-2.5 text-[length:var(--text-small)]">
+                      <p className="font-mono text-[length:var(--text-label)] uppercase text-zinc-400">{spec.label}</p>
+                      <p className="text-white">{spec.value}</p>
                     </li>
                   ))}
                 </ul>
