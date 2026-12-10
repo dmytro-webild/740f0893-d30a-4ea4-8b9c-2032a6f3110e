@@ -22,19 +22,19 @@ const DEFAULT_SERVICES: Service[] = [
   {
     title: "Starter Site",
     description: "Essential high-trust digital presence for ambitious local businesses. Includes up to 5 bespoke pages, responsive architecture, and rapid 2 to 3 week turn-around.",
-    price: "From $3,500 USD",
+    price: "From $695 USD",
     button: { text: "Select Starter", href: "#contact" },
   },
   {
     title: "Growth Site",
     description: "Full brand platform with custom interaction systems, CRM integrations, and automated booking funnels. Up to 10 custom pages with 3 to 4 week turn-around.",
-    price: "From $7,500 USD",
+    price: "From $1,095 USD",
     button: { text: "Select Growth", href: "#contact" },
   },
   {
     title: "Premium Custom Build",
     description: "Uncompromising digital flagship architecture engineered for market leadership. Includes custom 3D / WebGL elements, bespoke motion physics, and full design system handover.",
-    price: "From $14,000 USD",
+    price: "From $1,495 USD",
     button: { text: "Select Flagship", href: "#contact" },
   },
 ];
