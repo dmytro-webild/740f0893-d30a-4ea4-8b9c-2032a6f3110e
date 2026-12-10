@@ -164,8 +164,8 @@ export default function PricingScopeColumns({
               </div>
 
               {item.price && (
-                <div className="flex flex-col gap-1.5 border-l border-border pl-3.5">
-                  <p className="whitespace-nowrap text-[length:var(--text-h2)] font-light leading-[1.1] tracking-[-0.035em] tabular-nums text-foreground">{item.price}</p>
+                <div className="flex flex-col gap-1.5 border-l border-border pl-3.5 min-w-0">
+                  <p className="min-w-0 max-w-full text-[clamp(1.15rem,0.85rem+0.75vw,var(--text-h2))] font-light leading-[1.1] tracking-[-0.035em] tabular-nums text-foreground whitespace-nowrap [overflow-wrap:anywhere]">{item.price}</p>
                   {item.period && <p className="whitespace-nowrap text-[length:var(--text-small)] font-mono text-muted-foreground">{item.period}</p>}
                 </div>
               )}
