@@ -4,13 +4,18 @@ import { useSiteForm } from "@/components/kit/submitForm";
 
 type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "textarea"; placeholder?: string; required?: boolean };
 
+export type PackageOption = {
+  name: string;
+  price: string;
+  recommended?: boolean;
+  value?: string;
+};
+
 type ContactUnderlineFormProps = {
   title?: string;
   fields?: Field[];
-  servicesLabel?: string;
-  services?: string[];
-  budgetsLabel?: string;
-  budgets?: string[];
+  packagesLabel?: string;
+  packages?: PackageOption[];
   button?: { text: string };
   successText?: string;
   sendingText?: string;
@@ -22,29 +27,36 @@ type ContactUnderlineFormProps = {
 const DEFAULT_FIELDS: Field[] = [
   { name: "name", label: "Full Name", placeholder: "Jakai Flagg", required: true },
   { name: "email", label: "Email Address", type: "email", placeholder: "", required: true },
-  { name: "business", label: "Business / Brand Name", placeholder: "Your company or local business", required: true },
-  { name: "goals", label: "Project Goals & Scope", type: "textarea", placeholder: "Tell us about your target audience, timeline, and what success looks like.", required: true },
+  { name: "business", label: "Business / Brand Name", placeholder: "Your company or local business", required: false },
+  {
+    name: "project",
+    label: "Tell me a little about your project.",
+    type: "textarea",
+    placeholder: "What does your business do, and what do you want your website to help you accomplish? If you have a site already, feel free to include the link.",
+    required: true,
+  },
 ];
 
-const DEFAULT_SERVICES = ["Starter Site", "Growth Site", "Premium Custom Build", "Brand Strategy"];
-const DEFAULT_BUDGETS = ["$3,000 – $5,000", "$5,000 – $10,000", "$10,000 – $20,000", "$20,000+"];
+const DEFAULT_PACKAGES: PackageOption[] = [
+  { name: "Starter Site", price: "$695", value: "Starter Site · $695" },
+  { name: "Growth Site", price: "$1,095", recommended: true, value: "Growth Site · $1,095 · Recommended" },
+  { name: "Premium Custom Build", price: "From $1,495", value: "Premium Custom Build · From $1,495" },
+  { name: "Not sure yet", price: "Help me choose", value: "Not sure yet · Help me choose" },
+];
 
 export default function ContactUnderlineForm({
   title = "Start your Kyzyne project.",
   fields = DEFAULT_FIELDS,
-  servicesLabel = "Service Tier",
-  services = DEFAULT_SERVICES,
-  budgetsLabel = "Investment Budget",
-  budgets = DEFAULT_BUDGETS,
-  button = { text: "Submit Project Inquiry" },
+  packagesLabel = "Package Choice",
+  packages = DEFAULT_PACKAGES,
+  button = { text: "Send My Inquiry" },
   successText = "Inquiry Sent to Founder",
   sendingText = "Transmitting Inquiry...",
   errorText = "Submission Failed — Please Retry",
   ariaLabel,
   className,
 }: ContactUnderlineFormProps) {
-  const [activeService, setActiveService] = useState(0);
-  const [activeBudget, setActiveBudget] = useState(1);
+  const [activePackage, setActivePackage] = useState(1);
   const form = useSiteForm();
 
   return (
@@ -62,9 +74,75 @@ export default function ContactUnderlineForm({
           <form onSubmit={form.onSubmit} className="flex flex-col gap-6 lg:col-span-8">
             {form.honeypot}
 
+            {/* Package Choice Selection */}
+            {packages.length > 0 && (
+              <BlurReveal className="flex flex-col gap-3">
+                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                  {packagesLabel} *
+                </p>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label={packagesLabel}>
+                  {packages.map((pkg, i) => {
+                    const isSelected = activePackage === i;
+                    return (
+                      <button
+                        key={`${pkg.name}-${i}`}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        onClick={() => setActivePackage(i)}
+                        className={`group relative flex flex-col justify-between gap-3 border p-4 text-left transition-all duration-200 cursor-pointer ${
+                          isSelected
+                            ? "border-foreground bg-foreground/10 text-foreground shadow-sm"
+                            : "border-border bg-transparent text-muted-foreground hover:border-foreground/50 hover:bg-foreground/[0.02]"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex flex-col gap-1">
+                            <span className="font-heading text-[length:var(--text-body)] font-medium text-foreground">
+                              {pkg.name}
+                            </span>
+                            <span className="font-mono text-[length:var(--text-small)] text-muted-foreground">
+                              {pkg.price}
+                            </span>
+                          </div>
+                          {pkg.recommended && (
+                            <span className="shrink-0 bg-foreground px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-background">
+                              Recommended
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center justify-between border-t border-border/50 pt-2.5">
+                          <span className={`font-mono text-[11px] uppercase tracking-wider ${isSelected ? "text-foreground font-semibold" : "text-muted-foreground/70"}`}>
+                            {isSelected ? "Selected" : "Select Package"}
+                          </span>
+                          <div
+                            className={`flex h-4 w-4 items-center justify-center rounded-full border transition-colors ${
+                              isSelected
+                                ? "border-foreground bg-foreground text-background"
+                                : "border-border text-transparent group-hover:border-foreground/40"
+                            }`}
+                          >
+                            <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <input
+                  type="hidden"
+                  name="package"
+                  value={packages[activePackage]?.value ?? packages[activePackage]?.name ?? ""}
+                />
+              </BlurReveal>
+            )}
+
             {fields.map((field) => (
               <BlurReveal key={field.name} className="flex flex-col gap-2">
-                <label htmlFor={field.name} className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">
+                <label htmlFor={field.name} className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                   {field.required ? `${field.label} *` : field.label}
                 </label>
                 {field.type === "textarea" ? (
@@ -73,7 +151,7 @@ export default function ContactUnderlineForm({
                     name={field.name}
                     placeholder={field.placeholder}
                     required={field.required}
-                    rows={3}
+                    rows={4}
                     className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground focus-visible:ring-1 focus-visible:ring-foreground placeholder:text-muted-foreground/40"
                   />
                 ) : (
@@ -89,57 +167,14 @@ export default function ContactUnderlineForm({
               </BlurReveal>
             ))}
 
-            {/* Service Package Selection */}
-            {services.length > 0 && (
-              <BlurReveal className="flex flex-col gap-2 pt-2">
-                <p className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">{servicesLabel} *</p>
-                <div className="flex flex-wrap gap-2">
-                  {services.map((service, i) => (
-                    <button
-                      key={`${service}-${i}`}
-                      type="button"
-                      aria-pressed={activeService === i}
-                      onClick={() => setActiveService(i)}
-                      className={`min-h-[2.5rem] border px-3.5 font-mono text-[length:var(--text-label)] uppercase transition-colors cursor-pointer ${
-                        activeService === i ? "border-foreground text-foreground bg-foreground/10" : "border-border text-muted-foreground hover:border-foreground"
-                      }`}
-                    >
-                      {service}
-                    </button>
-                  ))}
-                </div>
-                <input type="hidden" name="service" value={services[activeService] ?? ""} />
-              </BlurReveal>
-            )}
-
-            {/* Budget Range Selection */}
-            {budgets.length > 0 && (
-              <BlurReveal className="flex flex-col gap-2 pt-2">
-                <p className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">{budgetsLabel} *</p>
-                <div className="flex flex-wrap gap-2">
-                  {budgets.map((b, i) => (
-                    <button
-                      key={`${b}-${i}`}
-                      type="button"
-                      aria-pressed={activeBudget === i}
-                      onClick={() => setActiveBudget(i)}
-                      className={`min-h-[2.5rem] border px-3.5 font-mono text-[length:var(--text-label)] uppercase transition-colors cursor-pointer ${
-                        activeBudget === i ? "border-foreground text-foreground bg-foreground/10" : "border-border text-muted-foreground hover:border-foreground"
-                      }`}
-                    >
-                      {b}
-                    </button>
-                  ))}
-                </div>
-                <input type="hidden" name="budget" value={budgets[activeBudget] ?? ""} />
-              </BlurReveal>
-            )}
-
             {button && (
-              <BlurReveal className="pt-4">
+              <BlurReveal className="pt-4 flex flex-col gap-2">
                 <button type="submit" disabled={form.sent || form.sending} className="btn-primary w-full sm:w-auto">
                   <span className="btn-label">{form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : button.text}</span>
                 </button>
+                <p className="font-mono text-[length:var(--text-small)] text-muted-foreground">
+                  No payment is required to send an inquiry.
+                </p>
               </BlurReveal>
             )}
           </form>
