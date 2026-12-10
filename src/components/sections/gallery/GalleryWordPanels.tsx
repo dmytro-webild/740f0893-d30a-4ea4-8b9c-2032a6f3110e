@@ -38,8 +38,8 @@ const DEFAULT_ITEMS: CaseStudy[] = [
         label: "02 / Service Scope & Craftsmanship Detail",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/barber-applying-cream-clients-beard_107420-94758.jpg",
-        alt: "dark moody luxury barber lounge interior with warm mirror lighting",
+        src: "https://img.b2bpic.net/free-photo/modern-minimalist-office-black-white_23-2151777533.jpg",
+        alt: "Modern and minimalist office in black and white",
         label: "03 / Studio Atmosphere & VIP Lounge",
       },
       {
@@ -138,8 +138,8 @@ const DEFAULT_ITEMS: CaseStudy[] = [
         label: "01 / Digital Quote Engine & Wheel Detail Hero",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/barber-applying-cream-clients-beard_107420-94758.jpg",
-        alt: "supercar ceramic coating high gloss paint reflection detail",
+        src: "https://img.b2bpic.net/free-photo/modern-minimalist-office-black-white_23-2151777533.jpg",
+        alt: "Modern and minimalist office in black and white",
         label: "02 / Ceramic Coating & Paint Correction Gloss",
       },
       {
