@@ -16,16 +16,33 @@ type FaqHairlineIndexProps = {
   className?: string;
 };
 
+const DEFAULT_QUESTIONS: Question[] = [
+  {
+    title: "Where is Kyzyne Studio based, and do you take non-Florida clients?",
+    description: "Kyzyne is headquartered in South Florida. We partner with ambitious local businesses throughout South Florida as well as high-growth brands nationwide.",
+  },
+  {
+    title: "Who will we collaborate with directly during our build?",
+    description: "You work directly with founder & principal design engineer Jakai Flagg on every milestone. No middle managers, junior developers, or bloated account agency tiers.",
+  },
+  {
+    title: "What is the typical timeline for a studio build?",
+    description: "Starter Site builds deploy in 2-3 weeks. Growth Site platforms take 3-4 weeks. Premium custom builds with bespoke WebGL/3D take 5-7 weeks.",
+  },
+  {
+    title: "Do we own the full source code and design assets after launch?",
+    description: "Yes, 100%. You receive complete ownership of all repository code, design tokens, asset packages, and production build files with zero ongoing platform lock-in.",
+  },
+  {
+    title: "How do we schedule a free project discovery call?",
+    description: "Fill out our project inquiry form above, email founder Jakai Flagg directly at Kyzyne.studio@gmail.com, or reach us at 240-802-0625.",
+  },
+];
+
 const FaqHairlineIndex = ({
-  tag = "10 / Questions",
-  title = "Before we start.",
-  items = [
-    { title: "How long does a project take?", description: "A brand identity takes six to eight weeks. A website takes eight to twelve, depending on how many pages and how much custom motion it needs." },
-    { title: "Do you work with early stage teams?", description: "Yes. Some of our best work started before the company had a name. We scale the scope to the stage you are at." },
-    { title: "Who will we work with day to day?", description: "A small senior team: one strategist, one designer and one developer, with a single lead who owns the timeline." },
-    { title: "Can we edit the website ourselves?", description: "Every site ships on a CMS your team can use without us, with a short handover session and written notes." },
-    { title: "Do you work outside Copenhagen?", description: "Most of our clients are elsewhere in Europe and the US. We work remotely and meet in person for the kickoff when it helps." },
-  ],
+  tag = "07 / FREQUENTLY ASKED QUESTIONS",
+  title = "Clear answers before kickoff.",
+  items = DEFAULT_QUESTIONS,
   ariaLabel,
   className,
 }: FaqHairlineIndexProps) => {
@@ -48,10 +65,10 @@ const FaqHairlineIndex = ({
               {tag && (
                 <motion.p
                   initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-                  whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+                  whileInView={{ clipPath: "" }}
                   viewport={{ once: true }}
                   transition={{ duration: typing, ease: "linear" }}
-                  className="whitespace-nowrap"
+                  className="whitespace-nowrap text-accent"
                 >
                   {tag}
                 </motion.p>
@@ -64,7 +81,7 @@ const FaqHairlineIndex = ({
             whileInView="show"
             viewport={{ once: true }}
             transition={{ staggerChildren: 0.04, delayChildren: 0.15 }}
-            className="mt-7 max-w-[10em] text-[length:var(--text-h2)] leading-[1.05] lg:mt-10"
+            className="mt-7 max-w-[10em] font-heading text-[length:var(--text-h2)] leading-[1.05] lg:mt-10"
           >
             {words.map((word, index) => (
               <div key={index} aria-hidden="true" className={cn("-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top", index < words.length - 1 && "mr-[0.25em]")}>
@@ -87,9 +104,9 @@ const FaqHairlineIndex = ({
                   onClick={() => setOpen(isOpen ? null : index)}
                   className="grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-[clamp(0.5rem,1.4vw,1.25rem)] py-[clamp(1.1rem,1.8vw,1.6rem)] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/40 lg:grid-cols-[4rem_1fr_auto]"
                 >
-                  <p className="font-mono text-[length:var(--text-label)] leading-[1.5] text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="min-w-0 text-balance text-[length:var(--text-h3)] leading-[1.1] tracking-[-0.03em] [overflow-wrap:anywhere]">{item.title}</h3>
-                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-[clamp(0.875rem,1.2vw,1.125rem)] shrink-0 self-center" fill="none" stroke="currentColor" strokeWidth="1">
+                  <p className="font-mono text-[length:var(--text-label)] leading-[1.5] text-accent">{String(index + 1).padStart(2, "0")}</p>
+                  <h3 className="min-w-0 font-heading text-balance text-[length:var(--text-h3)] leading-[1.1] tracking-[-0.03em] [overflow-wrap:anywhere]">{item.title}</h3>
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-[clamp(0.875rem,1.2vw,1.125rem)] shrink-0 self-center text-accent" fill="none" stroke="currentColor" strokeWidth="1">
                     <path d="M1 8h14" />
                     <path d="M8 1v14" className={cn("origin-center transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]", isOpen && "scale-y-0")} />
                   </svg>
@@ -106,7 +123,7 @@ const FaqHairlineIndex = ({
                     >
                       <motion.div
                         initial={reduce ? false : { clipPath: "inset(0 0 100% 0)" }}
-                        animate={{ clipPath: "inset(0 0 0% 0)" }}
+                        animate={{ clipPath: "" }}
                         transition={{ duration: base, ease }}
                         className="pb-[clamp(1.1rem,1.8vw,1.6rem)] pl-[calc(2.5rem+clamp(0.5rem,1.4vw,1.25rem))] pr-[clamp(2rem,4vw,3rem)] lg:pl-[calc(4rem+clamp(0.5rem,1.4vw,1.25rem))]"
                       >
