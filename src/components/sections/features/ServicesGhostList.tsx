@@ -21,20 +21,20 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const DEFAULT_SERVICES: Service[] = [
   {
     title: "Starter Site",
-    description: "Essential high-trust digital presence for ambitious local businesses. Includes up to 5 bespoke pages, responsive architecture, and rapid 2 to 3 week turn-around.",
-    price: "From $695 USD",
+    description: "One page, mobile-friendly layout, basic contact or quote form, basic SEO setup, and one round of revisions. Client supplies copy and photos.",
+    price: "$695",
     button: { text: "Select Starter", href: "#contact" },
   },
   {
     title: "Growth Site",
-    description: "Full brand platform with custom interaction systems, CRM integrations, and automated booking funnels. Up to 10 custom pages with 3 to 4 week turn-around.",
-    price: "From $1,095 USD",
+    description: "Up to three pages, light copy editing, two rounds of revisions, and a tested inquiry form. Lead with this for most local service businesses.",
+    price: "$1,095 (recommended)",
     button: { text: "Select Growth", href: "#contact" },
   },
   {
     title: "Premium Custom Build",
-    description: "Uncompromising digital flagship architecture engineered for market leadership. Includes custom 3D / WebGL elements, bespoke motion physics, and full design system handover.",
-    price: "From $1,495 USD",
+    description: "Up to five pages, dedicated service pages, and inquiry tracking. Quote custom booking, e-commerce, CRM integrations, and full copywriting separately.",
+    price: "Starts at $1,495",
     button: { text: "Select Flagship", href: "#contact" },
   },
 ];

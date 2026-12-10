@@ -4,6 +4,7 @@ type Spec = { label: string; value: string };
 
 type Plan = {
   title: string;
+  badge?: string;
   description?: string;
   price: string;
   period?: string;
@@ -17,6 +18,8 @@ type PricingScopeColumnsProps = {
   title?: string;
   description?: string;
   items?: Plan[];
+  paymentTerms?: string;
+  hostingTerms?: string;
   ariaLabel?: string;
   className?: string;
 };
@@ -26,43 +29,47 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const DEFAULT_PLANS: Plan[] = [
   {
     title: "Starter Site",
-    description: "Essential high-trust digital presence for ambitious local businesses.",
     price: "$695",
-    period: "USD / Starting investment",
+    period: "USD / Single page build",
+    description: "One page, mobile-friendly layout, basic contact or quote form, basic SEO setup, and one round of revisions. Client supplies copy and photos.",
     specs: [
-      { label: "Scope", value: "Up to 5 bespoke pages" },
-      { label: "Timeline", value: "2 to 3 weeks turn-around" },
-      { label: "Interaction", value: "Fluid editorial motion" },
-      { label: "Engineering", value: "TypeScript & Vite core" },
+      { label: "Scope", value: "One page build" },
+      { label: "Layout", value: "Mobile-friendly responsive layout" },
+      { label: "Form", value: "Basic contact or quote form" },
+      { label: "SEO", value: "Basic SEO setup" },
+      { label: "Revisions", value: "One round of revisions" },
+      { label: "Content", value: "Client supplies copy and photos" },
     ],
     button: { text: "Select Starter", href: "#contact" },
   },
   {
     title: "Growth Site",
-    description: "Full brand platform with custom interaction systems and automated booking funnels.",
+    badge: "RECOMMENDED",
     price: "$1,095",
-    period: "USD / Starting investment",
+    period: "USD / Most Popular",
     highlighted: true,
+    description: "Up to three pages, light copy editing, two rounds of revisions, and a tested inquiry form. Lead with this for most local service businesses.",
     specs: [
-      { label: "Scope", value: "Up to 10 custom pages" },
-      { label: "Timeline", value: "3 to 4 weeks turn-around" },
-      { label: "Integration", value: "CRM & booking engine" },
-      { label: "Motion", value: "Interactive 3D & canvas" },
+      { label: "Scope", value: "Up to three pages" },
+      { label: "Copywriting", value: "Light copy editing" },
+      { label: "Revisions", value: "Two rounds of revisions" },
+      { label: "Inquiry System", value: "Tested inquiry form" },
+      { label: "Best For", value: "Lead with this for most local service businesses" },
     ],
     button: { text: "Select Growth", href: "#contact" },
   },
   {
     title: "Premium Custom Build",
-    description: "Uncompromising flagship architecture engineered for market leadership.",
-    price: "$1,495",
-    period: "USD / Starting investment",
+    price: "Starts at $1,495",
+    period: "USD / Tailored Scope",
+    description: "Up to five pages, dedicated service pages, and inquiry tracking. Quote custom booking, e-commerce, CRM integrations, and full copywriting separately.",
     specs: [
-      { label: "Scope", value: "Full custom architecture" },
-      { label: "Timeline", value: "5 to 7 weeks build" },
-      { label: "Art Direction", value: "Bespoke WebGL & 3D stage" },
-      { label: "Deliverables", value: "Complete design system" },
+      { label: "Scope", value: "Up to five pages" },
+      { label: "Architecture", value: "Dedicated service pages" },
+      { label: "Analytics", value: "Inquiry tracking" },
+      { label: "Custom Add-Ons", value: "Quote booking, e-commerce, CRM & full copywriting separately" },
     ],
-    button: { text: "Select Flagship", href: "#contact" },
+    button: { text: "Select Premium", href: "#contact" },
   },
 ];
 
@@ -71,6 +78,8 @@ export default function PricingScopeColumns({
   title = "Transparent scope. Direct investment.",
   description = "No bloated agency retainers. Every build includes direct founder engineering, responsive optimization, and clean code delivery.",
   items = DEFAULT_PLANS,
+  paymentTerms = "50% to book the project and 50% after final approval, before launch.",
+  hostingTerms = "Optional hosting and care: $59 or $99/month.",
   ariaLabel,
   className,
 }: PricingScopeColumnsProps) {
@@ -99,9 +108,16 @@ export default function PricingScopeColumns({
               delay={(index % 3) * 0.1}
               className={`flex h-full flex-col gap-6 border bg-black p-[1.375rem] lg:p-8 text-white ${item.highlighted ? "border-white" : "border-zinc-800"}`}
             >
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="min-w-0 text-[length:var(--text-h3)] font-light text-white [overflow-wrap:anywhere]">{item.title}</h3>
-                <p className="shrink-0 whitespace-nowrap font-mono text-[length:var(--text-label)] text-zinc-400">{`[ ${pad(index + 1)} ]`}</p>
+              <div className="flex flex-col gap-2">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="min-w-0 text-[length:var(--text-h3)] font-light text-white [overflow-wrap:anywhere]">{item.title}</h3>
+                  <p className="shrink-0 whitespace-nowrap font-mono text-[length:var(--text-label)] text-zinc-400">{`[ ${pad(index + 1)} ]`}</p>
+                </div>
+                {item.badge && (
+                  <span className="self-start rounded-full border border-white/30 bg-white/10 px-2.5 py-0.5 font-mono text-[length:var(--text-label)] tracking-wider text-white">
+                    {item.badge}
+                  </span>
+                )}
               </div>
 
               {item.price && (
@@ -132,7 +148,33 @@ export default function PricingScopeColumns({
             </BlurReveal>
           ))}
         </div>
+
+        {(paymentTerms || hostingTerms) && (
+          <BlurReveal delay={0.3} className="grid grid-cols-1 gap-3 border-t border-border pt-6 md:grid-cols-2">
+            {paymentTerms && (
+              <div className="flex flex-col gap-1.5 border border-zinc-800 bg-black/60 p-4.5 lg:p-5">
+                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-zinc-400">
+                  Payment Structure
+                </p>
+                <p className="text-[length:var(--text-body)] leading-[1.45] font-light text-zinc-200">
+                  {paymentTerms}
+                </p>
+              </div>
+            )}
+            {hostingTerms && (
+              <div className="flex flex-col gap-1.5 border border-zinc-800 bg-black/60 p-4.5 lg:p-5">
+                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-zinc-400">
+                  Hosting & Care
+                </p>
+                <p className="text-[length:var(--text-body)] leading-[1.45] font-light text-zinc-200">
+                  {hostingTerms}
+                </p>
+              </div>
+            )}
+          </BlurReveal>
+        )}
       </div>
     </section>
   );
 }
+
