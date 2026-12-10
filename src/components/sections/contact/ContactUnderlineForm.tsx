@@ -49,12 +49,12 @@ export default function ContactUnderlineForm({
 
   return (
     <section id="contact" data-drift="hero" aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 lg:p-8 backdrop-blur-[14px]">
         <div className="flex flex-col gap-3 border-b border-border pb-6">
           <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
             06 / INITIATE PROJECT
           </BlurReveal>
-          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[16ch] text-balance text-[length:var(--text-h1)] font-light" />
+          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
@@ -74,7 +74,7 @@ export default function ContactUnderlineForm({
                     placeholder={field.placeholder}
                     required={field.required}
                     rows={3}
-                    className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground placeholder:text-muted-foreground/40"
+                    className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground focus-visible:ring-1 focus-visible:ring-foreground placeholder:text-muted-foreground/40"
                   />
                 ) : (
                   <input
@@ -83,7 +83,7 @@ export default function ContactUnderlineForm({
                     type={field.type ?? "text"}
                     placeholder={field.placeholder}
                     required={field.required}
-                    className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground placeholder:text-muted-foreground/40"
+                    className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground focus-visible:ring-1 focus-visible:ring-foreground placeholder:text-muted-foreground/40"
                   />
                 )}
               </BlurReveal>

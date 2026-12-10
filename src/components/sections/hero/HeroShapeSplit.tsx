@@ -27,8 +27,8 @@ export default function HeroShapeSplit({
   className,
 }: HeroShapeSplitProps) {
   return (
-    <section data-drift="hero" aria-label={ariaLabel ?? "Introduction"} className={`relative min-h-[40rem] py-[var(--section-space)] overflow-x-clip ${className ?? ""}`}>
-      <div className="mx-auto flex min-h-[75vh] w-[var(--container)] flex-col justify-between pt-20 lg:pt-28">
+    <section data-drift="hero" aria-label={ariaLabel ?? "Introduction"} className={`relative min-h-[36rem] py-[var(--section-space)] overflow-x-clip ${className ?? ""}`}>
+      <div className="mx-auto flex min-h-[65vh] w-[var(--container)] flex-col justify-between pt-16 lg:pt-24">
         <div>
           {tag && (
             <BlurReveal delay={introDelay} className="mb-6 flex items-center gap-3 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-muted-foreground">
@@ -37,7 +37,7 @@ export default function HeroShapeSplit({
             </BlurReveal>
           )}
 
-          <BlurReveal as="h1" words={title} delay={introDelay + 0.05} className="max-w-[14ch] text-balance text-[length:var(--text-display)] font-light leading-[0.98] tracking-[-0.04em]" />
+          <BlurReveal as="h1" words={title} delay={introDelay + 0.05} className="max-w-3xl text-balance text-[length:var(--text-display)] font-light leading-[1.15] tracking-[-0.035em]" />
         </div>
 
         <div className="relative mt-12 pt-6">
@@ -45,12 +45,12 @@ export default function HeroShapeSplit({
           
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between pt-2">
             {description && (
-              <BlurReveal as="p" delay={introDelay + 0.15} className="max-w-[26rem] text-balance font-sans text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">
+              <BlurReveal as="p" delay={introDelay + 0.15} className="max-w-[65ch] text-balance font-sans text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
                 {description}
               </BlurReveal>
             )}
 
-            <BlurReveal delay={introDelay + 0.3} className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <BlurReveal delay={introDelay + 0.3} className="flex flex-col gap-4 sm:flex-row sm:items-center shrink-0">
               {secondaryButton && (
                 <a href={secondaryButton.href} className="btn-secondary">
                   <span className="btn-label">{secondaryButton.text}</span>

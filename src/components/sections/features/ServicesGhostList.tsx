@@ -48,25 +48,25 @@ export default function ServicesGhostList({
 }: ServicesGhostListProps) {
   return (
     <section data-drift="galaxy" aria-label={ariaLabel ?? tag ?? "Services"} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 lg:p-8 backdrop-blur-[14px]">
         <div className="flex flex-col gap-4 border-b border-border pb-6">
           {tag && (
             <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
               {tag}
             </BlurReveal>
           )}
-          <BlurReveal as="h2" words="Studio Services & Execution Scope" delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
+          <BlurReveal as="h2" words="Studio Services & Execution Scope" delay={0.05} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
           {description && (
-            <BlurReveal as="p" delay={0.15} className="max-w-[28rem] text-balance font-mono text-[length:var(--text-small)] uppercase text-muted-foreground">
+            <BlurReveal as="p" delay={0.15} className="max-w-[65ch] text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">
               {description}
             </BlurReveal>
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
             <DepthTiltCard key={index} maxTilt={6} className="h-full">
-              <BlurReveal as="article" delay={(index % 3) * 0.1} className="kit-card flex h-full flex-col gap-6 p-[1.375rem] lg:p-8">
+              <BlurReveal as="article" delay={(index % 3) * 0.1} className="kit-card flex h-full flex-col gap-6 p-6 lg:p-8">
                 <div className="flex items-baseline justify-between gap-4">
                   <p aria-hidden="true" className="whitespace-nowrap font-mono text-[length:var(--text-label)] text-muted-foreground">{`[ ${pad(index + 1)} ]`}</p>
                   {item.price && (
@@ -79,7 +79,7 @@ export default function ServicesGhostList({
                 <div className="mt-auto flex flex-col gap-3">
                   <h3 className="text-balance text-[length:var(--text-h3)] font-light [overflow-wrap:anywhere]">{item.title}</h3>
                   {item.description && (
-                    <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.description}</p>
+                    <p className="text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{item.description}</p>
                   )}
                 </div>
 

@@ -48,7 +48,7 @@ export default function FaqHairlineIndex({
 
   return (
     <section data-drift="stars" aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 lg:p-8 backdrop-blur-[14px]">
         <svg viewBox="0 0 22 22" aria-hidden="true" className="mb-[1.125rem] size-[1.125rem] text-foreground">
           <path d={STAR} stroke="currentColor" strokeWidth="1.4" fill="none" />
         </svg>
@@ -57,7 +57,7 @@ export default function FaqHairlineIndex({
             {tag}
           </BlurReveal>
         )}
-        <BlurReveal as="h2" className="max-w-[22ch] text-balance text-center text-[length:var(--text-h2)] font-light">
+        <BlurReveal as="h2" className="max-w-3xl text-balance text-center text-[length:var(--text-h2)] font-light">
           {title}
         </BlurReveal>
         <ul className="mt-[clamp(1.5rem,3vw,3rem)] w-full max-w-[42rem]">
@@ -85,7 +85,7 @@ export default function FaqHairlineIndex({
                   aria-labelledby={`${id}-q${i}`}
                   className={`grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out)] ${expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                 >
-                  <p className={`max-w-[36rem] overflow-hidden text-[length:var(--text-small)] leading-[1.5] text-muted-foreground ${expanded ? "pb-5" : ""}`}>
+                  <p className={`max-w-[65ch] overflow-hidden text-[length:var(--text-small)] leading-[1.6] text-muted-foreground ${expanded ? "pb-5" : ""}`}>
                     {item.description}
                   </p>
                 </div>
