@@ -7,37 +7,23 @@ export default function KyzyneSculpturalK() {
     () => ({
       titanium: new THREE.MeshPhysicalMaterial({
         name: "titanium",
-        color: new THREE.Color("#0E1628"),
-        metalness: 0.92,
+        color: new THREE.Color("#0E1420"),
+        metalness: 0.95,
         roughness: 0.16,
-        clearcoat: 0.8,
-        clearcoatRoughness: 0.08,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.1,
         reflectivity: 0.9,
       }),
-      champagneBevel: new THREE.MeshStandardMaterial({
-        name: "champagneBevel",
+      champagneAccent: new THREE.MeshStandardMaterial({
+        name: "champagneAccent",
         color: new THREE.Color("#D8C7A3"),
-        metalness: 0.92,
-        roughness: 0.18,
+        metalness: 0.9,
+        roughness: 0.22,
       }),
-      royalBlueMetal: new THREE.MeshPhysicalMaterial({
-        name: "royalBlueMetal",
-        color: new THREE.Color("#3B5BFF"),
+      obsidianBase: new THREE.MeshStandardMaterial({
+        name: "obsidianBase",
+        color: new THREE.Color("#080C14"),
         metalness: 0.85,
-        roughness: 0.2,
-        clearcoat: 0.5,
-      }),
-      cyanCore: new THREE.MeshStandardMaterial({
-        name: "cyanCore",
-        color: new THREE.Color("#22D3EE"),
-        emissive: new THREE.Color("#22D3EE"),
-        emissiveIntensity: 0.85,
-        roughness: 0.1,
-      }),
-      graphiteBase: new THREE.MeshStandardMaterial({
-        name: "graphiteBase",
-        color: new THREE.Color("#080D18"),
-        metalness: 0.8,
         roughness: 0.3,
       }),
     }),
@@ -45,101 +31,82 @@ export default function KyzyneSculpturalK() {
   );
 
   const kGeometries = useMemo(() => {
-    // 1. Sharp Architectural Vertical Monolith (Stem)
-    const stemShape = new THREE.Shape();
-    stemShape.moveTo(-1.25, -1.6);
-    stemShape.lineTo(-0.45, -1.6);
-    stemShape.lineTo(-0.45, 1.6);
-    stemShape.lineTo(-1.25, 1.6);
-    stemShape.closePath();
+    // Symmetrical, mathematically precise 2D 'K' shape
+    // Bounding box: X in [-1.00, 1.00], Y in [-1.50, 1.50]
+    const kShape = new THREE.Shape();
+    kShape.moveTo(-1.0, 1.5); // Stem top-left
+    kShape.lineTo(-0.55, 1.5); // Stem top-right
+    kShape.lineTo(-0.55, 0.45); // Upper arm inner root on stem
+    kShape.lineTo(0.5, 1.5); // Upper arm top-left tip
+    kShape.lineTo(1.0, 1.5); // Upper arm top-right tip
+    kShape.lineTo(-0.45, 0.0); // Center crotch pivot
+    kShape.lineTo(1.0, -1.5); // Lower arm bottom-right tip
+    kShape.lineTo(0.5, -1.5); // Lower arm bottom-left tip
+    kShape.lineTo(-0.55, -0.45); // Lower arm inner root on stem
+    kShape.lineTo(-0.55, -1.5); // Stem bottom-right
+    kShape.lineTo(-1.0, -1.5); // Stem bottom-left
+    kShape.closePath();
 
-    // 2. Precision Chamfered Upper Arm
-    const upperShape = new THREE.Shape();
-    upperShape.moveTo(-0.45, 0.0);
-    upperShape.lineTo(1.25, 1.6);
-    upperShape.lineTo(1.7, 1.35);
-    upperShape.lineTo(-0.05, -0.35);
-    upperShape.closePath();
-
-    // 3. Lower Anchor Arm
-    const lowerShape = new THREE.Shape();
-    lowerShape.moveTo(-0.25, -0.2);
-    lowerShape.lineTo(1.5, -1.6);
-    lowerShape.lineTo(1.05, -1.6);
-    lowerShape.lineTo(-0.45, -0.7);
-    lowerShape.closePath();
-
-    // Architectural Extrusions with controlled chamfers
     const extrudeOpts = {
-      depth: 0.65,
+      depth: 0.5,
       bevelEnabled: true,
       bevelSegments: 4,
       steps: 1,
-      bevelSize: 0.05,
-      bevelThickness: 0.05,
+      bevelSize: 0.04,
+      bevelThickness: 0.04,
     };
 
-    const gStem = new THREE.ExtrudeGeometry(stemShape, extrudeOpts);
-    gStem.center();
+    const gMonolith = new THREE.ExtrudeGeometry(kShape, extrudeOpts);
+    gMonolith.center();
 
-    const gUpper = new THREE.ExtrudeGeometry(upperShape, extrudeOpts);
-    gUpper.center();
+    // Symmetrical inset accent plate for front/back architectural detail
+    const kInsetShape = new THREE.Shape();
+    kInsetShape.moveTo(-0.96, 1.44);
+    kInsetShape.lineTo(-0.59, 1.44);
+    kInsetShape.lineTo(-0.59, 0.41);
+    kInsetShape.lineTo(0.48, 1.44);
+    kInsetShape.lineTo(0.94, 1.44);
+    kInsetShape.lineTo(-0.42, 0.0);
+    kInsetShape.lineTo(0.94, -1.44);
+    kInsetShape.lineTo(0.48, -1.44);
+    kInsetShape.lineTo(-0.59, -0.41);
+    kInsetShape.lineTo(-0.59, -1.44);
+    kInsetShape.lineTo(-0.96, -1.44);
+    kInsetShape.closePath();
 
-    const gLower = new THREE.ExtrudeGeometry(lowerShape, extrudeOpts);
-    gLower.center();
+    const gInsetFront = new THREE.ExtrudeGeometry(kInsetShape, {
+      depth: 0.02,
+      bevelEnabled: true,
+      bevelSegments: 2,
+      bevelSize: 0.015,
+      bevelThickness: 0.015,
+    });
+    gInsetFront.center();
 
-    // Bevel highlight trim strips (Warm Sand / Champagne Edge)
-    const champEdgeShape = new THREE.Shape();
-    champEdgeShape.moveTo(0, 0);
-    champEdgeShape.lineTo(0.035, 0.035);
-    champEdgeShape.lineTo(1.75, 1.6);
-    champEdgeShape.lineTo(1.68, 1.6);
-    champEdgeShape.closePath();
-    const gChampEdge = new THREE.ExtrudeGeometry(champEdgeShape, { depth: 0.67, bevelEnabled: false });
-    gChampEdge.center();
-
-    // Recessed Electric Cyan Glow Blade
-    const gCyanBlade = new THREE.BoxGeometry(0.08, 1.8, 0.45);
-
-    // Royal Blue Architectural Joint Block
-    const gRoyalJoint = new THREE.BoxGeometry(0.35, 0.45, 0.68);
-
-    return { gStem, gUpper, gLower, gChampEdge, gCyanBlade, gRoyalJoint };
+    return { gMonolith, gInsetFront };
   }, []);
 
   return (
     <group name="kyzyne-k-sculpture" position={[0, 0, 0]}>
-      {/* Precision Controlled Lighting for Architectural Reflections */}
-      <ambientLight intensity={0.4} color="#0A1020" />
-      <directionalLight position={[4, 5, 6]} intensity={1.8} color="#F7F5EF" />
-      <directionalLight position={[-5, -3, -4]} intensity={1.2} color="#3B5BFF" />
-      <pointLight position={[0.4, 0.2, 0.5]} intensity={2.8} distance={4.5} color="#22D3EE" />
-      <pointLight position={[-1.2, -1.0, 0.8]} intensity={1.5} distance={3.5} color="#D8C7A3" />
+      {/* Precision Controlled Warm Architectural Lighting */}
+      <ambientLight intensity={0.5} color="#0E121B" />
+      <directionalLight position={[5, 6, 6]} intensity={2.0} color="#FFF8EE" />
+      <directionalLight position={[-5, -4, -4]} intensity={1.2} color="#E8DFD1" />
+      <pointLight position={[0, 0, 3]} intensity={1.5} distance={6} color="#E5D7B8" />
 
-      {/* Main Structural Vertical Stem */}
-      <group name="part-stem" position={[-0.75, 0, 0]}>
-        <mesh geometry={kGeometries.gStem} material={f.titanium} castShadow receiveShadow />
+      {/* Main Symmetrical Monolithic 'K' Sculpture */}
+      <group name="part-monolith-k" position={[0, 0, 0]}>
+        <mesh geometry={kGeometries.gMonolith} material={f.titanium} castShadow receiveShadow />
       </group>
 
-      {/* Upper Arm with Warm Sand Bevel Reflection */}
-      <group name="part-upper-arm" position={[0.48, 0.68, 0.02]}>
-        <mesh geometry={kGeometries.gUpper} material={f.titanium} castShadow receiveShadow />
-        <mesh geometry={kGeometries.gChampEdge} material={f.champagneBevel} position={[-0.04, 0.02, 0.01]} />
+      {/* Front Symmetrical Champagne Inlay Detail */}
+      <group name="part-inset-front" position={[0, 0, 0.26]}>
+        <mesh geometry={kGeometries.gInsetFront} material={f.champagneAccent} castShadow receiveShadow />
       </group>
 
-      {/* Lower Arm with Royal Blue Accent Accentuation */}
-      <group name="part-lower-arm" position={[0.42, -0.78, -0.02]}>
-        <mesh geometry={kGeometries.gLower} material={f.titanium} castShadow receiveShadow />
-      </group>
-
-      {/* Royal Blue Architectural Connector Node */}
-      <group name="part-joint-node" position={[-0.2, -0.05, 0.01]}>
-        <mesh geometry={kGeometries.gRoyalJoint} material={f.royalBlueMetal} castShadow />
-      </group>
-
-      {/* Recessed Electric Cyan Glow Blade Core */}
-      <group name="part-cyan-blade" position={[-0.12, 0, 0]}>
-        <mesh geometry={kGeometries.gCyanBlade} material={f.cyanCore} />
+      {/* Back Symmetrical Champagne Inlay Detail */}
+      <group name="part-inset-back" position={[0, 0, -0.26]}>
+        <mesh geometry={kGeometries.gInsetFront} material={f.champagneAccent} castShadow receiveShadow />
       </group>
     </group>
   );
