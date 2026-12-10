@@ -1,26 +1,12 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useTransform, type MotionValue, AnimatePresence } from "motion/react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import HorizontalScrollSection from "@/components/animation/HorizontalScrollSection";
-import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
-import { useKitMotion, type KitMotion } from "@/components/kit/kitMotion";
+import PerspectiveTiles, { type CaseStudyTile } from "@/components/showcase/PerspectiveTiles";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-export type CaseStudy = {
-  title: string;
-  category: string;
-  tagline: string;
-  description: string;
-  rationale: string;
-  intendedAction: string;
-  imageSrc: string;
-  imageAlt?: string;
-  badge?: string;
-  clientType?: string;
-  impactMetric?: string;
-};
+export type CaseStudy = CaseStudyTile;
 
 type GalleryWordPanelsProps = {
   label?: string;
@@ -85,162 +71,6 @@ const DEFAULT_ITEMS: CaseStudy[] = [
   },
 ];
 
-const COPIES = 4;
-
-function Header({ label, title, kit, reduce }: { label: string; title: string; kit: KitMotion; reduce: boolean | null }) {
-  const words = title.trim().split(/\s+/).filter(Boolean);
-  const steps = Math.max(1, label.length);
-  const typed = steps * 0.02;
-  return (
-    <div className="flex flex-col gap-[1.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--gap)]">
-      <div className="flex min-w-0 flex-col gap-[1.75rem] lg:gap-[2.5rem]">
-        {label && (
-          <div className="flex items-center gap-[14px] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
-            <span className="size-2 rounded-full bg-[var(--cyan)]" />
-            <motion.p
-              initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-              whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-              viewport={{ once: true }}
-              transition={{ duration: typed, ease: (t: number) => Math.floor(t * steps) / steps }}
-              className="whitespace-nowrap text-[var(--cyan)] font-semibold tracking-widest"
-            >
-              {label}
-            </motion.p>
-          </div>
-        )}
-        {words.length > 0 && (
-          <h2 aria-label={title} className="max-w-[14em] text-balance font-heading text-[length:var(--text-h2)] leading-none tracking-[-0.045em]">
-            {words.map((word, i) => (
-              <div key={i} aria-hidden="true" className="mr-[0.25em] -mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top last:mr-0">
-                <motion.div
-                  initial={reduce ? false : { y: "110%" }}
-                  whileInView={{ y: "0%" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: kit.slow, ease: kit.ease, delay: typed * 0.5 + i * 0.04 }}
-                >
-                  {word}
-                </motion.div>
-              </div>
-            ))}
-          </h2>
-        )}
-      </div>
-      <div className="hidden lg:block font-mono text-xs uppercase tracking-wider text-muted-foreground">
-        Click any panel to explore full concept build breakdown →
-      </div>
-    </div>
-  );
-}
-
-function Panel({
-  item,
-  index,
-  total,
-  x,
-  kit,
-  reduce,
-  onSelect,
-}: {
-  item: CaseStudy;
-  index: number;
-  total: number;
-  x: MotionValue<number>;
-  kit: KitMotion;
-  reduce: boolean | null;
-  onSelect: (item: CaseStudy) => void;
-}) {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const geo = useRef({ base: 0, width: 1, view: 1 });
-  const isAccent = index % 2 === 1;
-  const dir = index % 2 === 0 ? 1 : -1;
-
-  useEffect(() => {
-    const row = rowRef.current;
-    if (!row) return;
-    const measure = () => {
-      const rect = row.getBoundingClientRect();
-      geo.current = { base: rect.left - x.get(), width: rect.width || 1, view: window.innerWidth || 1 };
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(row);
-    return () => observer.disconnect();
-  }, [x]);
-
-  const offset = (v: number) => {
-    const { base, width, view } = geo.current;
-    return base + v + width / 2 - view / 2;
-  };
-  const wordX = useTransform(x, (v) => -offset(v) * 0.4 * dir);
-  const wordOpacity = useTransform(x, (v) => 0.15 + 0.85 * Math.max(0, 1 - Math.abs(offset(v)) / (geo.current.view * 0.5)));
-
-  const number = String(index + 1).padStart(2, "0");
-  const count = String(total).padStart(2, "0");
-
-  return (
-    <article className="h-[max(22rem,calc(100svh-28rem))] w-[100vw] px-[var(--gutter)] lg:h-[max(26rem,calc(100svh-16rem))]">
-      <div
-        onClick={() => onSelect(item)}
-        className={cn(
-          "grid size-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-[var(--gutter)] cursor-pointer transition-all duration-300 group border",
-          isAccent ? "border-[var(--primary)] bg-[rgba(59,91,255,0.08)] text-foreground backdrop-blur-[12px] hover:border-[var(--cyan)]" : "kit-glass hover:border-[var(--primary)]"
-        )}
-      >
-        <div className="flex items-start justify-between gap-6 font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
-          <div className="flex items-center gap-3">
-            <span className="text-[var(--cyan)] font-bold">{number}</span>
-            <span className="text-muted-foreground">/ {item.category}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="rounded-full bg-[var(--coral)]/15 border border-[var(--coral)]/40 px-2.5 py-0.5 text-[10px] text-[var(--coral)] font-semibold tracking-wider">
-              {item.badge ?? "Fictional Concept Build"}
-            </span>
-            <span className="whitespace-nowrap text-muted-foreground">{number} / {count}</span>
-          </div>
-        </div>
-
-        <div
-          ref={rowRef}
-          aria-hidden="true"
-          className="relative flex items-center overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
-        >
-          <motion.div
-            style={reduce ? undefined : { x: wordX, opacity: wordOpacity }}
-            className="absolute left-1/2 top-1/2 flex w-max -translate-x-1/2 -translate-y-1/2 items-center gap-[0.22em] whitespace-nowrap font-heading text-[length:min(clamp(4.5rem,16vw,16rem),24svh)] leading-none tracking-[-0.065em] will-change-transform"
-          >
-            {Array.from({ length: COPIES }, (_, i) => (
-              <div key={i} className="flex items-center gap-[0.22em]">
-                <p>{item.title}</p>
-                <div className="size-[0.13em] rounded-full bg-[var(--cyan)]" />
-              </div>
-            ))}
-          </motion.div>
-        </div>
-
-        <div className="relative z-10 flex items-end justify-between gap-[var(--gap)] pt-2 border-t border-border/40">
-          <motion.div initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.2 }} className="w-[clamp(9rem,18vw,18rem)] shrink-0">
-            <motion.div
-              variants={reduce ? undefined : { hidden: { clipPath: "inset(100% 0 0 0)" }, shown: { clipPath: "inset(0% 0 0 0)" } }}
-              transition={{ duration: kit.slow, ease: kit.ease }}
-            >
-              <motion.div variants={reduce ? undefined : { hidden: { scale: 1.08 }, shown: { scale: 1 } }} transition={{ duration: kit.slow, ease: kit.ease }}>
-                <ImageScrollParallax imageSrc={item.imageSrc} imageAlt={item.imageAlt ?? item.title} strength={0.1} className="rounded aspect-video object-cover border border-border" />
-              </motion.div>
-            </motion.div>
-          </motion.div>
-
-          <div className="flex flex-col items-end gap-2 text-right">
-            <p className="max-w-[25rem] text-balance text-[length:var(--text-small)] leading-[1.5] opacity-90 lg:text-[length:var(--text-body)] font-heading">{item.tagline}</p>
-            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-[var(--cyan)] group-hover:underline flex items-center gap-1">
-              Explore Concept Breakdown <span className="transition-transform group-hover:translate-x-1">→</span>
-            </span>
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 export default function GalleryWordPanels({
   label = "01 / FLAGSHIP WORK",
   title = "Case Studies built to earn trust.",
@@ -248,28 +78,33 @@ export default function GalleryWordPanels({
   ariaLabel,
   className,
 }: GalleryWordPanelsProps) {
-  const reduce = useReducedMotion();
-  const kit = useKitMotion();
-  const x = useMotionValue(0);
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
 
   return (
-    <section aria-label={ariaLabel ?? "Selected work"} className={cn("relative overflow-x-clip text-foreground", className)}>
-      <HorizontalScrollSection
-        compact
-        progress={false}
-        x={x}
-        header={<Header label={label} title={title} kit={kit} reduce={reduce} />}
-        headerClassName="w-[var(--container)] max-w-none px-0"
-        trackClassName="gap-0 px-0 md:gap-0"
-        className="py-0"
-      >
-        {items.map((item, index) => (
-          <Panel key={index} item={item} index={index} total={items.length} x={x} kit={kit} reduce={reduce} onSelect={setSelectedCase} />
-        ))}
-      </HorizontalScrollSection>
+    <section aria-label={ariaLabel ?? "Selected work"} className={cn("relative overflow-x-clip text-foreground py-[var(--section-space)]", className)}>
+      <div className="w-[var(--container)] mx-auto mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <div className="flex items-center gap-3 font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-[var(--cyan)] mb-3">
+            <span className="size-2 rounded-full bg-[var(--cyan)] animate-pulse" />
+            <span className="font-semibold tracking-widest">{label}</span>
+          </div>
+          <h2 className="font-heading text-[length:var(--text-h2)] leading-none tracking-[-0.045em] text-foreground">
+            {title}
+          </h2>
+        </div>
+        <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground max-w-xs md:text-right">
+          3D Interactive Photo Ring • Click any project to explore breakdown →
+        </div>
+      </div>
 
-      {/* Expandable Case Study Modal */}
+      {/* 3D Turning Photo Ring */}
+      <PerspectiveTiles
+        items={items}
+        onSelect={(item) => setSelectedCase(item)}
+        ariaLabel="Interactive Case Studies 3D Ring"
+      />
+
+      {/* Expandable Case Study Breakdown Modal */}
       <AnimatePresence>
         {selectedCase && (
           <motion.div
@@ -288,7 +123,7 @@ export default function GalleryWordPanels({
             >
               <button
                 onClick={() => setSelectedCase(null)}
-                className="absolute top-6 right-6 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-muted-foreground hover:text-[var(--cyan)] transition-colors"
+                className="absolute top-6 right-6 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-muted-foreground hover:text-[var(--cyan)] transition-colors cursor-pointer"
               >
                 [ Close ]
               </button>
