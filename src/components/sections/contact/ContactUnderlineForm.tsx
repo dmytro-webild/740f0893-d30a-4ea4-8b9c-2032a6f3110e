@@ -1,11 +1,6 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import BlurReveal from "@/components/kit/BlurReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
-
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "textarea"; placeholder?: string; required?: boolean };
 
@@ -34,7 +29,7 @@ const DEFAULT_FIELDS: Field[] = [
 const DEFAULT_SERVICES = ["Starter Site", "Growth Site", "Premium Custom Build", "Brand Strategy"];
 const DEFAULT_BUDGETS = ["$3,000 – $5,000", "$5,000 – $10,000", "$10,000 – $20,000", "$20,000+"];
 
-const ContactUnderlineForm = ({
+export default function ContactUnderlineForm({
   title = "Start your Kyzyne project.",
   fields = DEFAULT_FIELDS,
   servicesLabel = "Service Tier",
@@ -47,190 +42,143 @@ const ContactUnderlineForm = ({
   errorText = "Submission Failed — Please Retry",
   ariaLabel,
   className,
-}: ContactUnderlineFormProps) => {
-  const reduce = !!useReducedMotion();
-  const live = !reduce;
-  const { ease, base, slow } = useKitMotion();
+}: ContactUnderlineFormProps) {
   const [activeService, setActiveService] = useState(0);
   const [activeBudget, setActiveBudget] = useState(1);
   const form = useSiteForm();
-  const words = title.trim().split(/\s+/);
-  const rise = (i: number) => ({ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { duration: slow * 0.7, ease, delay: 0.1 + i * 0.06 } } });
-  const wipe = (i: number) => ({ hidden: { clipPath: "inset(0 100% 0 0)" }, shown: { clipPath: "inset(0 0% 0 0)", transition: { duration: slow, ease, delay: 0.15 + i * 0.06 } } });
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
-        <div className="flex flex-col gap-3">
-          <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent">06 / INITIATE PROJECT</p>
-          <motion.h2
-            aria-label={title}
-            initial={live ? "hidden" : false}
-            whileInView="shown"
-            viewport={{ once: true, amount: 0.5 }}
-            className="flex max-w-[14em] flex-wrap gap-x-[0.25em] font-heading text-[length:var(--text-h1)] leading-tight"
-          >
-            {words.map((word, i) => (
-              <div key={`${word}-${i}`} aria-hidden="true" className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
-                <motion.div variants={{ hidden: { y: "110%" }, shown: { y: "0%", transition: { duration: slow, ease, delay: i * 0.04 } } }} className="whitespace-nowrap">
-                  {word}
-                </motion.div>
-              </div>
-            ))}
-          </motion.h2>
+    <section id="contact" data-drift="hero" aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+        <div className="flex flex-col gap-3 border-b border-border pb-6">
+          <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+            06 / INITIATE PROJECT
+          </BlurReveal>
+          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[16ch] text-balance text-[length:var(--text-h1)] font-light" />
         </div>
 
-        <div className="grid gap-[clamp(1.5rem,3vw,3rem)] lg:grid-cols-12 lg:gap-[var(--gap)]">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Form Side */}
-          <motion.form
-            onSubmit={form.onSubmit}
-            initial={live ? "hidden" : false}
-            whileInView="shown"
-            viewport={{ once: true }}
-            className="flex flex-col gap-[clamp(1.5rem,2.4vw,2rem)] lg:col-span-8"
-          >
+          <form onSubmit={form.onSubmit} className="flex flex-col gap-6 lg:col-span-8">
             {form.honeypot}
 
-            {fields.map((field, i) => (
-              <motion.label key={field.name} variants={rise(i)} className="group flex flex-col gap-[0.75rem]">
-                <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.2] tracking-[var(--label-tracking)] text-muted-foreground group-focus-within:text-accent transition-colors">
+            {fields.map((field) => (
+              <BlurReveal key={field.name} className="flex flex-col gap-2">
+                <label htmlFor={field.name} className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">
                   {field.required ? `${field.label} *` : field.label}
-                </p>
+                </label>
                 {field.type === "textarea" ? (
                   <textarea
+                    id={field.name}
                     name={field.name}
                     placeholder={field.placeholder}
                     required={field.required}
                     rows={3}
-                    className="w-full resize-none bg-transparent pb-[0.75rem] text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.03em] text-foreground outline-none placeholder:text-muted-foreground/50"
+                    className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground placeholder:text-muted-foreground/40"
                   />
                 ) : (
                   <input
+                    id={field.name}
                     name={field.name}
                     type={field.type ?? "text"}
                     placeholder={field.placeholder}
                     required={field.required}
-                    className="w-full bg-transparent pb-[0.75rem] text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.03em] text-foreground outline-none placeholder:text-muted-foreground/50"
+                    className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground placeholder:text-muted-foreground/40"
                   />
                 )}
-                <motion.div variants={wipe(i)} aria-hidden="true" className="-mt-[0.75rem] h-px w-full bg-border transition-colors duration-300 group-focus-within:bg-accent" />
-              </motion.label>
+              </BlurReveal>
             ))}
 
             {/* Service Package Selection */}
             {services.length > 0 && (
-              <motion.fieldset
-                initial={live ? { opacity: 0, y: 24 } : false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: slow * 0.5, ease }}
-                className="flex flex-col gap-[0.75rem]"
-              >
-                <legend className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-1">{servicesLabel} *</legend>
-                <div className="flex flex-wrap gap-[0.5rem]">
+              <BlurReveal className="flex flex-col gap-2 pt-2">
+                <p className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">{servicesLabel} *</p>
+                <div className="flex flex-wrap gap-2">
                   {services.map((service, i) => (
                     <button
                       key={`${service}-${i}`}
                       type="button"
                       aria-pressed={activeService === i}
                       onClick={() => setActiveService(i)}
-                      className={cn(
-                        "min-h-[2.75rem] whitespace-nowrap border px-[0.875rem] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-colors cursor-pointer",
-                        activeService === i ? "border-accent text-accent font-bold bg-accent/10" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
-                      )}
-                      style={{ transitionDuration: `${base * 0.5}s` }}
+                      className={`min-h-[2.5rem] border px-3.5 font-mono text-[length:var(--text-label)] uppercase transition-colors cursor-pointer ${
+                        activeService === i ? "border-foreground text-foreground bg-foreground/10" : "border-border text-muted-foreground hover:border-foreground"
+                      }`}
                     >
                       {service}
                     </button>
                   ))}
                 </div>
                 <input type="hidden" name="service" value={services[activeService] ?? ""} />
-              </motion.fieldset>
+              </BlurReveal>
             )}
 
             {/* Budget Range Selection */}
             {budgets.length > 0 && (
-              <motion.fieldset
-                initial={live ? { opacity: 0, y: 24 } : false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: slow * 0.5, ease }}
-                className="flex flex-col gap-[0.75rem]"
-              >
-                <legend className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-1">{budgetsLabel} *</legend>
-                <div className="flex flex-wrap gap-[0.5rem]">
+              <BlurReveal className="flex flex-col gap-2 pt-2">
+                <p className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">{budgetsLabel} *</p>
+                <div className="flex flex-wrap gap-2">
                   {budgets.map((b, i) => (
                     <button
                       key={`${b}-${i}`}
                       type="button"
                       aria-pressed={activeBudget === i}
                       onClick={() => setActiveBudget(i)}
-                      className={cn(
-                        "min-h-[2.75rem] whitespace-nowrap border px-[0.875rem] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-colors cursor-pointer",
-                        activeBudget === i ? "border-accent text-accent font-bold bg-accent/10" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
-                      )}
-                      style={{ transitionDuration: `${base * 0.5}s` }}
+                      className={`min-h-[2.5rem] border px-3.5 font-mono text-[length:var(--text-label)] uppercase transition-colors cursor-pointer ${
+                        activeBudget === i ? "border-foreground text-foreground bg-foreground/10" : "border-border text-muted-foreground hover:border-foreground"
+                      }`}
                     >
                       {b}
                     </button>
                   ))}
                 </div>
                 <input type="hidden" name="budget" value={budgets[activeBudget] ?? ""} />
-              </motion.fieldset>
+              </BlurReveal>
             )}
 
             {button && (
-              <motion.div
-                initial={live ? { opacity: 0, y: 24 } : false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: slow * 0.5, ease }}
-                className="pt-[0.5rem]"
-              >
-                <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full lg:w-auto lg:min-w-[15rem]">
+              <BlurReveal className="pt-4">
+                <button type="submit" disabled={form.sent || form.sending} className="btn-primary w-full sm:w-auto">
                   <span className="btn-label">{form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : button.text}</span>
                 </button>
-              </motion.div>
+              </BlurReveal>
             )}
-          </motion.form>
+          </form>
 
           {/* Sidebar Contact Info */}
-          <div className="lg:col-span-4 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-border pt-8 lg:pt-0 lg:pl-10">
+          <div className="lg:col-span-4 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-border pt-8 lg:pt-0 lg:pl-8 font-mono text-[length:var(--text-label)]">
             <div className="flex flex-col gap-6">
               <div>
-                <h4 className="font-mono text-[length:var(--text-label)] uppercase text-accent tracking-widest">Founder Contact</h4>
-                <p className="mt-2 font-heading text-[length:var(--text-body-lg)] text-foreground font-bold">Jakai Flagg</p>
-                <p className="text-[length:var(--text-small)] text-muted-foreground">Lead Design Engineer</p>
+                <h4 className="uppercase text-muted-foreground">Founder Contact</h4>
+                <p className="mt-1 font-heading text-[length:var(--text-h3)] text-foreground font-light">Jakai Flagg</p>
+                <p className="text-muted-foreground">Lead Design Engineer</p>
               </div>
 
               <div>
-                <h4 className="font-mono text-[length:var(--text-label)] uppercase text-accent tracking-widest">Studio Email</h4>
-                <a href="mailto:Kyzyne.studio@gmail.com" className="mt-1 block font-mono text-[length:var(--text-body)] text-foreground hover:text-accent transition-colors">
+                <h4 className="uppercase text-muted-foreground">Studio Email</h4>
+                <a href="mailto:Kyzyne.studio@gmail.com" className="mt-1 block text-foreground hover:underline">
                   Kyzyne.studio@gmail.com
                 </a>
               </div>
 
               <div>
-                <h4 className="font-mono text-[length:var(--text-label)] uppercase text-accent tracking-widest">Direct Line</h4>
-                <a href="tel:2408020625" className="mt-1 block font-mono text-[length:var(--text-body)] text-foreground hover:text-accent transition-colors">
+                <h4 className="uppercase text-muted-foreground">Direct Phone</h4>
+                <a href="tel:2408020625" className="mt-1 block text-foreground hover:underline">
                   240-802-0625
                 </a>
               </div>
 
               <div>
-                <h4 className="font-mono text-[length:var(--text-label)] uppercase text-accent tracking-widest">Studio HQ</h4>
-                <p className="mt-1 text-[length:var(--text-small)] text-muted-foreground">South Florida • Partnering with ambitious local businesses nationwide</p>
+                <h4 className="uppercase text-muted-foreground">Studio HQ</h4>
+                <p className="mt-1 text-muted-foreground">South Florida · Partnering with ambitious local businesses nationwide</p>
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-border font-mono text-[length:var(--text-label)] text-muted-foreground">
-              <p>Responses guaranteed within 24 hours.</p>
+            <div className="mt-8 pt-6 border-t border-border text-muted-foreground">
+              <p>Direct responses within 24 hours.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default ContactUnderlineForm;
+}

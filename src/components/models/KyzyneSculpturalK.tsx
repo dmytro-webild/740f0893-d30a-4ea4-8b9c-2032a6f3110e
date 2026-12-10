@@ -7,7 +7,7 @@ export default function KyzyneSculpturalK() {
     () => ({
       titanium: new THREE.MeshPhysicalMaterial({
         name: "titanium",
-        color: new THREE.Color("#0E1420"),
+        color: new THREE.Color("#0d0d0d"),
         metalness: 0.94,
         roughness: 0.15,
         clearcoat: 0.95,
@@ -16,7 +16,7 @@ export default function KyzyneSculpturalK() {
       }),
       champagneAccent: new THREE.MeshStandardMaterial({
         name: "champagneAccent",
-        color: new THREE.Color("#D8C7A3"),
+        color: new THREE.Color("#ffffff"),
         metalness: 0.92,
         roughness: 0.18,
       }),

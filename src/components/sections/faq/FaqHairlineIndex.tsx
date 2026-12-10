@@ -1,10 +1,5 @@
 import { useId, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
-
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+import BlurReveal from "@/components/kit/BlurReveal";
 
 type Question = { title: string; description: string };
 
@@ -35,112 +30,65 @@ const DEFAULT_QUESTIONS: Question[] = [
   },
   {
     title: "How do we schedule a free project discovery call?",
-    description: "Fill out our project inquiry form above, email founder Jakai Flagg directly at Kyzyne.studio@gmail.com, or reach us at 240-802-0625.",
+    description: "Fill out our project inquiry form below, email founder Jakai Flagg directly at Kyzyne.studio@gmail.com, or reach us at 240-802-0625.",
   },
 ];
 
-const FaqHairlineIndex = ({
+const STAR = "M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6 4.6 17.4";
+
+export default function FaqHairlineIndex({
   tag = "07 / FREQUENTLY ASKED QUESTIONS",
   title = "Clear answers before kickoff.",
   items = DEFAULT_QUESTIONS,
   ariaLabel,
   className,
-}: FaqHairlineIndexProps) => {
+}: FaqHairlineIndexProps) {
   const [open, setOpen] = useState<number | null>(0);
-  const reduce = useReducedMotion();
-  const { ease, base, slow } = useKitMotion();
   const id = useId();
-  const typing = (tag?.length ?? 0) * 0.02;
-  const words = title.split(" ");
 
   return (
-    <section
-      aria-label={ariaLabel ?? title}
-      className={cn("relative py-[var(--section-space)] text-[#0A1020]", className)}
-    >
-      <div className="bg-[#F7F5EF] border-y-4 border-[#3B5BFF] shadow-2xl mx-auto grid w-[var(--container)] gap-[clamp(1.5rem,3vw,3rem)] p-[1.5rem] lg:grid-cols-12 lg:gap-[var(--gap)] lg:p-[clamp(2.5rem,4vw,4rem)]">
-        <div className="flex flex-col lg:col-span-5">
-          {tag && (
-            <div className="flex flex-wrap items-center gap-x-[14px] gap-y-1 font-mono text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)]">
-              <motion.p
-                initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-                whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-                viewport={{ once: true }}
-                transition={{ duration: typing, ease: "linear" }}
-                className="whitespace-nowrap text-[#3B5BFF] font-bold tracking-widest"
-              >
-                {tag}
-              </motion.p>
-            </div>
-          )}
-          <motion.h2
-            aria-label={title}
-            initial={reduce ? false : "hidden"}
-            whileInView="show"
-            viewport={{ once: true }}
-            transition={{ staggerChildren: 0.04, delayChildren: 0.15 }}
-            className="mt-6 max-w-[10em] font-heading text-[length:var(--text-h2)] leading-[1.02] text-[#0A1020] lg:mt-9"
-          >
-            {words.map((word, index) => (
-              <div key={index} aria-hidden="true" className={cn("-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top", index < words.length - 1 && "mr-[0.25em]")}>
-                <motion.div variants={{ hidden: { y: "110%" }, show: { y: "0%" } }} transition={{ duration: slow, ease }} className="inline-block">
-                  {word}
-                </motion.div>
-              </div>
-            ))}
-          </motion.h2>
-
-          <div className="mt-8 p-4 bg-[#0A1020]/5 border border-[#0A1020]/10 rounded font-mono text-xs uppercase text-[#0A1020]/80 leading-relaxed">
-            Have a custom requirement or specific system integration? Email <a href="mailto:Kyzyne.studio@gmail.com" className="text-[#3B5BFF] font-bold underline">Kyzyne.studio@gmail.com</a>
-          </div>
-        </div>
-        <ul className="self-start border-t border-[#0A1020]/20 lg:col-span-7">
-          {items.map((item, index) => {
-            const isOpen = open === index;
+    <section data-drift="stars" aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+        <svg viewBox="0 0 22 22" aria-hidden="true" className="mb-[1.125rem] size-[1.125rem] text-foreground">
+          <path d={STAR} stroke="currentColor" strokeWidth="1.4" fill="none" />
+        </svg>
+        {tag && (
+          <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-3">
+            {tag}
+          </BlurReveal>
+        )}
+        <BlurReveal as="h2" className="max-w-[22ch] text-balance text-center text-[length:var(--text-h2)] font-light">
+          {title}
+        </BlurReveal>
+        <ul className="mt-[clamp(1.5rem,3vw,3rem)] w-full max-w-[42rem]">
+          {items.map((item, i) => {
+            const expanded = open === i;
             return (
-              <li key={index} className="border-b border-[#0A1020]/20">
+              <li key={i} className="border-b border-border">
                 <button
                   type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`${id}-${index}`}
-                  onClick={() => setOpen(isOpen ? null : index)}
-                  className="grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-[clamp(0.5rem,1.4vw,1.25rem)] py-[clamp(1.1rem,1.8vw,1.6rem)] text-left outline-none focus-visible:ring-2 focus-visible:ring-[#3B5BFF] lg:grid-cols-[4rem_1fr_auto] group"
+                  id={`${id}-q${i}`}
+                  aria-expanded={expanded}
+                  aria-controls={`${id}-a${i}`}
+                  onClick={() => setOpen(expanded ? null : i)}
+                  className="flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left text-[length:var(--text-label)] uppercase tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
                 >
-                  <p className="font-mono text-[length:var(--text-label)] leading-[1.5] text-[#3B5BFF] font-bold">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="min-w-0 font-heading text-balance text-[length:var(--text-h3)] leading-[1.1] tracking-[-0.03em] text-[#0A1020] group-hover:text-[#3B5BFF] transition-colors">{item.title}</h3>
-                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-[clamp(0.875rem,1.2vw,1.125rem)] shrink-0 self-center text-[#3B5BFF]" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <path d="M1 8h14" />
-                    <path d="M8 1v14" className={cn("origin-center transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]", isOpen && "scale-y-0")} />
-                  </svg>
+                  <p className="text-balance font-mono text-[length:var(--text-small)] font-normal text-foreground">{item.title}</p>
+                  <div aria-hidden="true" className="relative size-3 flex-none">
+                    <div className="absolute inset-x-0 top-1/2 h-px bg-current" />
+                    <div className={`absolute inset-x-0 top-1/2 h-px bg-current transition-transform duration-[400ms] ease-[var(--ease-out)] ${expanded ? "rotate-0" : "rotate-90"}`} />
+                  </div>
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`${id}-${index}`}
-                      initial={reduce ? false : { height: 0 }}
-                      animate={{ height: "auto" }}
-                      exit={reduce ? undefined : { height: 0 }}
-                      transition={{ duration: base, ease }}
-                      className="overflow-hidden"
-                    >
-                      <motion.div
-                        initial={reduce ? false : { clipPath: "inset(0 0 100% 0)" }}
-                        animate={{ clipPath: "inset(0 0 0% 0)" }}
-                        transition={{ duration: base, ease }}
-                        className="pb-[clamp(1.1rem,1.8vw,1.6rem)] pl-[calc(2.5rem+clamp(0.5rem,1.4vw,1.25rem))] pr-[clamp(2rem,4vw,3rem)] lg:pl-[calc(4rem+clamp(0.5rem,1.4vw,1.25rem))]"
-                      >
-                        <motion.p
-                          initial={reduce ? false : { y: 16, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          transition={{ duration: base, ease, delay: 0.1 }}
-                          className="max-w-[34em] text-[length:var(--text-body)] leading-[1.55] text-[#0A1020]/80 font-sans"
-                        >
-                          {item.description}
-                        </motion.p>
-                      </motion.div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  id={`${id}-a${i}`}
+                  role="region"
+                  aria-labelledby={`${id}-q${i}`}
+                  className={`grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out)] ${expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                >
+                  <p className={`max-w-[36rem] overflow-hidden text-[length:var(--text-small)] leading-[1.5] text-muted-foreground ${expanded ? "pb-5" : ""}`}>
+                    {item.description}
+                  </p>
+                </div>
               </li>
             );
           })}
@@ -148,6 +96,4 @@ const FaqHairlineIndex = ({
       </div>
     </section>
   );
-};
-
-export default FaqHairlineIndex;
+}

@@ -1,10 +1,4 @@
-import { Fragment } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
-
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+import BlurReveal from "@/components/kit/BlurReveal";
 
 type Spec = { label: string; value: string };
 
@@ -26,6 +20,8 @@ type PricingScopeColumnsProps = {
   ariaLabel?: string;
   className?: string;
 };
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 const DEFAULT_PLANS: Plan[] = [
   {
@@ -63,133 +59,80 @@ const DEFAULT_PLANS: Plan[] = [
     specs: [
       { label: "Scope", value: "Full custom architecture" },
       { label: "Timeline", value: "5 to 7 weeks build" },
-      { label: "Art Direction", value: "Bespoke WebGL & 3D K stage" },
+      { label: "Art Direction", value: "Bespoke WebGL & 3D stage" },
       { label: "Deliverables", value: "Complete design system" },
     ],
     button: { text: "Select Flagship", href: "#contact" },
   },
 ];
 
-const PricingScopeColumns = ({
-  tag = "04 / STUDIO SERVICES & SCOPE",
+export default function PricingScopeColumns({
+  tag = "04B / TIERED INVESTMENT SCOPE",
   title = "Transparent scope. Direct investment.",
   description = "No bloated agency retainers. Every build includes direct founder engineering, responsive optimization, and clean code delivery.",
   items = DEFAULT_PLANS,
   ariaLabel,
   className,
-}: PricingScopeColumnsProps) => {
-  const reduce = useReducedMotion() ?? false;
-  const kit = useKitMotion();
-  const words = title ? title.split(/\s+/) : [];
-  const labelSteps = tag.length;
-
+}: PricingScopeColumnsProps) {
   return (
-    <section
-      aria-label={ariaLabel ?? title ?? "Pricing"}
-      className={cn("relative py-[var(--section-space)] text-foreground", className)}
-    >
-      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)]">
-        <div className="flex items-center gap-[0.875rem]">
-          <motion.p
-            initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
-            whileInView={{ clipPath: "" }}
-            viewport={{ once: true }}
-            transition={{ duration: labelSteps * 0.02, ease: (t: number) => Math.ceil(t * labelSteps) / labelSteps }}
-            className="whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-accent"
-          >
-            {tag}
-          </motion.p>
+    <section data-drift="galaxy" aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+        <div className="flex flex-col gap-4 border-b border-border pb-6">
+          {tag && (
+            <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+              {tag}
+            </BlurReveal>
+          )}
+          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
+          {description && (
+            <BlurReveal as="p" delay={0.15} className="max-w-[28rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
+              {description}
+            </BlurReveal>
+          )}
         </div>
 
-        <div className="mt-[1.75rem] lg:mt-[2.5rem]">
-          <div className="flex min-w-0 flex-col gap-[1.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[3rem]">
-            <h2 className="max-w-[12em] text-balance font-heading text-[length:var(--text-h2)] [overflow-wrap:anywhere]">
-              {words.map((word, i) => (
-                <Fragment key={i}>
-                  <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
-                    <motion.div
-                      initial={reduce ? false : { y: "110%" }}
-                      whileInView={{ y: "0%" }}
-                      viewport={{ once: true }}
-                      transition={{ duration: kit.base, ease: kit.ease, delay: labelSteps * 0.02 + i * 0.04 }}
-                      className="inline-block"
-                    >
-                      {word}
-                    </motion.div>
-                  </div>
-                  {i < words.length - 1 && " "}
-                </Fragment>
-              ))}
-            </h2>
-            {description && (
-              <motion.p
-                initial={reduce ? false : { opacity: 0, y: "1rem" }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-                className="max-w-[40rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground"
-              >
-                {description}
-              </motion.p>
-            )}
-          </div>
-        </div>
-
-        <ul className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-[0.75rem] lg:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] lg:gap-[1rem]">
+        <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
           {items.map((item, index) => (
-            <motion.li
+            <BlurReveal
               key={index}
-              initial={reduce ? false : "hide"}
-              whileInView="show"
-              viewport={{ once: true, margin: "" }}
-              className="h-full"
+              as="article"
+              delay={(index % 3) * 0.1}
+              className={`flex h-full flex-col gap-6 border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] p-[1.375rem] lg:p-8 ${item.highlighted ? "border-foreground" : "border-border"}`}
             >
-              <motion.div
-                variants={{
-                  hide: { opacity: 0, y: 24 },
-                  show: { opacity: 1, y: 0, transition: { duration: kit.slow, ease: kit.ease, delay: index * 0.08 } },
-                }}
-                className={cn(
-                  "kit-card flex h-full flex-col p-[clamp(1.25rem,1.8vw,1.5rem)] [container-type:inline-size] relative",
-                  item.highlighted && "border border-accent"
-                )}
-              >
-                {item.highlighted && (
-                  <span className="absolute -top-3 left-4 border border-accent bg-accent px-3 py-0.5 font-mono text-[0.65rem] font-bold uppercase tracking-widest text-accent-foreground">
-                    Most Popular
-                  </span>
-                )}
-                <h3 className="font-heading text-balance text-[length:var(--text-h3)] leading-[1.1] [overflow-wrap:anywhere]">{item.title}</h3>
-                {item.description && <p className="mt-[1rem] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{item.description}</p>}
-                <p className="mt-[clamp(2rem,3vw,3rem)] whitespace-nowrap font-heading text-[length:min(var(--text-h2),17cqi)] leading-[1] tracking-[var(--heading-tracking)]">{item.price}</p>
-                {item.period && <p className="mt-[0.75rem] whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-accent">{item.period}</p>}
-                {item.specs && item.specs.length > 0 && (
-                  <ul className="mt-[clamp(1.75rem,2.5vw,2.5rem)] flex flex-col gap-[1.5rem] border-t border-border pt-[1.5rem]">
-                    {item.specs.map((spec, s) => (
-                      <li key={s} className="flex flex-col gap-[0.5rem]">
-                        <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-accent">{spec.label}</p>
-                        <p className="text-[length:var(--text-body)] leading-[1.4] [overflow-wrap:anywhere]">{spec.value}</p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {item.button && (
-                  <div className="mt-auto pt-[clamp(2rem,3vw,2.5rem)]">
-                    <a href={item.button.href} className={item.highlighted ? "btn-primary w-full justify-between !px-[1.25rem] !py-[1rem]" : "btn-secondary w-full justify-between !px-[1.25rem] !py-[1rem]"}>
-                      <span className="btn-label">{item.button.text}</span>
-                      <svg aria-hidden="true" viewBox="0 0 12 12" className="size-[0.75rem]" fill="none" stroke="currentColor" strokeWidth="1.3">
-                        <path d="M2.5 9.5l7-7M3.5 2.5h5.5V8" />
-                      </svg>
-                    </a>
-                  </div>
-                )}
-              </motion.div>
-            </motion.li>
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="min-w-0 text-[length:var(--text-h3)] font-light [overflow-wrap:anywhere]">{item.title}</h3>
+                <p className="shrink-0 whitespace-nowrap font-mono text-[length:var(--text-label)] text-muted-foreground">{`[ ${pad(index + 1)} ]`}</p>
+              </div>
+
+              {item.price && (
+                <div className="flex flex-col gap-1.5 border-l border-muted-foreground pl-3.5">
+                  <p className="whitespace-nowrap text-[length:var(--text-h2)] font-light leading-[1] tracking-[-0.035em] tabular-nums">{item.price}</p>
+                  {item.period && <p className="whitespace-nowrap text-[length:var(--text-small)] font-mono text-muted-foreground">{item.period}</p>}
+                </div>
+              )}
+
+              {item.description && <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.description}</p>}
+
+              {item.specs && item.specs.length > 0 && (
+                <ul className="flex flex-col border-t border-border mt-auto pt-4">
+                  {item.specs.map((spec, s) => (
+                    <li key={s} className="flex flex-col gap-1 border-b border-border py-2.5 text-[length:var(--text-small)]">
+                      <p className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">{spec.label}</p>
+                      <p className="text-foreground">{spec.value}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {item.button && (
+                <a href={item.button.href} className={item.highlighted ? "btn-primary mt-auto w-full justify-center" : "btn-secondary mt-auto w-full justify-center"}>
+                  <span className="btn-label">{item.button.text}</span>
+                </a>
+              )}
+            </BlurReveal>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
-};
-
-export default PricingScopeColumns;
+}
