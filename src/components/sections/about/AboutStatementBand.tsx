@@ -32,7 +32,7 @@ const MonoLabel = ({ tag }: { tag?: string }) => {
           whileInView={{ clipPath: "inset(0 0% 0 0)" }}
           viewport={{ once: true }}
           transition={{ duration: typing, ease: "linear" }}
-          className="whitespace-nowrap text-[#D8C7A3] font-bold tracking-widest"
+          className="whitespace-nowrap text-[#3B5BFF] font-bold tracking-widest"
         >
           {tag}
         </motion.p>
@@ -65,10 +65,10 @@ const AboutStatementBand = ({
       className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}
     >
       {/* Warm Editorial Section Container */}
-      <div className="bg-[#F7F5EF] text-[#0A1020] rounded-none mx-auto flex w-[var(--container)] flex-col p-[1.75rem] lg:p-[clamp(2.5rem,4vw,4.5rem)] shadow-2xl border-y-4 border-[#D8C7A3]">
+      <div className="bg-[#F7F5EF] text-[#0A1020] rounded-none mx-auto flex w-[var(--container)] flex-col p-[1.75rem] lg:p-[clamp(2.5rem,4vw,4.5rem)] shadow-2xl border-y-4 border-[#3B5BFF]">
         <div className="flex items-center justify-between border-b border-[#0A1020]/15 pb-5">
           <MonoLabel tag={tag} />
-          <span className="font-mono text-[10px] uppercase tracking-widest bg-[#D8C7A3] text-[#0A1020] px-3 py-1 rounded font-bold">
+          <span className="font-mono text-[10px] uppercase tracking-widest bg-[#3B5BFF] text-[#F7F5EF] px-3 py-1 rounded font-bold">
             Founder Direct
           </span>
         </div>
@@ -98,19 +98,19 @@ const AboutStatementBand = ({
 
             <div className="mt-8 grid grid-cols-2 gap-4 pt-6 border-t border-[#0A1020]/15 font-mono text-xs uppercase tracking-wider text-[#0A1020]/80">
               <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-[#D8C7A3]" />
+                <span className="size-2 rounded-full bg-[#3B5BFF]" />
                 <span>Zero Account Managers</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-[#D8C7A3]" />
+                <span className="size-2 rounded-full bg-[#22D3EE]" />
                 <span>Bespoke Code & 3D</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-[#D8C7A3]" />
+                <span className="size-2 rounded-full bg-[#FF6B6B]" />
                 <span>South Florida Studio</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-[#D8C7A3]" />
+                <span className="size-2 rounded-full bg-[#3B5BFF]" />
                 <span>National Reach</span>
               </div>
             </div>
@@ -118,12 +118,12 @@ const AboutStatementBand = ({
 
           <div className="lg:col-span-5 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-[#0A1020]/15 pt-6 lg:pt-0 lg:pl-8">
             <div className="flex items-center gap-4 bg-[#0A1020]/5 p-4 border border-[#0A1020]/10 rounded">
-              <div className="size-14 rounded-full border-2 border-[#D8C7A3] bg-[#0A1020] flex items-center justify-center font-heading text-lg font-bold text-[#F7F5EF] shrink-0 shadow-md">
+              <div className="size-14 rounded-full border-2 border-[#3B5BFF] bg-[#0A1020] flex items-center justify-center font-heading text-lg font-bold text-[#F7F5EF] shrink-0 shadow-md">
                 JF
               </div>
               <div>
                 <h3 className="font-heading text-[length:var(--text-body-lg)] font-bold text-[#0A1020]">Jakai Flagg</h3>
-                <p className="font-mono text-[length:var(--text-label)] text-[#D8C7A3] uppercase font-bold tracking-wider">Founder & Lead Design Engineer</p>
+                <p className="font-mono text-[length:var(--text-label)] text-[#3B5BFF] uppercase font-bold tracking-wider">Founder & Lead Design Engineer</p>
                 <p className="font-mono text-[length:var(--text-label)] text-[#0A1020]/70">South Florida • Kyzyne Studio</p>
               </div>
             </div>
@@ -133,7 +133,7 @@ const AboutStatementBand = ({
             )}
 
             {button && (
-              <a href={button.href} className="inline-flex items-center justify-between gap-3 bg-[#0A1020] text-[#F7F5EF] hover:bg-[#D8C7A3] hover:text-[#0A1020] font-mono text-xs uppercase tracking-widest px-6 py-3 transition-colors duration-300 w-full">
+              <a href={button.href} className="inline-flex items-center justify-between gap-3 bg-[#0A1020] text-[#F7F5EF] hover:bg-[#3B5BFF] font-mono text-xs uppercase tracking-widest px-6 py-3 transition-colors duration-300 w-full">
                 <span>{button.text}</span>
                 <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M3 9l6-6M4 3h5v5" />

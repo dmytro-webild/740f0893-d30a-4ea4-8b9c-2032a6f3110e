@@ -10,11 +10,11 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #d8c7a3;
-  --primary-cta-text: #0a1020;
+  --primary-cta: #3b5bff;
+  --primary-cta-text: #f7f5ef;
   --secondary-cta: #121a2d;
   --secondary-cta-text: #f7f5ef;
-  --background-accent: #d8c7a3;
+  --background-accent: #3b5bff;
 
   --background: #0a1020;
   --foreground: #f7f5ef;
@@ -28,22 +28,22 @@
   --secondary-foreground: var(--secondary-cta-text);
   --muted: #121a2d;
   --muted-foreground: #94a3b8;
-  --accent: #d8c7a3;
-  --accent-foreground: #0a1020;
-  --cyan: #d8c7a3;
+  --accent: #3b5bff;
+  --accent-foreground: #f7f5ef;
+  --cyan: #22d3ee;
   --sand: #d8c7a3;
-  --coral: #d8c7a3;
+  --coral: #ff6b6b;
   --deep: #0a1020;
   --deep-foreground: #f7f5ef;
-  --destructive: #d8c7a3;
-  --destructive-foreground: #0a1020;
+  --destructive: #ff6b6b;
+  --destructive-foreground: #ffffff;
   --border: #1e2942;
   --input: #172136;
   --ring: var(--primary-cta);
-  --tint-1: #d8c7a3;
-  --tint-2: #f7f5ef;
+  --tint-1: #3b5bff;
+  --tint-2: #22d3ee;
   --tint-3: #d8c7a3;
-  --glow: #d8c7a3;
+  --glow: #3b5bff;
   --glass: rgba(18, 26, 45, 0.75);
   --accent-glass: color-mix(in srgb, var(--accent) 30%, transparent);
   --model-tone: dark;
