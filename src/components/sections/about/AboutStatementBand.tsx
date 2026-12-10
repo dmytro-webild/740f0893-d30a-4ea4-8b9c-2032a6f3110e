@@ -20,11 +20,11 @@ type AboutStatementBandProps = {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function AboutStatementBand({
-  tag = "02 / FOUNDER-LED STUDIO",
+  tag = "FOUNDER-LED STUDIO",
   title = "Direct collaboration with founder Jakai Flagg. Zero agency layers.",
   description = "Based in South Florida and engineering bespoke web flagships nationwide. I work directly with business owners to eliminate corporate bloat, translate core value into prestige, and convert casual visitors into lifetime clients.",
   button = { text: "Our process", href: "#process" },
-  visionTag = "03 / CORE PHILOSOPHY",
+  visionTag = "CORE PHILOSOPHY",
   items = [{ title: "PRECISION" }, { title: "PRESENCE" }, { title: "CONVERSION" }, { title: "SYSTEMS" }],
   line = "✦ Precision becoming presence.",
   ariaLabel,

@@ -12,6 +12,7 @@ export type PackageOption = {
 };
 
 type ContactUnderlineFormProps = {
+  tag?: string;
   title?: string;
   fields?: Field[];
   packagesLabel?: string;
@@ -45,6 +46,7 @@ const DEFAULT_PACKAGES: PackageOption[] = [
 ];
 
 export default function ContactUnderlineForm({
+  tag = "INITIATE PROJECT",
   title = "Start your Kyzyne project.",
   fields = DEFAULT_FIELDS,
   packagesLabel = "Package Choice",
@@ -63,9 +65,11 @@ export default function ContactUnderlineForm({
     <section id="contact" data-drift="hero" aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
       <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 lg:p-8 backdrop-blur-[14px]">
         <div className="flex flex-col gap-3 border-b border-border pb-6">
-          <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-            06 / INITIATE PROJECT
-          </BlurReveal>
+          {tag && (
+            <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+              {tag}
+            </BlurReveal>
+          )}
           <BlurReveal as="h2" words={title} delay={0.05} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
         </div>
 

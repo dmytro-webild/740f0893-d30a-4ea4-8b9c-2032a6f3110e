@@ -57,7 +57,7 @@ const StepItem = ({ item, index }: { item: Step; index: number }) => {
 };
 
 export default function ProcessBentoPanels({
-  tag = "05 / THE FOUR-STEP METHODOLOGY",
+  tag = "THE FOUR-STEP METHODOLOGY",
   title = "Our Process.",
   description = "A deliberate, founder-guided journey from strategy to live digital flagship.",
   items = DEFAULT_STEPS,

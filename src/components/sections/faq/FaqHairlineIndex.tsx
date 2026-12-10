@@ -37,7 +37,7 @@ const DEFAULT_QUESTIONS: Question[] = [
 const STAR = "M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6 4.6 17.4";
 
 export default function FaqHairlineIndex({
-  tag = "07 / FREQUENTLY ASKED QUESTIONS",
+  tag = "FREQUENTLY ASKED QUESTIONS",
   title = "Clear answers before kickoff.",
   items = DEFAULT_QUESTIONS,
   ariaLabel,

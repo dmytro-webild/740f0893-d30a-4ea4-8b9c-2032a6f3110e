@@ -113,12 +113,12 @@ const DEFAULT_CARE_PLANS: CarePlan[] = [
 const DEFAULT_CARE_NOTES = "Both plans are month-to-month. You own your domain. Unused edit time doesn’t roll over. New pages, redesigns, and domain renewals are separate.";
 
 export default function PricingScopeColumns({
-  tag = "04B / TIERED INVESTMENT SCOPE",
+  tag = "TIERED INVESTMENT SCOPE",
   title = "Transparent scope. Direct investment.",
   description = "No bloated agency retainers. Every build includes direct founder engineering, responsive optimization, and clean code delivery.",
   items = DEFAULT_PLANS,
   paymentTerms = "50% to book the project and 50% after final approval, before launch.",
-  carePlansTag = "04C / HOSTING & CARE PLANS",
+  carePlansTag = "HOSTING & CARE PLANS",
   carePlansTitle = "Optional Hosting & Care",
   carePlans = DEFAULT_CARE_PLANS,
   careNotes = DEFAULT_CARE_NOTES,
