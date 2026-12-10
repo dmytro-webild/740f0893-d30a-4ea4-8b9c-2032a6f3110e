@@ -8,78 +8,74 @@ export default function KyzyneSculpturalK() {
       titanium: new THREE.MeshPhysicalMaterial({
         name: "titanium",
         color: new THREE.Color("#0E1420"),
-        metalness: 0.95,
-        roughness: 0.16,
-        clearcoat: 0.85,
-        clearcoatRoughness: 0.1,
-        reflectivity: 0.9,
+        metalness: 0.94,
+        roughness: 0.15,
+        clearcoat: 0.95,
+        clearcoatRoughness: 0.05,
+        reflectivity: 0.92,
       }),
       champagneAccent: new THREE.MeshStandardMaterial({
         name: "champagneAccent",
         color: new THREE.Color("#D8C7A3"),
-        metalness: 0.9,
-        roughness: 0.22,
-      }),
-      obsidianBase: new THREE.MeshStandardMaterial({
-        name: "obsidianBase",
-        color: new THREE.Color("#080C14"),
-        metalness: 0.85,
-        roughness: 0.3,
+        metalness: 0.92,
+        roughness: 0.18,
       }),
     }),
     []
   );
 
   const kGeometries = useMemo(() => {
-    // Symmetrical, mathematically precise 2D 'K' shape
-    // Bounding box: X in [-1.00, 1.00], Y in [-1.50, 1.50]
+    // Symmetrical, mathematically precise 2D 'K' contour
     const kShape = new THREE.Shape();
-    kShape.moveTo(-1.0, 1.5); // Stem top-left
-    kShape.lineTo(-0.55, 1.5); // Stem top-right
-    kShape.lineTo(-0.55, 0.45); // Upper arm inner root on stem
-    kShape.lineTo(0.5, 1.5); // Upper arm top-left tip
-    kShape.lineTo(1.0, 1.5); // Upper arm top-right tip
-    kShape.lineTo(-0.45, 0.0); // Center crotch pivot
-    kShape.lineTo(1.0, -1.5); // Lower arm bottom-right tip
-    kShape.lineTo(0.5, -1.5); // Lower arm bottom-left tip
-    kShape.lineTo(-0.55, -0.45); // Lower arm inner root on stem
-    kShape.lineTo(-0.55, -1.5); // Stem bottom-right
-    kShape.lineTo(-1.0, -1.5); // Stem bottom-left
+    kShape.moveTo(-0.95, 1.5); // Stem Top-Left
+    kShape.lineTo(-0.4, 1.5); // Stem Top-Right
+    kShape.lineTo(-0.4, 0.68); // Upper Arm Upper Junction
+    kShape.lineTo(0.537, 1.5); // Upper Arm Top-Left Tip
+    kShape.lineTo(1.364, 1.5); // Upper Arm Top-Right Tip
+    kShape.lineTo(-0.35, 0.0); // Center Crotch Vertex
+    kShape.lineTo(1.364, -1.5); // Lower Arm Bottom-Right Tip
+    kShape.lineTo(0.537, -1.5); // Lower Arm Bottom-Left Tip
+    kShape.lineTo(-0.4, -0.68); // Lower Arm Lower Junction
+    kShape.lineTo(-0.4, -1.5); // Stem Bottom-Right
+    kShape.lineTo(-0.95, -1.5); // Stem Bottom-Left
     kShape.closePath();
 
+    // Solid monolithic 3D extruded sculpture
     const extrudeOpts = {
-      depth: 0.5,
+      depth: 0.48,
       bevelEnabled: true,
-      bevelSegments: 4,
+      bevelSegments: 6,
       steps: 1,
-      bevelSize: 0.04,
-      bevelThickness: 0.04,
+      bevelSize: 0.045,
+      bevelThickness: 0.045,
+      curveSegments: 32,
     };
 
     const gMonolith = new THREE.ExtrudeGeometry(kShape, extrudeOpts);
     gMonolith.center();
 
-    // Symmetrical inset accent plate for front/back architectural detail
+    // Symmetrical inset face plate for refined metallic contrast
     const kInsetShape = new THREE.Shape();
-    kInsetShape.moveTo(-0.96, 1.44);
-    kInsetShape.lineTo(-0.59, 1.44);
-    kInsetShape.lineTo(-0.59, 0.41);
-    kInsetShape.lineTo(0.48, 1.44);
-    kInsetShape.lineTo(0.94, 1.44);
-    kInsetShape.lineTo(-0.42, 0.0);
-    kInsetShape.lineTo(0.94, -1.44);
-    kInsetShape.lineTo(0.48, -1.44);
-    kInsetShape.lineTo(-0.59, -0.41);
-    kInsetShape.lineTo(-0.59, -1.44);
-    kInsetShape.lineTo(-0.96, -1.44);
+    kInsetShape.moveTo(-0.91, 1.44);
+    kInsetShape.lineTo(-0.44, 1.44);
+    kInsetShape.lineTo(-0.44, 0.64);
+    kInsetShape.lineTo(0.51, 1.44);
+    kInsetShape.lineTo(1.3, 1.44);
+    kInsetShape.lineTo(-0.33, 0.0);
+    kInsetShape.lineTo(1.3, -1.44);
+    kInsetShape.lineTo(0.51, -1.44);
+    kInsetShape.lineTo(-0.44, -0.64);
+    kInsetShape.lineTo(-0.44, -1.44);
+    kInsetShape.lineTo(-0.91, -1.44);
     kInsetShape.closePath();
 
     const gInsetFront = new THREE.ExtrudeGeometry(kInsetShape, {
-      depth: 0.02,
+      depth: 0.015,
       bevelEnabled: true,
-      bevelSegments: 2,
-      bevelSize: 0.015,
-      bevelThickness: 0.015,
+      bevelSegments: 3,
+      bevelSize: 0.012,
+      bevelThickness: 0.012,
+      curveSegments: 32,
     });
     gInsetFront.center();
 
@@ -88,24 +84,18 @@ export default function KyzyneSculpturalK() {
 
   return (
     <group name="kyzyne-k-sculpture" position={[0, 0, 0]}>
-      {/* Precision Controlled Warm Architectural Lighting */}
-      <ambientLight intensity={0.5} color="#0E121B" />
-      <directionalLight position={[5, 6, 6]} intensity={2.0} color="#FFF8EE" />
-      <directionalLight position={[-5, -4, -4]} intensity={1.2} color="#E8DFD1" />
-      <pointLight position={[0, 0, 3]} intensity={1.5} distance={6} color="#E5D7B8" />
-
       {/* Main Symmetrical Monolithic 'K' Sculpture */}
       <group name="part-monolith-k" position={[0, 0, 0]}>
         <mesh geometry={kGeometries.gMonolith} material={f.titanium} castShadow receiveShadow />
       </group>
 
       {/* Front Symmetrical Champagne Inlay Detail */}
-      <group name="part-inset-front" position={[0, 0, 0.26]}>
+      <group name="part-inset-front" position={[0, 0, 0.248]}>
         <mesh geometry={kGeometries.gInsetFront} material={f.champagneAccent} castShadow receiveShadow />
       </group>
 
       {/* Back Symmetrical Champagne Inlay Detail */}
-      <group name="part-inset-back" position={[0, 0, -0.26]}>
+      <group name="part-inset-back" position={[0, 0, -0.248]}>
         <mesh geometry={kGeometries.gInsetFront} material={f.champagneAccent} castShadow receiveShadow />
       </group>
     </group>
