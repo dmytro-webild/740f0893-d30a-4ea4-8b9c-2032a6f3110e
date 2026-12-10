@@ -192,7 +192,7 @@ export default function PerspectiveTiles({
                       {item.category}
                     </span>
                     <span className="font-mono text-[9px] uppercase tracking-wider text-white bg-black/80 px-2 py-0.5 backdrop-blur-md border border-white/30 rounded-full">
-                      {item.badge ?? "Fictional Concept Build"}
+                      {item.badge ?? "Concept Build"}
                     </span>
                   </div>
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">

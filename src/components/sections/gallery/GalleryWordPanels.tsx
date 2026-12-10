@@ -23,7 +23,7 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     intendedAction: "VIP Seat Reservation & Membership Tier Selection",
     imageSrc: "https://img.b2bpic.net/free-photo/close-up-details-hairdresser-salon_23-2149205862.jpg",
     imageAlt: "Close up details of hairdresser salon",
-    badge: "Fictional Concept Build",
+    badge: "Concept Build",
     clientType: "Boutique Grooming Studio",
     impactMetric: "+42% Recurring VIP Member Conversions",
     images: [
@@ -58,7 +58,7 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     intendedAction: "Private Assessment Booking & Membership Enrollment",
     imageSrc: "https://img.b2bpic.net/free-photo/muscular-man-lifting-dumbbells_23-2147688206.jpg",
     imageAlt: "Muscular man lifting dumbbells",
-    badge: "Fictional Concept Build",
+    badge: "Concept Build",
     clientType: "Elite Athletic Training Facility",
     impactMetric: "+3.5x High-Tier Membership Inquiries",
     images: [
@@ -93,7 +93,7 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     intendedAction: "Table Reservation & Private Event Inquiry Routing",
     imageSrc: "https://img.b2bpic.net/free-photo/dessert-with-strawberry-cafe_181624-26180.jpg",
     imageAlt: "Dessert with strawberry in a cafe",
-    badge: "Fictional Concept Build",
+    badge: "Concept Build",
     clientType: "High-End Culinary Restaurant",
     impactMetric: "Fully Booked Weekend Private Dining Slots",
     images: [
@@ -128,7 +128,7 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     intendedAction: "Custom Quote Request & Vehicle Scheduling",
     imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193578.jpg",
     imageAlt: "Close up on car care process",
-    badge: "Fictional Concept Build",
+    badge: "Concept Build",
     clientType: "Luxury Automotive Workshop",
     impactMetric: "+68% Higher Average Ticket Value",
     images: [
@@ -238,7 +238,7 @@ export default function GalleryWordPanels({
                 <span>{selectedCase.clientType}</span>
                 <span>·</span>
                 <span className="border border-border bg-background px-2.5 py-0.5 text-[length:var(--text-label)] text-foreground">
-                  {selectedCase.badge ?? "Fictional Concept Build"}
+                  {selectedCase.badge ?? "Concept Build"}
                 </span>
               </div>
 
@@ -341,7 +341,7 @@ export default function GalleryWordPanels({
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border">
                 <p className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
-                  Fictional Concept Build · Designed by Jakai Flagg
+                  Concept Build · Designed by Jakai Flagg
                 </p>
                 <a
                   href="#contact"
