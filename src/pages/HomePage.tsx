@@ -6,9 +6,7 @@ import PricingScopeColumns from "@/components/sections/pricing/PricingScopeColum
 import ProcessBentoPanels from "@/components/sections/features/ProcessBentoPanels";
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
-import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
-import KyzyneSculpturalK from "@/components/models/KyzyneSculpturalK";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 
 export default function HomePage() {
@@ -16,31 +14,11 @@ export default function HomePage() {
     <>
       <ParticleDriftStage variant="drift" />
 
-      <ModelStage
-        model={<KyzyneSculpturalK />}
-        fixed={{
-          sm: {
-            y: 0.55,
-            scale: 0.55
-          },
-          scroll: {
-            rotate: 360,
-            tilt: 12,
-            scale: 0.05,
-            x: 0.05
-          }
-        }}
-        dpr={{
-          lg: 1.5,
-          sm: 1.25
-        }}
-      />
-
       <LoaderWordmarkHandoff
         brand="KYZYNE"
       />
 
-      <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" data-model='[{"x":0.35,"y":0,"ry":-20,"scale":0.95}]' className="relative z-[45]">
+      <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
         <HeroShapeSplit
           tag="KYZYNE STUDIO — SOUTH FLORIDA"
           title="Make your business impossible to ignore."
@@ -58,14 +36,14 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" data-model='[{"x":-0.38,"y":0,"ry":25,"scale":0.85}]' className="relative z-[45]" data-scene>
+      <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
         <GalleryWordPanels
           label="01 / FLAGSHIP WORK"
           title="Case Studies built to earn trust."
         />
       </div>
 
-      <div id="about" data-webild-section="AboutStatementBand" data-webild-section-id="AboutStatementBand-1" data-section="about" data-model='[{"x":0.38,"y":0,"ry":-15,"scale":0.8}]' className="relative z-[45]">
+      <div id="about" data-webild-section="AboutStatementBand" data-webild-section-id="AboutStatementBand-1" data-section="about" className="relative z-[45]">
         <AboutStatementBand
           tag="02 / FOUNDER-LED STUDIO"
           title="Direct collaboration with founder Jakai Flagg. Zero agency layers."
@@ -85,13 +63,13 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="services-list" data-webild-section="ServicesGhostList" data-webild-section-id="ServicesGhostList-1" data-section="services-list" data-model='[{"x":-0.35,"y":0,"ry":30,"scale":0.75}]' className="relative z-[45]">
+      <div id="services-list" data-webild-section="ServicesGhostList" data-webild-section-id="ServicesGhostList-1" data-section="services-list" className="relative z-[45]">
         <ServicesGhostList
           tag="04 / STUDIO SERVICES & SCOPE"
         />
       </div>
 
-      <div id="services" data-webild-section="PricingScopeColumns" data-webild-section-id="PricingScopeColumns-1" data-section="services" data-model='[{"x":-0.35,"y":0,"ry":30,"scale":0.75}]' className="relative z-[45]">
+      <div id="services" data-webild-section="PricingScopeColumns" data-webild-section-id="PricingScopeColumns-1" data-section="services" className="relative z-[45]">
         <PricingScopeColumns
           tag="04B / TIERED INVESTMENT SCOPE"
           title="Transparent scope. Direct investment."
@@ -99,7 +77,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="process" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="process" data-model='[{"x":0.35,"y":0,"ry":-20,"scale":0.8}]' className="relative z-[45]">
+      <div id="process" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="process" className="relative z-[45]">
         <ProcessBentoPanels
           tag="05 / THE FOUR-STEP METHODOLOGY"
           title="Our Process."
@@ -107,14 +85,14 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" data-model='[{"x":-0.38,"y":0,"ry":15,"scale":0.7}]' className="relative z-[45]">
+      <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" className="relative z-[45]">
         <FaqHairlineIndex
           tag="07 / FREQUENTLY ASKED QUESTIONS"
           title="Clear answers before kickoff."
         />
       </div>
 
-      <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" data-model='[{"x":0.35,"y":0,"ry":-25,"scale":0.85}]' className="relative z-[45]">
+      <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45]">
         <ContactUnderlineForm
           title="Start your Kyzyne project."
         />
