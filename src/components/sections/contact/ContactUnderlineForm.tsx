@@ -92,7 +92,7 @@ export default function ContactUnderlineForm({
                         onClick={() => setActivePackage(i)}
                         className={`group relative flex flex-col justify-between gap-3 border p-4 text-left transition-all duration-200 cursor-pointer ${
                           isSelected
-                            ? "border-foreground bg-foreground/10 text-foreground shadow-sm"
+                            ? "border-foreground bg-[color-mix(in_srgb,var(--foreground)_25%,var(--background))] text-foreground shadow-sm"
                             : "border-border bg-transparent text-muted-foreground hover:border-foreground/50 hover:bg-foreground/[0.02]"
                         }`}
                       >
@@ -101,7 +101,7 @@ export default function ContactUnderlineForm({
                             <span className="font-heading text-[length:var(--text-body)] font-medium text-foreground">
                               {pkg.name}
                             </span>
-                            <span className="font-mono text-[length:var(--text-small)] text-muted-foreground">
+                            <span className={`font-mono text-[length:var(--text-small)] ${isSelected ? "text-foreground font-medium" : "text-muted-foreground"}`}>
                               {pkg.price}
                             </span>
                           </div>
