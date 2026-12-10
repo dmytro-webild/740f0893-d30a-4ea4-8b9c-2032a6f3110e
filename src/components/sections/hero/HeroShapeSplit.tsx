@@ -20,44 +20,10 @@ type HeroShapeSplitProps = {
   className?: string;
 };
 
-const RollLink = ({ text, href, show, delay }: Button & { show: boolean; delay: number }) => {
-  const reduce = useReducedMotion();
-  const { ease, slow } = useKitMotion();
-  const letters = Array.from(text);
-  return (
-    <motion.a
-      href={href}
-      initial={reduce ? false : { opacity: 0, y: 16 }}
-      animate={show ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: slow, ease, delay }}
-      className="btn-link group w-full max-w-[15.5rem] justify-between gap-[1rem] border-b border-foreground/25 py-[0.75rem] lg:w-[12.75rem] lg:py-[0.5rem]"
-    >
-      <div className="relative min-w-0 overflow-hidden">
-        <p className="sr-only">{text}</p>
-        <div aria-hidden="true" className="flex">
-          {letters.map((char, i) => (
-            <div
-              key={i}
-              style={{ transitionDelay: `${i * 0.015}s` }}
-              className="relative whitespace-pre transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-full motion-reduce:transition-none"
-            >
-              {char}
-              <div className="absolute left-0 top-full">{char}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.75rem] shrink-0 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
-        <path d="M2.5 9.5l7-7M3.5 2.5h6v6" stroke="currentColor" strokeWidth="1" />
-      </svg>
-    </motion.a>
-  );
-};
-
 const HeroShapeSplit = ({
   tag = "KYZYNE STUDIO — SOUTH FLORIDA",
   title = "Make your business impossible to ignore.",
-  description = "Custom websites built to earn trust and turn interest into inquiries.",
+  description = "Custom websites built to earn trust, elevate perception, and turn attention into high-value inquiries.",
   primaryButton = { text: "Book a Free Call", href: "#contact" },
   secondaryButton = { text: "Explore Work", href: "#gallery" },
   scrollLabel = "Scroll to explore",
@@ -89,10 +55,11 @@ const HeroShapeSplit = ({
     >
       <div className="relative min-h-svh overflow-hidden">
         <div className="relative mx-auto flex min-h-svh w-[var(--container)] flex-col pb-[clamp(4rem,12svh,7rem)] pt-[clamp(6.5rem,15svh,10rem)] lg:pt-[clamp(7rem,17svh,10rem)]">
-          <div className="relative z-10 flex flex-col items-start lg:w-1/2 lg:pr-[var(--gap)]">
-            <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-accent">
+          <div className="relative z-10 flex flex-col items-start lg:w-7/12 lg:pr-[var(--gap)]">
+            <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-[var(--cyan)]">
+              <span className="inline-block size-2 rounded-full bg-[var(--cyan)] animate-pulse" />
               <p className="sr-only">{tag}</p>
-              <div aria-hidden="true" className="flex whitespace-nowrap">
+              <div aria-hidden="true" className="flex whitespace-nowrap tracking-widest font-semibold">
                 {tagChars.map((char, i) => (
                   <motion.div
                     key={i}
@@ -109,14 +76,14 @@ const HeroShapeSplit = ({
 
             <h1
               aria-label={title}
-              className="mt-[1.75rem] text-balance font-heading text-[length:calc(var(--text-h1)*0.85)] leading-[1] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
+              className="mt-[1.75rem] text-balance font-heading text-[length:calc(var(--text-h1)*0.85)] leading-[0.98] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.25rem]"
             >
               {words.map((word, i) => (
                 <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
                   <motion.div
                     initial={reduce ? false : { y: "110%" }}
                     animate={go ? { y: "0%" } : undefined}
-                    transition={{ duration: slow, ease, delay: 0.3 + i * 0.04 }}
+                    transition={{ duration: slow, ease, delay: 0.2 + i * 0.04 }}
                   >
                     {word}
                   </motion.div>
@@ -129,18 +96,49 @@ const HeroShapeSplit = ({
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={go ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: slow, ease, delay: 0.12 }}
-                className="mt-[1.25rem] max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] text-muted-foreground lg:mt-[1.5rem]"
+                className="mt-[1.25rem] max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.5] tracking-[-0.025em] text-muted-foreground lg:mt-[1.5rem]"
               >
                 {description}
               </motion.p>
             )}
 
             {(primaryButton || secondaryButton) && (
-              <div className="mt-[1.5rem] flex w-full flex-col lg:mt-[2.25rem] lg:flex-row lg:flex-wrap lg:gap-x-[1.5rem] lg:gap-y-[1rem]">
-                {primaryButton && <RollLink {...primaryButton} show={go} delay={0.2} />}
-                {secondaryButton && <RollLink {...secondaryButton} show={go} delay={0.26} />}
-              </div>
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                animate={go ? { opacity: 1, y: 0 } : undefined}
+                transition={{ duration: slow, ease, delay: 0.22 }}
+                className="mt-[2rem] flex w-full flex-wrap items-center gap-4 lg:mt-[2.5rem]"
+              >
+                {primaryButton && (
+                  <a href={primaryButton.href} className="btn-primary">
+                    <span className="btn-label">{primaryButton.text}</span>
+                    <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-3 shrink-0">
+                      <path d="M2.5 9.5l7-7M3.5 2.5h6v6" stroke="currentColor" strokeWidth="1.2" />
+                    </svg>
+                  </a>
+                )}
+                {secondaryButton && (
+                  <a href={secondaryButton.href} className="btn-secondary">
+                    <span className="btn-label">{secondaryButton.text}</span>
+                  </a>
+                )}
+              </motion.div>
             )}
+
+            {/* Direct Founder Trust Indicator */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0 }}
+              animate={go ? { opacity: 1 } : undefined}
+              transition={{ duration: slow, ease, delay: 0.35 }}
+              className="mt-8 flex items-center gap-3 pt-6 border-t border-border/60"
+            >
+              <div className="size-8 rounded-full border border-[var(--cyan)]/40 bg-[var(--card)] flex items-center justify-center font-mono text-xs font-bold text-[var(--cyan)]">
+                JF
+              </div>
+              <p className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground tracking-wider">
+                Direct Founder Engineering • <span className="text-foreground font-semibold">Jakai Flagg</span>
+              </p>
+            </motion.div>
           </div>
 
           {scrollLabel && (
@@ -150,7 +148,7 @@ const HeroShapeSplit = ({
               transition={{ duration: slow, ease, delay: 0.5 }}
               className="absolute bottom-[clamp(1.5rem,5svh,3.5rem)] left-0 hidden items-center gap-[0.75rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground lg:flex"
             >
-              <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.75rem]">
+              <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.75rem] text-[var(--cyan)]">
                 <path d="M6 1.5v9M2.5 7L6 10.5 9.5 7" stroke="currentColor" strokeWidth="1" />
               </svg>
               <p className="whitespace-nowrap">{scrollLabel}</p>
