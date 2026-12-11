@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import PerspectiveTiles, { type CaseStudyTile } from "@/components/showcase/PerspectiveTiles";
+import ShineLineConceptMiniSite from "./ShineLineConceptMiniSite";
 
 export type CaseStudy = CaseStudyTile & {
   phoneSrc?: string;
@@ -33,23 +34,23 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     desktopSrc: "https://img.b2bpic.net/free-photo/brown-vintage-leather-chair-stylish-barber-shop_627829-6180.jpg",
     images: [
       {
-        src: "https://img.b2bpic.net/free-photo/brown-vintage-leather-chair-stylish-barber-shop_627829-6180.jpg",
-        alt: "Brown vintage leather chair at stylish barber shop",
+        src: "https://img.b2bpic.net/free-photo/illustrator-tools-arrangement-still-life_23-2150174529.jpg",
+        alt: "Illustrator tools arrangement still life",
         label: "01 / Primary Digital Flagship & Booking Hero",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/brave-enough-brutal-lumberjack-cutting-wood-sharp-blade-brutality-masculinity-bearded-lumberjack-lumberjack-style-man-with-axe-bearded-man-hold-axe-isolated-white-danger-concept_231208-8923.jpg",
-        alt: "Service Scope & Craftsmanship Detail",
+        src: "https://img.b2bpic.net/free-photo/empty-professional-psychotherapy-office-with-modern-couch-furniture_482257-124895.jpg",
+        alt: "Empty professional psychotherapy office with a modern couch and furniture",
         label: "02 / Service Scope & Craftsmanship Detail",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/modern-minimalist-office-black-white_23-2151777533.jpg",
-        alt: "Modern and minimalist office in black and white",
+        src: "https://img.b2bpic.net/free-photo/it-employees-startup-office-working-computer-desks_482257-125003.jpg",
+        alt: "IT employees in startup office working at computer desks",
         label: "03 / Studio Atmosphere & VIP Lounge",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/child-getting-haircut-salon_23-2150462472.jpg",
-        alt: "Child getting a haircut at the salon",
+        src: "https://img.b2bpic.net/free-vector/gradient-brand-manual-presentation_23-2149851331.jpg",
+        alt: "Gradient brand manual presentation",
         label: "04 / VIP Client Experience & Membership View",
       },
     ],
@@ -61,8 +62,8 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     description: "High-contrast membership showcase and digital identity for elite athletic training facility.",
     rationale: "Positions local training facility as an elite regional athletic club, maximizing membership conversion rates.",
     intendedAction: "Private Assessment Booking & Membership Enrollment",
-    imageSrc: "https://img.b2bpic.net/free-photo/muscular-man-lifting-dumbbells_23-2147688206.jpg",
-    imageAlt: "Muscular man lifting dumbbells",
+    imageSrc: "https://img.b2bpic.net/free-photo/coworkers-office-with-architecture-plans-computer_329181-12346.jpg",
+    imageAlt: "Coworkers at office with architecture plans and a computer",
     badge: "Concept Build",
     clientType: "Elite Athletic Training Facility",
     impactMetric: "+3.5x High-Tier Membership Inquiries",
@@ -75,18 +76,18 @@ const DEFAULT_ITEMS: CaseStudy[] = [
         label: "01 / Membership Showcase & Assessment Hero",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/kettlebells-gym_23-2152017165.jpg",
-        alt: "Kettlebells in gym",
+        src: "https://img.b2bpic.net/free-photo/high-angle-children-s-desk-with-calculator-laptop_23-2149025222.jpg",
+        alt: "High angle of childrens desk with calculator and laptop",
         label: "02 / Performance Equipment & Iron Rig Detail",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/pensive-black-man-using-gym-equipment-looking-away_1262-16356.jpg",
-        alt: "Pensive black man using gym equipment and looking away",
+        src: "https://img.b2bpic.net/free-photo/side-view-woman-garage-sale_23-2150574510.jpg",
+        alt: "Side view woman at garage sale",
         label: "03 / High-Intensity Program & Coaching View",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/modern-urban-gym_23-2151918003.jpg",
-        alt: "Modern and urban gym",
+        src: "https://img.b2bpic.net/free-photo/top-view-perfumes-arrangement_23-2149234323.jpg",
+        alt: "Top view perfumes arrangement",
         label: "04 / Training Grounds & Facility Layout",
       },
     ],
@@ -98,8 +99,8 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     description: "Cinematic digital showroom with immersive venue highlights and automated table reservation routing.",
     rationale: "Immerses guests in atmosphere prior to arrival, driving high-margin private party bookings and weekend table reservations.",
     intendedAction: "Table Reservation & Private Event Inquiry Routing",
-    imageSrc: "https://img.b2bpic.net/free-photo/dessert-with-strawberry-cafe_181624-26180.jpg",
-    imageAlt: "Dessert with strawberry in a cafe",
+    imageSrc: "https://img.b2bpic.net/free-photo/middle-aged-hispanic-business-people_23-2151099207.jpg",
+    imageAlt: "Middle aged hispanic business people",
     badge: "Concept Build",
     clientType: "High-End Culinary Restaurant",
     impactMetric: "Fully Booked Weekend Private Dining Slots",
@@ -107,23 +108,23 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     desktopSrc: "https://img.b2bpic.net/free-photo/delicious-smoke-cooked-food_23-2151259634.jpg",
     images: [
       {
-        src: "https://img.b2bpic.net/free-photo/delicious-smoke-cooked-food_23-2151259634.jpg",
-        alt: "Delicious smoke-cooked food",
+        src: "https://img.b2bpic.net/free-photo/top-view-cup-coffee-with-watercolors_23-2148563646.jpg",
+        alt: "Top view cup of coffee with watercolors",
         label: "01 / Culinary Showcase & Reservation Hero",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/unrecognizable-man-holding-eating-asian-curry-soup-with-vegetables-dark-background-selective-focus_1220-7662.jpg",
-        alt: "Curry soup on dark background",
+        src: "https://img.b2bpic.net/free-photo/white-board-office-from-close-perspective_1153-3801.jpg",
+        alt: "White board in the office from close perspective",
         label: "02 / Kitchen Craft & Wood-Fired Preparation",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/delicious-cocktail-table-with-ice_23-2150124856.jpg",
-        alt: "Delicious cocktail on table with ice",
+        src: "https://img.b2bpic.net/free-photo/interior-designer-working-out-office_23-2150379234.jpg",
+        alt: "Interior designer working out of the office",
         label: "03 / Mixology & Beverage Program Highlight",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/restaurant-with-green-wall-wooden-table-with-row-tables-planter-with-plant-background_188544-37710.jpg",
-        alt: "Restaurant with wooden table and plants",
+        src: "https://img.b2bpic.net/free-photo/still-life-graphic-design-studio_23-2151320714.jpg",
+        alt: "Still life of graphic design studio",
         label: "04 / Venue Atmosphere & Private Event Suite",
       },
     ],
@@ -135,8 +136,8 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     description: "Bespoke digital quotes engine and high-resolution craftsmanship gallery for luxury automotive detailers.",
     rationale: "A self-initiated concept exploring how a detailing studio could turn service tiers into a clear quote request.",
     intendedAction: "Custom Quote Request & Vehicle Scheduling",
-    imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193578.jpg",
-    imageAlt: "Close up on car care process",
+    imageSrc: "https://img.b2bpic.net/free-photo/cropped-shot-female-hands-drawing-digital-graphic-tablet-with-pen-sitting-with-cup-coffee-o_1258-137867.jpg",
+    imageAlt: "Cropped shot of female hands drawing on digital graphic tablet with pen sitting with cup of coffee o",
     badge: "Concept Build",
     clientType: "Luxury Automotive Workshop",
     impactMetric: "+68% Higher Average Ticket Value",
@@ -144,23 +145,23 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     desktopSrc: "https://img.b2bpic.net/free-photo/man-car-service-doing-car-ceramic-procedure_1303-29063.jpg",
     images: [
       {
-        src: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193578.jpg",
-        alt: "Mobile quote flow screenshot",
+        src: "https://img.b2bpic.net/free-photo/cropped-shot-female-hands-drawing-digital-graphic-tablet-with-pen-sitting-with-cup-coffee-o_1258-137867.jpg",
+        alt: "Cropped shot of female hands drawing on digital graphic tablet with pen sitting with cup of coffee o",
         label: "01 / Mobile Quote Flow & Paint Correction",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/man-car-service-doing-car-ceramic-procedure_1303-29063.jpg",
-        alt: "Desktop browser flagship view screenshot",
+        src: "https://img.b2bpic.net/free-photo/aesthetic-abstract-chromatography-background-blue-tone_53876-129346.jpg",
+        alt: "Aesthetic abstract chromatography background in blue tone",
         label: "02 / Desktop Ceramic Coating & Workshop View",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/beautiful-car-polishing-service_23-2149212246.jpg",
-        alt: "Beautiful car at polishing service",
+        src: "https://img.b2bpic.net/free-photo/studio-with-props-photography_23-2148885663.jpg",
+        alt: "Studio with props for photography",
         label: "03 / Studio Craftsmanship & Inspection Lighting",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/headlight-lamp-car_1339-3034.jpg",
-        alt: "Headlight lamp car",
+        src: "https://img.b2bpic.net/free-photo/concentrated-male-worker-stylish-office_23-2147689383.jpg",
+        alt: "Concentrated male worker in stylish office",
         label: "04 / Showroom Delivery & Finished Vehicle Gallery",
       },
     ],
@@ -178,6 +179,7 @@ export default function GalleryWordPanels({
   const [activeImageIdx, setActiveImageIdx] = useState<number>(0);
   const [deviceView, setDeviceView] = useState<"phone" | "desktop">("phone");
   const openerRef = useRef<HTMLElement | null>(null);
+  const scrollYRef = useRef<number>(0);
 
   const handleSelectCase = (item: CaseStudy, e?: React.SyntheticEvent) => {
     if (e?.target) {
@@ -197,6 +199,50 @@ export default function GalleryWordPanels({
     }
   };
 
+  const handleNavigateToContact = () => {
+    handleClose();
+    setTimeout(() => {
+      const contactEl = document.getElementById("contact");
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.location.hash = "contact";
+      }
+    }, 60);
+  };
+
+  /* Scroll lock for open dialog */
+  useEffect(() => {
+    if (selectedCase) {
+      scrollYRef.current = window.scrollY;
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollYRef.current}px`;
+      document.body.style.width = "100%";
+      document.body.style.overflow = "hidden";
+    } else {
+      if (document.body.style.position === "fixed") {
+        const savedScroll = scrollYRef.current;
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+        document.body.style.overflow = "";
+        window.scrollTo(0, savedScroll);
+      }
+    }
+
+    return () => {
+      if (document.body.style.position === "fixed") {
+        const savedScroll = scrollYRef.current;
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+        document.body.style.overflow = "";
+        window.scrollTo(0, savedScroll);
+      }
+    };
+  }, [selectedCase]);
+
+  /* Keyboard accessibility: Escape key closes modal */
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && selectedCase) {
@@ -313,7 +359,7 @@ export default function GalleryWordPanels({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/90 backdrop-blur-md"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-background/90 backdrop-blur-md overscroll-contain overflow-hidden"
             onClick={handleClose}
           >
             <motion.div
@@ -321,14 +367,14 @@ export default function GalleryWordPanels({
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative kit-glass w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 lg:p-10 text-foreground shadow-2xl border border-border"
+              className="relative kit-glass w-full max-w-5xl h-[92vh] max-h-[92dvh] overflow-y-auto overscroll-contain p-4 sm:p-6 lg:p-10 text-foreground shadow-2xl border border-border"
             >
               {/* Obvious Close Button */}
               <button
                 type="button"
                 onClick={handleClose}
                 aria-label="Close preview"
-                className="absolute top-6 right-6 flex items-center gap-2 border border-border bg-background px-3 py-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-foreground hover:bg-foreground hover:text-background transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+                className="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center gap-2 border border-border bg-background px-3 py-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-foreground hover:bg-foreground hover:text-background transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground z-10"
               >
                 <span>✕</span>
                 <span>Close</span>
@@ -350,7 +396,7 @@ export default function GalleryWordPanels({
               </p>
 
               {/* Viewport Control Carousel: Phone / Desktop Switches */}
-              <div className="mt-6 border border-border bg-background p-4 lg:p-6">
+              <div className="mt-6 border border-border bg-background p-3 sm:p-4 lg:p-6 rounded-lg">
                 <div className="flex flex-wrap items-center justify-between pb-3 border-b border-border gap-3">
                   <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] text-muted-foreground">
                     <span className="size-2 rounded-full bg-border" />
@@ -389,18 +435,55 @@ export default function GalleryWordPanels({
                   </div>
                 </div>
 
-                {/* Missing Asset Status Report */}
-                {deviceView === "desktop" && !selectedCase.desktopSrc && currentCaseImages.length < 2 && (
-                  <div className="mt-3 flex items-center gap-2.5 border border-amber-500/30 bg-amber-500/10 p-3 font-mono text-xs text-amber-200">
-                    <span className="size-2 rounded-full bg-amber-400 animate-pulse" />
-                    <span>Report: Desktop screenshot asset unavailable for this concept. Showing mobile viewport layout.</span>
-                  </div>
-                )}
-
-                {/* Switcher Frame Preview with Brief Transition */}
-                <div className="mt-4 flex flex-col items-center justify-center min-h-[300px] lg:min-h-[360px] bg-black/40 border border-border p-4">
+                {/* Switcher Frame Preview */}
+                <div className="mt-4 flex flex-col items-center justify-center min-h-[300px] bg-black/40 border border-border p-2 sm:p-4 rounded-lg">
                   <AnimatePresence mode="wait">
-                    {deviceView === "phone" ? (
+                    {selectedCase.title.includes("ShineLine") ? (
+                      deviceView === "phone" ? (
+                        <motion.div
+                          key="shineline-phone-frame"
+                          initial={{ opacity: 0, scale: 0.98 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.98 }}
+                          transition={{ duration: 0.2 }}
+                          className="relative w-full max-w-[380px] mx-auto rounded-3xl border-4 border-[#1E293B] bg-[#090B0D] shadow-2xl overflow-hidden flex flex-col"
+                        >
+                          <div className="h-5 w-full bg-[#090B0D] border-b border-[#1E293B] flex justify-center items-center shrink-0">
+                            <div className="w-12 h-1.5 rounded-full bg-slate-700" />
+                          </div>
+                          <div className="p-1 sm:p-2 max-h-[650px] overflow-y-auto overscroll-contain">
+                            <ShineLineConceptMiniSite deviceView="phone" onNavigateToContact={handleNavigateToContact} />
+                          </div>
+                          <div className="h-4 w-full bg-[#090B0D] border-t border-[#1E293B] flex justify-center items-center shrink-0">
+                            <div className="w-20 h-1 rounded-full bg-slate-700" />
+                          </div>
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key="shineline-desktop-frame"
+                          initial={{ opacity: 0, scale: 0.98 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.98 }}
+                          transition={{ duration: 0.2 }}
+                          className="relative w-full rounded-lg border-2 border-[#1E293B] bg-[#090B0D] shadow-2xl overflow-hidden flex flex-col"
+                        >
+                          <div className="h-7 w-full bg-[#0F172A] border-b border-[#1E293B] px-3 flex items-center justify-between shrink-0">
+                            <div className="flex items-center gap-1.5">
+                              <div className="size-2.5 rounded-full bg-red-500/80" />
+                              <div className="size-2.5 rounded-full bg-yellow-500/80" />
+                              <div className="size-2.5 rounded-full bg-green-500/80" />
+                            </div>
+                            <div className="font-mono text-[10px] text-slate-400 bg-[#090B0D] px-3 py-0.5 rounded border border-[#1E293B]">
+                              https://shineline.kyzyne.preview
+                            </div>
+                            <div className="w-10" />
+                          </div>
+                          <div className="p-2 sm:p-4 max-h-[700px] overflow-y-auto overscroll-contain">
+                            <ShineLineConceptMiniSite deviceView="desktop" onNavigateToContact={handleNavigateToContact} />
+                          </div>
+                        </motion.div>
+                      )
+                    ) : deviceView === "phone" ? (
                       <motion.div
                         key="phone-frame"
                         initial={{ opacity: 0, scale: 0.96 }}
@@ -499,13 +582,17 @@ export default function GalleryWordPanels({
                 <p className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
                   Concept Build · Designed by Jakai Flagg
                 </p>
-                <a
-                  href="#contact"
-                  onClick={handleClose}
-                  className="btn-primary btn-accent-sweep active:scale-[0.98] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground"
+                <button
+                  type="button"
+                  onClick={handleNavigateToContact}
+                  className="btn-primary btn-accent-sweep active:scale-[0.98] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground cursor-pointer"
                 >
-                  <span className="btn-label">Build Similar Platform For Your Business</span>
-                </a>
+                  <span className="btn-label">
+                    {selectedCase.title.includes("ShineLine")
+                      ? "Work directly with Jakai. Get the scope and price in writing before you pay a deposit."
+                      : "Build Similar Platform For Your Business"}
+                  </span>
+                </button>
               </div>
             </motion.div>
           </motion.div>
@@ -514,3 +601,4 @@ export default function GalleryWordPanels({
     </section>
   );
 }
+
