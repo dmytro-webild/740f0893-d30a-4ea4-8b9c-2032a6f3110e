@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 
 type LoaderWordmarkHandoffProps = {
   brand?: string;
@@ -10,82 +10,134 @@ type LoaderWordmarkHandoffProps = {
   onComplete?: () => void;
 };
 
-const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
-
-const LoaderWordmarkHandoff = ({ brand = "Ostra", mark, introDelay = 1.7, onComplete }: LoaderWordmarkHandoffProps) => {
-  const reduce = useReducedMotion();
-  const [phase, setPhase] = useState<"in" | "out" | "done">("in");
-  const finish = useRef(onComplete);
-  const letters = Array.from(brand);
-
-  useEffect(() => {
-    finish.current = onComplete;
-  });
+export default function LoaderWordmarkHandoff({
+  brand = "KYZYNE",
+  onComplete,
+}: LoaderWordmarkHandoffProps) {
+  const reduced = useReducedMotion();
+  const [stage, setStage] = useState<"animating" | "settled">("animating");
 
   useEffect(() => {
-    if (reduce) {
-      window.dispatchEvent(new Event("kit:intro"));
-      setPhase("done");
-      finish.current?.();
+    // Immediately unblock any listening components on frame 0
+    window.dispatchEvent(new Event("kit:intro"));
+
+    const hasPlayed =
+      typeof window !== "undefined" &&
+      sessionStorage.getItem("kyzyne-orbit-intro-played") === "true";
+
+    if (reduced || hasPlayed) {
+      setStage("settled");
+      onComplete?.();
       return;
     }
-    const leave = window.setTimeout(() => {
-      window.dispatchEvent(new Event("kit:intro"));
-      setPhase("out");
-    }, introDelay * 1000);
-    const end = window.setTimeout(() => {
-      setPhase("done");
-      finish.current?.();
-    }, (introDelay + 0.3) * 1000);
-    return () => {
-      window.clearTimeout(leave);
-      window.clearTimeout(end);
-    };
-  }, [reduce, introDelay]);
 
-  if (reduce || phase === "done") return null;
+    // 600ms continuous entrance animation sequence
+    const timer = setTimeout(() => {
+      setStage("settled");
+      try {
+        sessionStorage.setItem("kyzyne-orbit-intro-played", "true");
+      } catch {
+        // ignore storage restrictions
+      }
+      onComplete?.();
+    }, 600);
 
-  const out = phase === "out";
+    return () => clearTimeout(timer);
+  }, [reduced, onComplete]);
+
+  const isSettled = stage === "settled" || reduced;
 
   return (
-    <motion.div
+    <div
       aria-hidden="true"
-      initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      animate={{ clipPath: out ? "inset(0% 0% 100% 0%)" : "inset(0% 0% 0% 0%)" }}
-      transition={{ duration: 0.3, ease: [0.52, 0, 0, 1] }}
-      className={`fixed inset-0 z-[60] flex items-center justify-center bg-background text-foreground ${out ? "pointer-events-none" : ""}`}
+      className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden lg:justify-end lg:pr-[10vw]"
     >
-      <motion.div
-        animate={out ? { y: -24, opacity: 0 } : { y: 0, opacity: 1 }}
-        transition={{ duration: 0.3, ease: EXPO_OUT }}
-        className="flex items-start"
+      <div
+        className="relative flex items-center justify-center w-[290px] h-[190px] sm:w-[380px] sm:h-[240px] lg:w-[440px] lg:h-[280px]"
+        style={{ perspective: "1000px" }}
       >
-        <div className="flex overflow-hidden pb-[0.15em] -mb-[0.15em] text-[length:var(--text-h3)] leading-none tracking-[-0.04em]">
-          {letters.map((char, i) => (
-            <motion.div
-              key={i}
-              initial={{ y: "110%" }}
-              animate={{ y: "0%" }}
-              transition={{ duration: 0.9, ease: EXPO_OUT, delay: 0.15 + i * 0.05 }}
-              className="whitespace-pre"
-            >
-              {char}
-            </motion.div>
-          ))}
-        </div>
-        {mark && (
-          <motion.p
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: EXPO_OUT, delay: 0.25 + letters.length * 0.05 }}
-            className="ml-[0.15em] text-[length:calc(var(--text-h3)*0.55)] leading-none text-accent"
-          >
-            {mark}
-          </motion.p>
-        )}
-      </motion.div>
-    </motion.div>
-  );
-};
+        {/* Orbit SVG & Accent Line Tracing */}
+        <svg
+          viewBox="0 0 400 240"
+          className="absolute inset-0 size-full overflow-visible transition-transform duration-700 ease-out"
+          style={{
+            transform: isSettled
+              ? "rotateX(60deg) rotateZ(-24deg) rotateY(4deg) scale(1)"
+              : "rotateX(52deg) rotateZ(-18deg) rotateY(12deg) scale(1.08)",
+          }}
+        >
+          <defs>
+            <linearGradient id="kyzyne-orbit-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#2fdbb8" stopOpacity="0.95" />
+              <stop offset="45%" stopColor="#ffffff" stopOpacity="1" />
+              <stop offset="75%" stopColor="#e5ad52" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#7a52ff" stopOpacity="0.8" />
+            </linearGradient>
 
-export default LoaderWordmarkHandoff;
+            <filter id="light-catch-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {/* Faint ambient guide orbit */}
+          <ellipse
+            cx="200"
+            cy="120"
+            rx="170"
+            ry="75"
+            fill="none"
+            stroke="rgba(255, 255, 255, 0.08)"
+            strokeWidth="1"
+          />
+
+          {/* Thin accent-colored tracing line */}
+          <ellipse
+            cx="200"
+            cy="120"
+            rx="170"
+            ry="75"
+            fill="none"
+            stroke="url(#kyzyne-orbit-grad)"
+            strokeWidth="1.8"
+            strokeDasharray="812"
+            strokeDashoffset={isSettled ? 0 : 812}
+            style={{
+              transition: isSettled
+                ? "none"
+                : "stroke-dashoffset 550ms cubic-bezier(0.16, 1, 0.3, 1)",
+            }}
+          />
+
+          {/* Light catch spark at top-right curve */}
+          <g
+            transform="translate(325, 52)"
+            className={`transition-all duration-300 ${
+              isSettled
+                ? "opacity-80 scale-100"
+                : "opacity-0 scale-50 animate-[pulse_0.4s_ease-out_480ms_forwards]"
+            }`}
+            filter="url(#light-catch-glow)"
+          >
+            {/* 4-point star spark */}
+            <path
+              d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z"
+              fill="#ffffff"
+            />
+            <circle cx="0" cy="0" r="2.5" fill="#2fdbb8" />
+          </g>
+        </svg>
+
+        {/* Central White KYZYNE Wordmark */}
+        <div className="relative z-10 flex items-center justify-center pointer-events-none select-none">
+          <span className="font-sans font-light tracking-[0.3em] text-[length:clamp(1.75rem,1.2rem+2vw,2.75rem)] text-white uppercase drop-shadow-[0_2px_14px_rgba(255,255,255,0.3)]">
+            {brand}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
