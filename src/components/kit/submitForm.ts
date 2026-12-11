@@ -6,6 +6,7 @@ export type SubmitResult = { ok: true } | { ok: false; error: string };
 const API_URL = String(import.meta.env.VITE_API_URL ?? "").trim().replace(/\/+$/, "");
 const PROJECT_ID = String(import.meta.env.VITE_PROJECT_ID ?? "").trim();
 const LOADED_AT = Date.now();
+const STUDIO_EMAIL = "kyzyne.studio@gmail.com";
 
 export const formEndpoint = () => (API_URL && PROJECT_ID ? `${API_URL}/forms/${PROJECT_ID}` : "");
 
@@ -14,7 +15,7 @@ export const okOrThrow = (res: Response) => {
   return res;
 };
 
-const formOf =(target: Element | null) => (target instanceof HTMLFormElement ? target : (target?.closest("form") ?? null));
+const formOf = (target: Element | null) => (target instanceof HTMLFormElement ? target : (target?.closest("form") ?? null));
 
 const fieldsOf = (form: HTMLFormElement) => {
   const fields: Record<string, string> = {};
@@ -27,21 +28,67 @@ const fieldsOf = (form: HTMLFormElement) => {
 
 export async function submitForm(source: Element | Record<string, string>, startedAt = LOADED_AT): Promise<SubmitResult> {
   const endpoint = formEndpoint();
-  if (!endpoint) return { ok: false, error: "This form is not connected yet." };
+  if (!endpoint) return { ok: false, error: `This form is not connected yet. Please contact ${STUDIO_EMAIL} directly.` };
   const form = source instanceof Element ? formOf(source) : null;
   const fields = source instanceof Element ? (form ? fieldsOf(form) : null) : source;
-  if (!fields) return { ok: false, error: "This form could not be read." };
+  if (!fields) return { ok: false, error: `This form could not be read. Please contact ${STUDIO_EMAIL} directly.` };
+
+  const visitorEmail = fields.email || fields.Email || "";
+
+  const payload = {
+    fields,
+    to: STUDIO_EMAIL,
+    _to: STUDIO_EMAIL,
+    recipient: STUDIO_EMAIL,
+    replyTo: visitorEmail,
+    _replyto: visitorEmail,
+    email: visitorEmail,
+    _t: Date.now() - startedAt,
+    page: window.location.pathname,
+  };
+
   try {
     const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fields, _t: Date.now() - startedAt, page: window.location.pathname }),
+      body: JSON.stringify(payload),
     });
-    if (res.ok) return { ok: true };
-    const body = (await res.json().catch(() => null)) as { message?: unknown } | null;
-    return { ok: false, error: typeof body?.message === "string" ? body.message : "Your message could not be sent. Please try again." };
+
+    const body = (await res.json().catch(() => null)) as Record<string, unknown> | null;
+
+    if (!res.ok) {
+      const errorMsg =
+        typeof body?.message === "string"
+          ? body.message
+          : typeof body?.error === "string"
+            ? body.error
+            : `Submission failed (${res.status}). Please try again or contact ${STUDIO_EMAIL} directly.`;
+      return { ok: false, error: errorMsg };
+    }
+
+    // Verify confirmed server-side acceptance of the inquiry (not just generic HTTP 200)
+    const isAccepted =
+      body !== null &&
+      (body.ok === true ||
+        body.success === true ||
+        body.status === "success" ||
+        body.status === "ok" ||
+        body.accepted === true ||
+        (body.ok !== false && body.success !== false && !body.error && !body.spam && body.status !== "error"));
+
+    if (isAccepted) {
+      return { ok: true };
+    }
+
+    const errorMsg =
+      typeof body?.message === "string"
+        ? body.message
+        : typeof body?.error === "string"
+          ? body.error
+          : `Submission could not be confirmed by the server. Please try again or email ${STUDIO_EMAIL} directly.`;
+    return { ok: false, error: errorMsg };
   } catch {
-    return { ok: false, error: "Your message could not be sent. Check your connection and try again." };
+    return { ok: false, error: `Your message could not be sent. Please check your connection or email ${STUDIO_EMAIL} directly.` };
   }
 }
 
@@ -94,11 +141,15 @@ export function useSiteForm<T = Record<string, string>>(onSent?: (fields: T) => 
   const honeypot = createElement("input", {
     type: "text",
     name: "_hp",
+    id: "_hp_honeypot",
     tabIndex: -1,
     autoComplete: "off",
     "aria-hidden": true,
     defaultValue: "",
-    style: { position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0, pointerEvents: "none" },
+    "data-1p-ignore": "true",
+    "data-lpignore": "true",
+    "data-form-type": "other",
+    style: { position: "absolute", left: "-9999px", top: "-9999px", width: 1, height: 1, opacity: 0, pointerEvents: "none" },
   });
 
   return { status, error, onSubmit, honeypot, sending: status === "sending", sent: status === "sent", failed: status === "error" };
