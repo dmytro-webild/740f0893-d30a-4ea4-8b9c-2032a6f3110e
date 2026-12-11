@@ -116,8 +116,8 @@ export default function ShineLineConceptMiniSite({
             <div className="lg:col-span-5 relative">
               <div className="relative aspect-[4/3] border border-[#262A30] bg-[#1A1D21] overflow-hidden">
                 <img
-                  src="photo://graphite luxury sports car dusk paint reflections mobile detailing"
-                  alt="Graphite luxury sports car at dusk with paint reflection"
+                  src="https://img.b2bpic.net/free-photo/superhero-car-vintage-style_23-2151636143.jpg"
+                  alt="Superhero car in vintage style"
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
@@ -153,8 +153,8 @@ export default function ShineLineConceptMiniSite({
             </div>
             <div className="relative aspect-[16/10] border border-[#262A30] bg-[#1A1D21] overflow-hidden mt-3">
               <img
-                src="photo://graphite luxury sports car dusk paint reflections mobile detailing"
-                alt="Graphite luxury sports car at dusk with paint reflection"
+                src="https://img.b2bpic.net/free-photo/details-car-with-sunset-sky-reflecting-it_181624-43732.jpg"
+                alt="Details of a car with the sunset sky reflecting in it"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
