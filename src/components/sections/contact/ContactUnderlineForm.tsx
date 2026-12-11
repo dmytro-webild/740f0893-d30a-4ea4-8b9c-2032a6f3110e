@@ -28,7 +28,7 @@ type ContactUnderlineFormProps = {
 const DEFAULT_FIELDS: Field[] = [
   { name: "name", label: "Full Name", placeholder: "Enter your name here", required: true },
   { name: "email", label: "Email Address", type: "email", placeholder: "you@example.com", required: true },
-  { name: "phone", label: "Phone number (optional, for a callback)", type: "tel", placeholder: "e.g. ", required: false },
+  { name: "phone", label: "Phone number (optional, for a callback)", type: "tel", placeholder: "(555) 123-4567", required: false },
   { name: "business", label: "Business / Brand Name", placeholder: "Your company or local business", required: false },
   {
     name: "project",

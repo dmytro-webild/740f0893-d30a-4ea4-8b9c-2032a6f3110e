@@ -244,7 +244,7 @@ export default function GalleryWordPanels({
                         {shineLine.title}
                       </h3>
                       <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed max-w-2xl">
-                        Request a detailing quote directly from your phone in under 60 seconds.
+                        Request a detailing quote right from your phone.
                       </p>
                     </div>
 
