@@ -71,7 +71,7 @@ export default function FaqHairlineIndex({
                   aria-expanded={expanded}
                   aria-controls={`${id}-a${i}`}
                   onClick={() => setOpen(expanded ? null : i)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left text-[length:var(--text-label)] uppercase tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 sm:gap-5 py-4 sm:py-5 text-left text-[length:var(--text-label)] uppercase tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
                 >
                   <p className="text-balance font-mono text-[length:var(--text-small)] font-normal text-foreground">{item.title}</p>
                   <div aria-hidden="true" className="relative size-3 flex-none">

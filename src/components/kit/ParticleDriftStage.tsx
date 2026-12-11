@@ -146,7 +146,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
       uniforms: {
         uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uRing: { value: set.heroRing },
         uPointer: { value: new THREE.Vector3(99, 99, 0) }, uPower: { value: 0 }, uTilt: { value: new THREE.Vector2() },
-        uSize: { value: small ? 2.8 : 3.3 }, uPR: { value: renderer.getPixelRatio() }, uCalm: { value: reduced ? 0 : 1 },
+        uSize: { value: small ? 2.2 : 2.8 }, uPR: { value: renderer.getPixelRatio() }, uCalm: { value: reduced ? 0 : 1 },
         teal: { value: new THREE.Color() }, blue: { value: new THREE.Color() }, violet: { value: new THREE.Color() }, pink: { value: new THREE.Color() },
       },
       vertexShader: VERTEX,
@@ -260,7 +260,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
       tilt.y += ((pointerOn ? -ndc.y * 0.2 : 0) - tilt.y) * Math.min(1, dt * 2.5);
       u.uTilt.value.copy(tilt);
       const heroWeight = (from === 0 ? 1 - f : 0) + (to === 0 ? f : 0);
-      const shift = small ? 0 : heroWeight * 0.35;
+      const shift = small ? 0.3 : heroWeight * 0.5;
       points.position.x += (shift - points.position.x) * Math.min(1, dt * 4);
       motes.rotation.y += dt * 0.01;
 

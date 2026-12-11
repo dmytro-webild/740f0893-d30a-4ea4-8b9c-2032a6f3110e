@@ -45,11 +45,8 @@ export default function Layout() {
           links={[
             {
               text: "Privacy Policy",
-              href: "#"
-            },
-            {
-              text: "Terms of Service",
-              href: "#"
+              href: "#privacy",
+              action: "privacy"
             }
           ]}
           tagline="Precision becoming presence."

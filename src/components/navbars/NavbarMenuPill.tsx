@@ -38,7 +38,7 @@ export default function NavbarMenuPill({
   useMenuDialog(open, panelRef, () => setOpen(false));
 
   return (
-    <header className={`fixed left-1/2 top-3.5 z-50 w-[min(41.25rem,100%-2*var(--gutter))] -translate-x-1/2 ${className ?? ""}`}>
+    <header className={`fixed left-1/2 top-3.5 z-50 w-[min(48rem,100%-2*var(--gutter))] -translate-x-1/2 ${className ?? ""}`}>
       <div ref={panelRef} className="relative border border-border bg-[color-mix(in_srgb,var(--background)_72%,transparent)] text-foreground backdrop-blur-[14px]">
         <div className="flex h-[2.875rem] items-center justify-between gap-4 py-[7px] pl-4 pr-[7px]">
           <a href="#" className="flex items-center gap-2.5 text-[length:var(--text-body)]">
@@ -71,8 +71,8 @@ export default function NavbarMenuPill({
           <div className="flex h-full items-center gap-1.5">
             {contact && (
               <a href={contact.href} className="btn-primary hidden h-full min-h-0 gap-2 px-3.5 font-mono text-[length:var(--text-label)] uppercase lg:flex">
-                <p className="truncate max-w-[140px]">{contact.text}</p>
-                <p aria-hidden="true">·</p>
+                <span className="whitespace-nowrap">{contact.text}</span>
+                <span aria-hidden="true">·</span>
               </a>
             )}
             <button
@@ -96,8 +96,8 @@ export default function NavbarMenuPill({
                 </a>
               ))}
               {contact && (
-                <a href={contact.href} onClick={() => setOpen(false)} className="btn-primary mt-4 w-full">
-                  <p className="btn-label">{contact.text}</p>
+                <a href={contact.href} onClick={() => setOpen(false)} className="btn-primary mt-4 w-full justify-center text-center">
+                  <span className="btn-label text-xs sm:text-sm truncate">{contact.text}</span>
                 </a>
               )}
             </nav>
