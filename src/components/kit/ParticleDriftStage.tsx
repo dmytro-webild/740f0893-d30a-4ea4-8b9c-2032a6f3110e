@@ -260,8 +260,16 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
       tilt.y += ((pointerOn ? -ndc.y * 0.2 : 0) - tilt.y) * Math.min(1, dt * 2.5);
       u.uTilt.value.copy(tilt);
       const heroWeight = (from === 0 ? 1 - f : 0) + (to === 0 ? f : 0);
-      const shift = small ? 0.3 : heroWeight * 0.5;
+      const isLowHeight = innerHeight < 900;
+      let shift = small ? 0.3 : heroWeight * 0.5;
+      if (isLowHeight && heroWeight > 0.05) {
+        const minShiftFor62Pct = camera.aspect * (0.12 * 2 * Math.tan(((camera.fov ?? 38) * Math.PI) / 360) * camera.position.z);
+        shift = Math.max(shift, minShiftFor62Pct);
+      }
       points.position.x += (shift - points.position.x) * Math.min(1, dt * 4);
+      const targetScale = isLowHeight && heroWeight > 0.05 ? 0.85 : 1.0;
+      const currentScale = points.scale.x + (targetScale - points.scale.x) * Math.min(1, dt * 4);
+      points.scale.set(currentScale, currentScale, currentScale);
       motes.rotation.y += dt * 0.01;
 
       renderer.render(scene, camera);

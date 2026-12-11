@@ -133,7 +133,7 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     category: "Detailing / Quotes",
     tagline: "Exotic Paint Correction & Ceramic Studio",
     description: "Bespoke digital quotes engine and high-resolution craftsmanship gallery for luxury automotive detailers.",
-    rationale: "Demonstrates meticulous craftsmanship through interactive service tiers, converting car enthusiasts into recurring subscribers.",
+    rationale: "A self-initiated concept exploring how a detailing studio could turn service tiers into a clear quote request.",
     intendedAction: "Custom Quote Request & Vehicle Scheduling",
     imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193578.jpg",
     imageAlt: "Close up on car care process",
@@ -228,7 +228,7 @@ export default function GalleryWordPanels({
             <BlurReveal as="h2" words={title} delay={0.05} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
           </div>
           <BlurReveal delay={0.15} className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">
-            3D Interactive Photo Ring · Click any project to explore
+            3D Interactive Photo Ring · <span className="hidden sm:inline">Click any project to explore</span><span className="sm:hidden">Tap any project to explore</span>
           </BlurReveal>
         </div>
 
@@ -251,9 +251,9 @@ export default function GalleryWordPanels({
                 aria-label="Open ShineLine Detail Co. interactive preview"
                 className="group relative cursor-pointer border border-border bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-5 sm:p-6 transition-all duration-300 hover:border-foreground/50 hover:bg-foreground/[0.03] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                <div className="flex flex-col sm:flex-row items-center gap-6">
+                <div className="mx-auto max-w-[720px] flex flex-col sm:flex-row items-center gap-6">
                   {/* Mobile Screenshot Frame */}
-                  <div className="relative shrink-0 w-36 sm:w-40 aspect-[9/16] rounded-2xl border-2 border-border bg-background shadow-lg overflow-hidden flex flex-col group-hover:border-foreground/50 transition-colors">
+                  <div className="relative shrink-0 w-full sm:w-[240px] aspect-[9/16] rounded-2xl border-2 border-border bg-background shadow-lg overflow-hidden flex flex-col group-hover:border-foreground/50 transition-colors">
                     <div className="h-4 w-full bg-background border-b border-border flex justify-center items-center shrink-0">
                       <div className="w-8 h-1 rounded-full bg-muted-foreground/30"></div>
                     </div>
@@ -265,26 +265,26 @@ export default function GalleryWordPanels({
                   </div>
 
                   {/* Info & Call to Action */}
-                  <div className="flex flex-col justify-between flex-1 gap-3 text-center sm:text-left">
+                  <div className="flex flex-col justify-between flex-1 gap-3 text-center sm:text-left w-full">
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                         <span className="font-mono text-[10px] uppercase tracking-widest bg-foreground/10 text-foreground px-2.5 py-0.5 rounded border border-foreground/20">
-                          Tap-to-Open Preview
+                          CONCEPT BUILD
                         </span>
                         <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
                           {shineLine.category}
                         </span>
                       </div>
-                      <h3 className="font-heading text-[length:var(--text-h3)] font-light text-foreground">
+                      <h3 className="font-heading text-[length:var(--text-h3)] font-light text-[#FFFFFF]">
                         {shineLine.title}
                       </h3>
-                      <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed max-w-2xl font-sans">
+                      <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed font-sans">
                         Request a detailing quote right from your phone.
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-border/50 flex items-center justify-center sm:justify-start gap-2 font-mono text-[length:var(--text-label)] text-foreground group-hover:underline">
-                      <span>Tap to open ShineLine interactive preview</span>
+                    <div className="pt-3 border-t border-border/50 flex items-center justify-center sm:justify-start gap-2 font-mono text-[length:var(--text-label)] text-[#FFFFFF] group-hover:underline">
+                      <span>See the concept breakdown</span>
                       <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                       </svg>
@@ -356,9 +356,6 @@ export default function GalleryWordPanels({
                     <span className="size-2 rounded-full bg-border" />
                     <span className="size-2 rounded-full bg-border" />
                     <span className="size-2 rounded-full bg-border" />
-                    <span className="ml-2 truncate text-foreground font-mono">
-                      kyzyne-preview.internal/{selectedCase.title.toLowerCase().replace(/\s+/g, "-")}
-                    </span>
                   </div>
 
                   {/* Labeled Phone vs Desktop Controls */}

@@ -119,6 +119,11 @@
     outline-color: color-mix(in srgb, var(--color-ring) 40%, transparent);
   }
 
+  input::placeholder,
+  textarea::placeholder {
+    opacity: 0.55;
+  }
+
   html {
     background-color: var(--background);
   }

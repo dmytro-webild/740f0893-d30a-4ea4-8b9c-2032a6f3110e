@@ -8,6 +8,7 @@ type Plan = {
   description?: string;
   price: string;
   period?: string;
+  timeline?: string;
   specs?: Spec[];
   button?: { text: string; href: string };
   highlighted?: boolean;
@@ -43,6 +44,7 @@ const DEFAULT_PLANS: Plan[] = [
     title: "Starter Site",
     price: "$695",
     period: "USD / Single page build",
+    timeline: "Timeline: 5–7 days",
     description: "One page, mobile-friendly layout, basic contact or quote form, basic SEO setup, and one round of revisions. Client supplies copy and photos.",
     specs: [
       { label: "Scope", value: "One page build" },
@@ -59,6 +61,7 @@ const DEFAULT_PLANS: Plan[] = [
     badge: "RECOMMENDED",
     price: "$1,095",
     period: "USD / Multi-page build",
+    timeline: "Timeline: 7–14 days",
     highlighted: true,
     description: "Up to three pages, light copy editing, two rounds of revisions, and a tested inquiry form.",
     specs: [
@@ -74,6 +77,7 @@ const DEFAULT_PLANS: Plan[] = [
     title: "Premium Custom Build",
     price: "Starts at $1,495",
     period: "USD / Tailored Scope",
+    timeline: "Timeline: 3–4 weeks",
     description: "Up to five pages, dedicated service pages, and inquiry tracking. Quote custom booking, e-commerce, CRM integrations, and full copywriting separately.",
     specs: [
       { label: "Scope", value: "Up to five pages" },
@@ -167,6 +171,7 @@ export default function PricingScopeColumns({
                 <div className="flex flex-col gap-1.5 border-l border-border pl-3.5 min-w-0">
                   <p className="min-w-0 max-w-full text-[clamp(1.15rem,0.85rem+0.75vw,var(--text-h2))] font-light leading-[1.1] tracking-[-0.035em] tabular-nums text-foreground whitespace-nowrap [overflow-wrap:anywhere]">{item.price}</p>
                   {item.period && <p className="whitespace-nowrap text-[length:var(--text-small)] font-mono text-muted-foreground">{item.period}</p>}
+                  {item.timeline && <p className="whitespace-nowrap text-[length:var(--text-small)] font-mono text-muted-foreground font-medium">{item.timeline}</p>}
                 </div>
               )}
 
