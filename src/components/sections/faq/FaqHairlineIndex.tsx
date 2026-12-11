@@ -22,7 +22,7 @@ const DEFAULT_QUESTIONS: Question[] = [
   },
   {
     title: "What is the typical timeline for a studio build?",
-    description: "Starter Site builds deploy in 2-3 weeks. Growth Site platforms take 3-4 weeks. Premium custom builds with bespoke WebGL/3D take 5-7 weeks.",
+    description: "Starter Sites typically take 5–7 calendar days, Growth Sites 7–14 calendar days, and Premium Custom Builds 3–4 weeks. Timelines start once we have your deposit and all required content. Custom features and delays in feedback can extend the schedule.",
   },
   {
     title: "Do we own the full source code and design assets after launch?",
