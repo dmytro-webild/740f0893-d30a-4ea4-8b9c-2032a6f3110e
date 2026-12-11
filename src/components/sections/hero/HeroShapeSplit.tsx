@@ -58,7 +58,9 @@ export default function HeroShapeSplit({
             </BlurReveal>
           )}
 
-          <BlurReveal as="h1" words={title} delay={introDelay + 0.05} className="max-w-3xl text-balance text-[length:var(--text-display)] font-light leading-[1.12] tracking-[-0.035em] text-[#F4F2EE]" />
+          <h1 className="max-w-3xl text-balance text-[length:var(--text-display)] font-light leading-[1.12] tracking-[-0.035em] text-[#F4F2EE] h-auto overflow-visible opacity-100">
+            {title}
+          </h1>
         </div>
 
         <div className="relative mt-12 pt-6">

@@ -261,7 +261,7 @@ export default function ShineLineConceptMiniSite({
           <div className="bg-[#14171A] border border-[#22262B] p-4 sm:p-5 space-y-4 w-full box-border min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#22262B] pb-3 w-full box-border min-w-0">
               <div className="min-w-0">
-                <span className="text-[#64CFFF] font-mono text-xs font-medium uppercase tracking-widest block">Interactive Scope Builder</span>
+                <span className="text-[#64CFFF] font-mono text-xs font-medium uppercase tracking-wider block">Interactive Scope Builder</span>
                 <h3 className="text-lg font-heading font-light text-[#F4F2EE] mt-0.5 break-words">Build a sample request</h3>
               </div>
               <div className="text-xs text-[#AAB1BA] font-mono bg-[#101215] px-3 py-1.5 border border-[#22262B] self-start sm:self-auto shrink-0">
@@ -269,9 +269,9 @@ export default function ShineLineConceptMiniSite({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full box-border min-w-0">
+            <div className="flex flex-col gap-4 w-full box-border min-w-0">
               <div className="w-full box-border min-w-0">
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#AAB1BA] mb-1.5 font-medium">
+                <label className="block text-xs font-sans text-[#AAB1BA] mb-1.5 font-medium">
                   Vehicle Year / Make / Model
                 </label>
                 <input
@@ -279,12 +279,12 @@ export default function ShineLineConceptMiniSite({
                   value={vehicleDetails}
                   onChange={(e) => setVehicleDetails(e.target.value)}
                   placeholder="e.g. 2023 Porsche 911 GT3"
-                  className="w-full max-w-full box-border bg-[#101215] border border-[#22262B] px-3 py-2 text-xs font-sans text-[#F4F2EE] focus:outline-none focus:border-[#64CFFF] transition-colors placeholder:text-[#AAB1BA]/40"
+                  className="w-full max-w-full box-border bg-[#101215] border border-[#22262B] px-3.5 py-2.5 text-sm font-sans text-[#F4F2EE] leading-[1.45] tracking-normal focus:outline-none focus:border-[#64CFFF] transition-colors placeholder:text-[#AAB1BA]/40"
                 />
               </div>
 
               <div className="w-full box-border min-w-0">
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#AAB1BA] mb-1.5 font-medium">
+                <label className="block text-xs font-sans text-[#AAB1BA] mb-1.5 font-medium">
                   Service ZIP Code
                 </label>
                 <input
@@ -292,22 +292,22 @@ export default function ShineLineConceptMiniSite({
                   value={zipCode}
                   onChange={(e) => setZipCode(e.target.value)}
                   placeholder="e.g. 33139"
-                  className="w-full max-w-full box-border bg-[#101215] border border-[#22262B] px-3 py-2 text-xs font-sans text-[#F4F2EE] focus:outline-none focus:border-[#64CFFF] transition-colors placeholder:text-[#AAB1BA]/40"
+                  className="w-full max-w-full box-border bg-[#101215] border border-[#22262B] px-3.5 py-2.5 text-sm font-sans text-[#F4F2EE] leading-[1.45] tracking-normal focus:outline-none focus:border-[#64CFFF] transition-colors placeholder:text-[#AAB1BA]/40"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-3 pt-2 border-t border-[#22262B] w-full box-border min-w-0">
-              <div className="text-xs text-[#AAB1BA] font-mono flex flex-wrap items-center gap-1.5 min-w-0 break-words">
+              <div className="text-xs text-[#AAB1BA] font-mono flex flex-wrap items-center gap-1.5 min-w-0 break-words leading-[1.45]">
                 <span className="size-1.5 rounded-full bg-[#64CFFF] shrink-0" />
                 <span className="break-words">Active Scope: {selectedServices.map((id) => SERVICES.find((s) => s.id === id)?.name).join(" + ")}</span>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 w-full min-w-0">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 w-full min-w-0">
                 <button
                   type="button"
                   onClick={useSampleDetails}
-                  className="text-xs text-[#64CFFF] hover:underline cursor-pointer font-medium font-mono"
+                  className="text-xs text-[#64CFFF] hover:underline cursor-pointer font-medium font-mono text-left"
                 >
                   Use sample details
                 </button>
@@ -323,55 +323,48 @@ export default function ShineLineConceptMiniSite({
             </div>
           </div>
 
-          {/* CLEAN SAMPLE REQUEST CARD (Replacing SHINELINE INQUIRY SPECIFICATION & debug labels) */}
-          <div className="bg-[#14171A] border border-[#22262B] p-3.5 sm:p-4 text-xs space-y-3 w-full box-border min-w-0 text-left">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#22262B] pb-2.5 w-full min-w-0">
-              <div className="min-w-0">
-                <h4 className="text-sm font-heading font-medium text-[#F4F2EE] uppercase tracking-wider">
-                  Sample request
-                </h4>
-                <p className="text-[11px] font-sans text-[#AAB1BA] mt-0.5">
-                  What the detailer would see.
-                </p>
-              </div>
-              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 border border-[#22262B] bg-[#101215] text-[#AAB1BA] shrink-0">
-                Demo only: nothing is sent
-              </span>
+          {/* CLEAN SAMPLE REQUEST CARD */}
+          <div className="bg-[#14171A] border border-[#22262B] p-4 text-sm leading-[1.45] tracking-normal space-y-4 w-full box-border min-w-0 text-left">
+            <div className="border-b border-[#22262B] pb-3 w-full min-w-0">
+              <h4 className="text-sm font-heading font-medium text-[#F4F2EE] uppercase tracking-wider">
+                Sample request
+              </h4>
+              <p className="text-xs font-sans text-[#AAB1BA] mt-0.5">
+                What the detailer would see.
+              </p>
             </div>
 
-            <div className="space-y-2 text-[#AAB1BA] text-xs leading-relaxed bg-[#101215] p-3 border border-[#22262B] w-full box-border min-w-0 text-left">
-              <div className="flex flex-col gap-2 text-xs w-full min-w-0">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-[#22262B]/60 pb-2 w-full min-w-0">
-                  <span className="text-[#AAB1BA] font-mono text-[11px] uppercase tracking-wider shrink-0 text-left">Service</span>
-                  <span className="text-[#F4F2EE] font-sans font-medium text-left sm:text-right break-words min-w-0">
-                    {selectedServices.map((id) => SERVICES.find((s) => s.id === id)?.name).filter(Boolean).join(", ")}
-                  </span>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-[#22262B]/60 pb-2 w-full min-w-0">
-                  <span className="text-[#AAB1BA] font-mono text-[11px] uppercase tracking-wider shrink-0 text-left">Vehicle</span>
-                  <span className="text-[#F4F2EE] font-sans font-medium text-left sm:text-right break-words min-w-0">
-                    {vehicleDetails || "Not specified"}
-                  </span>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 w-full min-w-0">
-                  <span className="text-[#AAB1BA] font-mono text-[11px] uppercase tracking-wider shrink-0 text-left">ZIP Code</span>
-                  <span className="text-[#F4F2EE] font-mono font-medium text-left sm:text-right break-words min-w-0">
-                    {zipCode || "Not specified"}
-                  </span>
-                </div>
+            <div className="space-y-3.5 text-sm text-[#F4F2EE] w-full box-border min-w-0 text-left">
+              <div className="w-full flex flex-col gap-1 pb-3 border-b border-[#22262B]/60 min-w-0">
+                <span className="text-xs font-sans text-[#AAB1BA]">Service</span>
+                <span className="font-medium text-[#F4F2EE] text-base break-words">
+                  {selectedServices.map((id) => SERVICES.find((s) => s.id === id)?.name).filter(Boolean).join(", ")}
+                </span>
               </div>
 
-              <div className="pt-2.5 mt-2.5 border-t border-[#22262B] flex flex-wrap items-baseline justify-between gap-2 w-full min-w-0">
-                <span className="text-[#AAB1BA] font-mono text-xs font-medium text-left shrink-0">Sample estimate</span>
-                <span className="text-[#64CFFF] font-mono font-bold text-base text-right min-w-0">
-                  ${calculatedTotal}.00
+              <div className="w-full flex flex-col gap-1 pb-3 border-b border-[#22262B]/60 min-w-0">
+                <span className="text-xs font-sans text-[#AAB1BA]">Vehicle</span>
+                <span className="font-medium text-[#F4F2EE] break-words">
+                  {vehicleDetails || "Not specified"}
+                </span>
+              </div>
+
+              <div className="w-full flex flex-col gap-1 min-w-0">
+                <span className="text-xs font-sans text-[#AAB1BA]">ZIP code</span>
+                <span className="font-medium font-mono text-[#F4F2EE] break-words">
+                  {zipCode || "Not specified"}
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 min-w-0 text-left">
+            <div className="pt-3.5 border-t border-[#22262B] flex items-baseline justify-between gap-2 w-full min-w-0">
+              <span className="text-xs font-sans text-[#AAB1BA]">Sample estimate</span>
+              <span className="text-[#64CFFF] font-mono font-bold text-lg text-right shrink-0">
+                ${calculatedTotal}.00
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#22262B]/60 min-w-0 text-left">
               <button
                 type="button"
                 onClick={useSampleDetails}
@@ -379,13 +372,13 @@ export default function ShineLineConceptMiniSite({
               >
                 Use sample details
               </button>
-              <span className="text-[10px] text-[#AAB1BA] font-mono">
+              <span className="text-xs text-[#AAB1BA] font-mono">
                 Demo only. Nothing is sent.
               </span>
             </div>
 
             {quoteSubmitted && (
-              <div className="p-2.5 bg-[#64CFFF]/10 border border-[#64CFFF]/30 text-[#64CFFF] text-xs font-mono flex items-center justify-between gap-2 w-full box-border min-w-0">
+              <div className="p-3 bg-[#64CFFF]/10 border border-[#64CFFF]/30 text-[#64CFFF] text-xs font-mono flex items-center justify-between gap-2 w-full box-border min-w-0 mt-3">
                 <span className="break-words">✓ Sample request generated.</span>
                 <button
                   type="button"
