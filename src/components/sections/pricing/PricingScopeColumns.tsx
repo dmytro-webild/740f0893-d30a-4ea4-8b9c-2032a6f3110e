@@ -115,14 +115,14 @@ const DEFAULT_CARE_NOTES = "Both plans are month-to-month. You own your domain. 
 export default function PricingScopeColumns({
   tag = "TIERED INVESTMENT SCOPE",
   title = "Transparent scope. Direct investment.",
-  description = "No bloated agency retainers. Every build includes direct founder engineering, responsive optimization, and clean code delivery.",
+  description = "No bloated agency retainers. Every build includes direct founder engineering and responsive optimization. You own your domain. Your proposal lists the files and accounts included in your handoff and any hosting requirements.",
   items = DEFAULT_PLANS,
   paymentTerms = "50% to book the project and 50% after final approval, before launch.",
   carePlansTag = "HOSTING & CARE PLANS",
   carePlansTitle = "Optional Hosting & Care",
   carePlans = DEFAULT_CARE_PLANS,
   careNotes = DEFAULT_CARE_NOTES,
-  hostingTerms = "My proposal spells out what files and accounts are handed over, along with any hosting or platform requirements, and promise full source-code ownership.",
+  hostingTerms = "You own your domain. Your proposal lists the files and accounts included in your handoff and any hosting requirements.",
   ariaLabel,
   className,
 }: PricingScopeColumnsProps) {
@@ -193,7 +193,11 @@ export default function PricingScopeColumns({
                       })
                     );
                   }}
-                  className={item.highlighted ? "btn-primary mt-auto w-full justify-center" : "btn-secondary mt-auto w-full justify-center"}
+                  className={
+                    item.highlighted
+                      ? "btn-primary mt-auto w-full justify-center transition-transform duration-100 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                      : "btn-secondary mt-auto w-full justify-center transition-transform duration-100 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  }
                 >
                   <span className="btn-label">{item.button.text}</span>
                 </a>

@@ -38,7 +38,7 @@ export default function HomePage() {
       <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
         <GalleryWordPanels
           label="FLAGSHIP WORK"
-          title="Concept Builds built to earn trust."
+          title="Concept Builds"
         />
       </div>
 
@@ -66,7 +66,7 @@ export default function HomePage() {
         <PricingScopeColumns
           tag="TIERED INVESTMENT SCOPE"
           title="Transparent scope. Direct investment."
-          description="No bloated agency retainers. Every build includes direct founder engineering, responsive optimization, and clean code delivery."
+          description="No bloated agency retainers. Every build includes direct founder engineering and responsive optimization. You own your domain. Your proposal lists the files and accounts included in your handoff and any hosting requirements."
         />
       </div>
 

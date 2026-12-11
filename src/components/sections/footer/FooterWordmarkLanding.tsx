@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 type Link = { text: string; href: string; action?: string };
@@ -25,6 +25,17 @@ export default function FooterWordmarkLanding({
   className,
 }: FooterWordmarkLandingProps) {
   const [activeModal, setActiveModal] = useState<"privacy" | null>(null);
+
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === "#privacy") {
+        setActiveModal("privacy");
+      }
+    };
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    return () => window.removeEventListener("hashchange", checkHash);
+  }, []);
 
   return (
     <footer aria-label={ariaLabel ?? "Footer"} className={`relative pb-[var(--gutter)] pt-[clamp(2.5rem,1.8rem+2.8vw,3rem)] ${className ?? ""}`}>
@@ -110,16 +121,24 @@ export default function FooterWordmarkLanding({
                 <p className="text-[length:var(--text-label)] text-muted-foreground">Effective Date: December 2026</p>
 
                 <div className="space-y-4 text-[length:var(--text-small)] text-muted-foreground leading-relaxed pt-4 border-t border-border font-sans">
-                  <p className="text-foreground">
-                    Kyzyne Studio collects information submitted through project inquiry forms—including name, email address, phone number, and project details—solely to evaluate project scope, provide estimates, and communicate about your build.
+                  <p className="text-foreground font-medium">
+                    Kyzyne Studio collects only the information submitted through our project inquiry form:
                   </p>
-                  <h4 className="font-mono font-bold text-foreground uppercase text-[length:var(--text-label)]">Data Protection & Use</h4>
+                  <ul className="list-disc pl-5 space-y-1 font-sans text-foreground">
+                    <li>Full Name</li>
+                    <li>Email Address</li>
+                    <li>Phone number (optional, for a callback)</li>
+                    <li>Business or Brand Name</li>
+                    <li>Project details</li>
+                    <li>Selected package choice</li>
+                  </ul>
+                  <h4 className="font-mono font-bold text-foreground uppercase text-[length:var(--text-label)] pt-2">How Inquiries Are Handled</h4>
                   <p>
-                    All project inquiries are handled directly by founder Jakai Flagg. We never sell, rent, share, or monetize your inquiry data or contact details with third-party advertisers or data brokers.
+                    Inquiries are processed and handled with assistance from Webild platform tools and Gmail to receive, evaluate, and respond to your messages.
                   </p>
-                  <h4 className="font-mono font-bold text-foreground uppercase text-[length:var(--text-label)]">Project Brief Confidentiality</h4>
+                  <h4 className="font-mono font-bold text-foreground uppercase text-[length:var(--text-label)]">Data Protection & Privacy</h4>
                   <p>
-                    All strategic concepts, business ideas, technical specifications, and documents shared during inquiry or engagement remain strictly confidential.
+                    Your information is used solely to evaluate your project scope and provide estimates. We never sell, rent, or share your contact details or inquiry data with third-party advertisers or data brokers.
                   </p>
                 </div>
               </div>
