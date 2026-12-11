@@ -36,6 +36,15 @@ export default function HeroShapeSplit({
 
   return (
     <section data-drift="hero" aria-label={ariaLabel ?? "Introduction"} className={`relative min-h-[36rem] py-[var(--section-space)] overflow-x-clip ${className ?? ""}`}>
+      {/* Scrim behind hero copy block */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background: "radial-gradient(ellipse at 22% 55%, rgba(9,11,13,0.72), rgba(9,11,13,0) 70%)",
+        }}
+      />
+
       <div className="relative z-10 mx-auto flex min-h-[65vh] w-[var(--container)] flex-col justify-between pt-16 lg:pt-24">
         <div>
           {tag && (
@@ -53,15 +62,25 @@ export default function HeroShapeSplit({
           
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between pt-2">
             {description && (
-              <BlurReveal as="p" delay={introDelay + 0.15} className="max-w-[65ch] text-balance font-sans text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
+              <BlurReveal as="p" delay={introDelay + 0.15} className="max-w-[65ch] text-balance font-sans text-[length:var(--text-body-lg)] leading-[1.6] text-[#EDF1F0]">
                 {description}
               </BlurReveal>
             )}
 
             <BlurReveal delay={introDelay + 0.3} className="flex flex-col gap-4 sm:flex-row sm:items-center shrink-0">
               {secondaryButton && (
-                <a href={secondaryButton.href} className="btn-secondary">
-                  <span className="btn-label">{secondaryButton.text}</span>
+                <a
+                  href={secondaryButton.href}
+                  className="btn-secondary inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-medium transition-all"
+                  style={{
+                    backgroundColor: "rgba(9,11,13,0.72)",
+                    borderWidth: "1px",
+                    borderStyle: "solid",
+                    borderColor: "rgba(255,255,255,0.28)",
+                    color: "#FFFFFF",
+                  }}
+                >
+                  <span className="btn-label" style={{ color: "#FFFFFF" }}>{secondaryButton.text}</span>
                 </a>
               )}
               {primaryButton && (

@@ -69,12 +69,12 @@ export default function NavbarMenuPill({
             ))}
           </nav>
           <div className="flex h-full items-center gap-1.5">
-            {contact && (
-              <a href={contact.href} className="btn-primary hidden h-full min-h-0 gap-2 px-3.5 font-mono text-[length:var(--text-label)] uppercase lg:flex">
-                <span className="whitespace-nowrap">{contact.text}</span>
-                <span aria-hidden="true">·</span>
-              </a>
-            )}
+            <a
+              href="#contact"
+              className="btn-primary hidden h-full min-h-0 items-center justify-center gap-2 px-4 font-mono text-[length:var(--text-label)] uppercase font-bold text-primary-foreground bg-primary rounded-full transition-all duration-200 hover:opacity-90 lg:flex"
+            >
+              <span className="btn-label">Request a Quote</span>
+            </a>
             <button
               type="button"
               aria-label={open ? closeText : menuText}
@@ -95,9 +95,16 @@ export default function NavbarMenuPill({
                   {item.name}
                 </a>
               ))}
+              <a
+                href="#contact"
+                onClick={() => setOpen(false)}
+                className="btn-primary mt-4 w-full justify-center text-center font-mono text-xs uppercase py-3 rounded-full bg-primary text-primary-foreground font-bold block"
+              >
+                <span className="btn-label">Request a Quote</span>
+              </a>
               {contact && (
-                <a href={contact.href} onClick={() => setOpen(false)} className="btn-primary mt-4 w-full justify-center text-center">
-                  <span className="btn-label text-xs sm:text-sm truncate">{contact.text}</span>
+                <a href={contact.href} onClick={() => setOpen(false)} className="mt-2 block text-center font-mono text-xs text-muted-foreground hover:text-foreground py-2 text-center">
+                  {contact.text}
                 </a>
               )}
             </nav>

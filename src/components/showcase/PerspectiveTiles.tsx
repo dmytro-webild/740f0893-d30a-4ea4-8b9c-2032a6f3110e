@@ -211,7 +211,7 @@ export default function PerspectiveTiles({
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center text-center gap-1.5 opacity-60 transition-opacity duration-500 group-aria-[hidden=false]:opacity-100">
+                <div className="flex flex-col items-center text-center gap-1.5 opacity-0 pointer-events-none transition-opacity duration-300 group-aria-[hidden=false]:opacity-100 group-aria-[hidden=false]:pointer-events-auto">
                   <h3 className="font-heading text-[length:var(--text-h3)] leading-none text-white font-medium tracking-tight">
                     {item.title}
                   </h3>

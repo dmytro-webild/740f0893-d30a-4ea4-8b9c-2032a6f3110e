@@ -112,14 +112,19 @@ export default function ContactUnderlineForm({
             {/* Package Choice Selection */}
             {packages.length > 0 && (
               <BlurReveal className="flex flex-col gap-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                   <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                     {packagesLabel} *
                   </p>
                   {packages[activePackage] && (
-                    <span className="font-mono text-[11px] text-foreground border border-foreground/30 bg-foreground/5 px-2.5 py-1 flex items-center gap-1.5">
-                      <span>✓</span> Selected: <strong className="font-semibold">{packages[activePackage].name}</strong> ({packages[activePackage].price}). Click to change.
-                    </span>
+                    <div className="flex flex-col gap-0.5 text-left sm:text-right">
+                      <div style={{ fontSize: "13px", color: "#FFFFFF" }} className="font-mono font-medium">
+                        Selected: {packages[activePackage].name}
+                      </div>
+                      <div style={{ fontSize: "12px", color: "#9AA3A2" }} className="font-mono">
+                        Tap another package to change.
+                      </div>
+                    </div>
                   )}
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label={packagesLabel}>
@@ -194,7 +199,7 @@ export default function ContactUnderlineForm({
                     placeholder={field.placeholder}
                     required={field.required}
                     rows={4}
-                    className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground focus-visible:ring-1 focus-visible:ring-foreground placeholder:text-muted-foreground/40"
+                    className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground focus-visible:ring-1 focus-visible:ring-foreground placeholder:text-muted-foreground/55 placeholder:opacity-[0.55]"
                   />
                 ) : (
                   <input
@@ -203,7 +208,7 @@ export default function ContactUnderlineForm({
                     type={field.type ?? "text"}
                     placeholder={field.placeholder}
                     required={field.required}
-                    className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground focus-visible:ring-1 focus-visible:ring-foreground placeholder:text-muted-foreground/40"
+                    className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground focus-visible:ring-1 focus-visible:ring-foreground placeholder:text-muted-foreground/55 placeholder:opacity-[0.55]"
                   />
                 )}
               </BlurReveal>
