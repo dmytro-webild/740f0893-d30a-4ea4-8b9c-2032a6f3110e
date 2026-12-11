@@ -19,13 +19,21 @@ export default function HeroShapeSplit({
   tag = "KYZYNE STUDIO — SOUTH FLORIDA",
   title = "Make your business impossible to ignore.",
   description = "Custom websites built to earn trust, elevate perception, and turn attention into high-value inquiries.",
-  primaryButton = { text: "Book a Free Call", href: "#contact" },
+  primaryButton = { text: "Request a Quote", href: "#contact" },
   secondaryButton = { text: "Explore Work", href: "#gallery" },
   scrollLabel = "Scroll to explore",
   introDelay = 0,
   ariaLabel,
   className,
 }: HeroShapeSplitProps) {
+  const handlePrimaryClick = () => {
+    window.dispatchEvent(
+      new CustomEvent("kyzyne:select-package", {
+        detail: { packageName: "Not sure yet" },
+      })
+    );
+  };
+
   return (
     <section data-drift="hero" aria-label={ariaLabel ?? "Introduction"} className={`relative min-h-[36rem] py-[var(--section-space)] overflow-x-clip ${className ?? ""}`}>
       <div className="mx-auto flex min-h-[65vh] w-[var(--container)] flex-col justify-between pt-16 lg:pt-24">
@@ -57,7 +65,7 @@ export default function HeroShapeSplit({
                 </a>
               )}
               {primaryButton && (
-                <StarButton text={primaryButton.text} href={primaryButton.href} className="w-full sm:w-auto" />
+                <StarButton text={primaryButton.text} href={primaryButton.href} onClick={handlePrimaryClick} className="w-full sm:w-auto" />
               )}
             </BlurReveal>
           </div>
