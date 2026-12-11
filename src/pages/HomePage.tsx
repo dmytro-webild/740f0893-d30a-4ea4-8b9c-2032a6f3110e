@@ -13,11 +13,8 @@ export default function HomePage() {
     <>
       <ParticleDriftStage variant="orbit" />
 
-      <LoaderWordmarkHandoff
-        brand="KYZYNE"
-      />
-
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
+        <LoaderWordmarkHandoff brand="KYZYNE" />
         <HeroShapeSplit
           tag="KYZYNE STUDIO — SOUTH FLORIDA"
           title="Make your business impossible to ignore."
