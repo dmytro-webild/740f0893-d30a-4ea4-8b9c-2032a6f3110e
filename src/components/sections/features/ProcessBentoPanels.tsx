@@ -30,7 +30,7 @@ const DEFAULT_STEPS: Step[] = [
   },
   {
     title: "Launch & Handover",
-    description: "Exhaustive QA, speed optimization, domain configuration, analytics routing, and direct founder handover.",
+    description: "My proposal spells out what files and accounts are handed over, along with any hosting or platform requirements, and promise full source-code ownership.",
   },
 ];
 
