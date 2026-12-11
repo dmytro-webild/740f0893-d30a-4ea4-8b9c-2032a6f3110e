@@ -54,7 +54,7 @@ const DEFAULT_PLANS: Plan[] = [
       { label: "Revisions", value: "One round of revisions" },
       { label: "Content", value: "Client supplies copy and photos" },
     ],
-    button: { text: "Select Starter", href: "#contact" },
+    button: { text: "Request Starter Quote", href: "#contact" },
   },
   {
     title: "Growth Site",
@@ -71,7 +71,7 @@ const DEFAULT_PLANS: Plan[] = [
       { label: "Inquiry System", value: "Tested inquiry form" },
       { label: "Best For", value: "Growing local service businesses" },
     ],
-    button: { text: "Select Growth", href: "#contact" },
+    button: { text: "Request Growth Quote", href: "#contact" },
   },
   {
     title: "Premium Custom Build",
@@ -85,7 +85,7 @@ const DEFAULT_PLANS: Plan[] = [
       { label: "Analytics", value: "Inquiry tracking" },
       { label: "Custom Add-Ons", value: "Quote booking, e-commerce, CRM & full copywriting separately" },
     ],
-    button: { text: "Select Premium", href: "#contact" },
+    button: { text: "Request Premium Quote", href: "#contact" },
   },
 ];
 

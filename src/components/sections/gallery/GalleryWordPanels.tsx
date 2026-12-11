@@ -498,10 +498,10 @@ export default function GalleryWordPanels({
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.98 }}
                           transition={{ duration: 0.2 }}
-                          className="relative w-full max-w-[380px] mx-auto rounded-3xl border-4 border-[#1E293B] bg-[#090B0D] shadow-2xl overflow-hidden flex flex-col"
+                          className="relative w-full max-w-[380px] mx-auto rounded-[32px] border-[5px] border-[#2A2E35] bg-[#0E1013] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_2px_1px_rgba(255,255,255,0.08)] overflow-hidden flex flex-col"
                         >
-                          <div className="h-5 w-full bg-[#090B0D] border-b border-[#1E293B] flex justify-center items-center shrink-0">
-                            <div className="w-12 h-1.5 rounded-full bg-slate-700" />
+                          <div className="h-5 w-full bg-[#0E1013] border-b border-[#2A2E35]/60 flex justify-center items-center shrink-0">
+                            <div className="w-14 h-1.5 rounded-full bg-[#2A2E35]" />
                           </div>
                           <div
                             data-lenis-prevent
@@ -512,8 +512,8 @@ export default function GalleryWordPanels({
                           >
                             <ShineLineConceptMiniSite deviceView="phone" onNavigateToContact={handleNavigateToContact} />
                           </div>
-                          <div className="h-4 w-full bg-[#090B0D] border-t border-[#1E293B] flex justify-center items-center shrink-0">
-                            <div className="w-20 h-1 rounded-full bg-slate-700" />
+                          <div className="h-4 w-full bg-[#0E1013] border-t border-[#2A2E35]/60 flex justify-center items-center shrink-0">
+                            <div className="w-20 h-1 rounded-full bg-[#2A2E35]" />
                           </div>
                         </motion.div>
                       ) : (

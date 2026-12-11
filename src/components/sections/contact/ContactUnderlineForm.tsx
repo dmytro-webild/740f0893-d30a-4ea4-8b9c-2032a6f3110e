@@ -55,12 +55,12 @@ const DEFAULT_PACKAGES: PackageOption[] = [
 ];
 
 export default function ContactUnderlineForm({
-  tag = "INITIATE PROJECT",
-  title = "Start your Kyzyne project.",
+  tag = "DIRECT FOUNDER INQUIRY",
+  title = "Request a quote for your project.",
   fields = DEFAULT_FIELDS,
   packagesLabel = "Package Choice",
   packages = DEFAULT_PACKAGES,
-  button = { text: "Send My Inquiry" },
+  button = { text: "Request a Quote" },
   successText = "Inquiry Sent to Founder",
   sendingText = "Transmitting Inquiry...",
   errorText = "Submission Failed — Please Retry",

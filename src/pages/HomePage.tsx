@@ -17,14 +17,14 @@ export default function HomePage() {
         <LoaderWordmarkHandoff brand="KYZYNE" />
         <HeroShapeSplit
           tag="KYZYNE STUDIO — SOUTH FLORIDA"
-          title="Make your business impossible to ignore."
-          description="Custom websites built to earn trust and turn interest into inquiries."
+          title="Make it easier for customers to request a quote."
+          description="Custom websites built for local service businesses and high-growth brands. Turn online interest into direct-to-founder inquiries with zero agency bloat."
           primaryButton={{
             text: "Request a Quote",
             href: "#contact"
           }}
           secondaryButton={{
-            text: "Explore Work",
+            text: "See a working demo",
             href: "#gallery"
           }}
           scrollLabel="Scroll to explore"
@@ -84,7 +84,8 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45]">
         <ContactUnderlineForm
-          title="Start your Kyzyne project."
+          tag="DIRECT FOUNDER INQUIRY"
+          title="Request a quote for your project."
         />
       </div>
     </>
