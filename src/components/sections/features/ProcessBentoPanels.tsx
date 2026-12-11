@@ -30,7 +30,7 @@ const DEFAULT_STEPS: Step[] = [
   },
   {
     title: "Launch & Handover",
-    description: "My proposal spells out what files and accounts are handed over, along with any hosting or platform requirements, and promise full source-code ownership.",
+    description: "You own your domain. Your proposal lists the files and accounts included in your handoff and any hosting requirements.",
   },
 ];
 

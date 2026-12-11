@@ -27,7 +27,8 @@ type ContactUnderlineFormProps = {
 
 const DEFAULT_FIELDS: Field[] = [
   { name: "name", label: "Full Name", placeholder: "Enter your name here", required: true },
-  { name: "email", label: "Email Address", type: "email", placeholder: "", required: true },
+  { name: "email", label: "Email Address", type: "email", placeholder: "you@example.com", required: true },
+  { name: "phone", label: "Phone number (optional, for a callback)", type: "tel", placeholder: "e.g. ", required: false },
   { name: "business", label: "Business / Brand Name", placeholder: "Your company or local business", required: false },
   {
     name: "project",
@@ -111,9 +112,16 @@ export default function ContactUnderlineForm({
             {/* Package Choice Selection */}
             {packages.length > 0 && (
               <BlurReveal className="flex flex-col gap-3">
-                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                  {packagesLabel} *
-                </p>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                    {packagesLabel} *
+                  </p>
+                  {packages[activePackage] && (
+                    <span className="font-mono text-[11px] text-foreground border border-foreground/30 bg-foreground/5 px-2.5 py-1 flex items-center gap-1.5">
+                      <span>✓</span> Selected: <strong className="font-semibold">{packages[activePackage].name}</strong> ({packages[activePackage].price}). Click to change.
+                    </span>
+                  )}
+                </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label={packagesLabel}>
                   {packages.map((pkg, i) => {
                     const isSelected = activePackage === i;
@@ -124,7 +132,7 @@ export default function ContactUnderlineForm({
                         role="radio"
                         aria-checked={isSelected}
                         onClick={() => setActivePackage(i)}
-                        className={`group relative flex flex-col justify-between gap-3 border p-4 text-left transition-all duration-200 cursor-pointer ${
+                        className={`group relative flex flex-col justify-between gap-3 border p-4 text-left transition-all duration-150 cursor-pointer active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                           isSelected
                             ? "border-foreground bg-[color-mix(in_srgb,var(--foreground)_25%,var(--background))] text-foreground shadow-sm"
                             : "border-border bg-transparent text-muted-foreground hover:border-foreground/50 hover:bg-foreground/[0.02]"

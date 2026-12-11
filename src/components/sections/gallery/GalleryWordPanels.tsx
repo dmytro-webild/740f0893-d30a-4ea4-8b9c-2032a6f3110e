@@ -158,7 +158,7 @@ const DEFAULT_ITEMS: CaseStudy[] = [
 
 export default function GalleryWordPanels({
   label = "FLAGSHIP WORK",
-  title = "Concept Builds built to earn trust.",
+  title = "Concept Builds",
   items = DEFAULT_ITEMS,
   ariaLabel,
   className,
@@ -197,6 +197,69 @@ export default function GalleryWordPanels({
             3D Interactive Photo Ring · Click any project to explore
           </BlurReveal>
         </div>
+
+        {/* Tap-to-Open ShineLine Preview */}
+        {(() => {
+          const shineLine = items.find((item) => item.title.includes("ShineLine")) ?? items[3];
+          if (!shineLine) return null;
+          return (
+            <BlurReveal delay={0.1}>
+              <div
+                onClick={() => handleSelectCase(shineLine)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleSelectCase(shineLine);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                className="group relative cursor-pointer border border-border bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-5 sm:p-6 transition-all duration-300 hover:border-foreground/50 hover:bg-foreground/[0.03] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+              >
+                <div className="flex flex-col sm:flex-row items-center gap-6">
+                  {/* Mobile Screenshot Frame */}
+                  <div className="relative shrink-0 w-36 sm:w-40 aspect-[9/16] rounded-2xl border-2 border-border bg-background shadow-lg overflow-hidden flex flex-col group-hover:border-foreground/50 transition-colors">
+                    <div className="h-4 w-full bg-background border-b border-border flex justify-center items-center shrink-0">
+                      <div className="w-8 h-1 rounded-full bg-muted-foreground/30"></div>
+                    </div>
+                    <img
+                      src={shineLine.images?.[0]?.src ?? shineLine.imageSrc}
+                      alt={shineLine.images?.[0]?.alt ?? shineLine.imageAlt ?? "ShineLine Detail Co. Mobile Quote Flow"}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+
+                  {/* Info & Call to Action */}
+                  <div className="flex flex-col justify-between flex-1 gap-3 text-center sm:text-left">
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-widest bg-foreground/10 text-foreground px-2.5 py-0.5 rounded border border-foreground/20">
+                          Tap-to-Open Preview
+                        </span>
+                        <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
+                          {shineLine.category}
+                        </span>
+                      </div>
+                      <h3 className="font-heading text-[length:var(--text-h3)] font-light text-foreground">
+                        {shineLine.title}
+                      </h3>
+                      <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed max-w-2xl">
+                        Request a detailing quote directly from your phone in under 60 seconds.
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-border/50 flex items-center justify-center sm:justify-start gap-2 font-mono text-[length:var(--text-label)] text-foreground group-hover:underline">
+                      <span>Tap to open ShineLine interactive preview</span>
+                      <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </BlurReveal>
+          );
+        })()}
 
         {/* 3D Turning Photo Ring */}
         <div className="py-4">
