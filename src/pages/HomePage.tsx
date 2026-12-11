@@ -1,7 +1,6 @@
 import HeroShapeSplit from "@/components/sections/hero/HeroShapeSplit";
 import GalleryWordPanels from "@/components/sections/gallery/GalleryWordPanels";
 import AboutStatementBand from "@/components/sections/about/AboutStatementBand";
-import ServicesGhostList from "@/components/sections/features/ServicesGhostList";
 import PricingScopeColumns from "@/components/sections/pricing/PricingScopeColumns";
 import ProcessBentoPanels from "@/components/sections/features/ProcessBentoPanels";
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
@@ -60,12 +59,6 @@ export default function HomePage() {
             { title: "SYSTEMS" }
           ]}
           line="✦ Precision becoming presence."
-        />
-      </div>
-
-      <div id="services-list" data-webild-section="ServicesGhostList" data-webild-section-id="ServicesGhostList-1" data-section="services-list" className="relative z-[45]">
-        <ServicesGhostList
-          tag="STUDIO SERVICES & SCOPE"
         />
       </div>
 
