@@ -11,7 +11,7 @@ import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 export default function HomePage() {
   return (
     <>
-      <ParticleDriftStage variant="drift" />
+      <ParticleDriftStage variant="orbit" />
 
       <LoaderWordmarkHandoff
         brand="KYZYNE"
