@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import PerspectiveTiles, { type CaseStudyTile } from "@/components/showcase/PerspectiveTiles";
+import ShineLineConceptMiniSite from "./ShineLineConceptMiniSite";
 
 export type CaseStudy = CaseStudyTile & {
   phoneSrc?: string;
@@ -178,6 +179,7 @@ export default function GalleryWordPanels({
   const [activeImageIdx, setActiveImageIdx] = useState<number>(0);
   const [deviceView, setDeviceView] = useState<"phone" | "desktop">("phone");
   const openerRef = useRef<HTMLElement | null>(null);
+  const scrollYRef = useRef<number>(0);
 
   const handleSelectCase = (item: CaseStudy, e?: React.SyntheticEvent) => {
     if (e?.target) {
@@ -197,6 +199,50 @@ export default function GalleryWordPanels({
     }
   };
 
+  const handleNavigateToContact = () => {
+    handleClose();
+    setTimeout(() => {
+      const contactEl = document.getElementById("contact");
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.location.hash = "contact";
+      }
+    }, 60);
+  };
+
+  /* Scroll lock for open dialog */
+  useEffect(() => {
+    if (selectedCase) {
+      scrollYRef.current = window.scrollY;
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollYRef.current}px`;
+      document.body.style.width = "100%";
+      document.body.style.overflow = "hidden";
+    } else {
+      if (document.body.style.position === "fixed") {
+        const savedScroll = scrollYRef.current;
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+        document.body.style.overflow = "";
+        window.scrollTo(0, savedScroll);
+      }
+    }
+
+    return () => {
+      if (document.body.style.position === "fixed") {
+        const savedScroll = scrollYRef.current;
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+        document.body.style.overflow = "";
+        window.scrollTo(0, savedScroll);
+      }
+    };
+  }, [selectedCase]);
+
+  /* Keyboard accessibility: Escape key closes modal */
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && selectedCase) {
@@ -313,7 +359,7 @@ export default function GalleryWordPanels({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/90 backdrop-blur-md"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-background/90 backdrop-blur-md overscroll-contain overflow-hidden"
             onClick={handleClose}
           >
             <motion.div
@@ -321,14 +367,14 @@ export default function GalleryWordPanels({
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative kit-glass w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 lg:p-10 text-foreground shadow-2xl border border-border"
+              className="relative kit-glass w-full max-w-5xl h-[92vh] max-h-[92dvh] overflow-y-auto overscroll-contain p-4 sm:p-6 lg:p-10 text-foreground shadow-2xl border border-border"
             >
               {/* Obvious Close Button */}
               <button
                 type="button"
                 onClick={handleClose}
                 aria-label="Close preview"
-                className="absolute top-6 right-6 flex items-center gap-2 border border-border bg-background px-3 py-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-foreground hover:bg-foreground hover:text-background transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+                className="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center gap-2 border border-border bg-background px-3 py-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-foreground hover:bg-foreground hover:text-background transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground z-10"
               >
                 <span>✕</span>
                 <span>Close</span>
@@ -350,7 +396,7 @@ export default function GalleryWordPanels({
               </p>
 
               {/* Viewport Control Carousel: Phone / Desktop Switches */}
-              <div className="mt-6 border border-border bg-background p-4 lg:p-6">
+              <div className="mt-6 border border-border bg-background p-3 sm:p-4 lg:p-6 rounded-lg">
                 <div className="flex flex-wrap items-center justify-between pb-3 border-b border-border gap-3">
                   <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] text-muted-foreground">
                     <span className="size-2 rounded-full bg-border" />
@@ -389,18 +435,55 @@ export default function GalleryWordPanels({
                   </div>
                 </div>
 
-                {/* Missing Asset Status Report */}
-                {deviceView === "desktop" && !selectedCase.desktopSrc && currentCaseImages.length < 2 && (
-                  <div className="mt-3 flex items-center gap-2.5 border border-amber-500/30 bg-amber-500/10 p-3 font-mono text-xs text-amber-200">
-                    <span className="size-2 rounded-full bg-amber-400 animate-pulse" />
-                    <span>Report: Desktop screenshot asset unavailable for this concept. Showing mobile viewport layout.</span>
-                  </div>
-                )}
-
-                {/* Switcher Frame Preview with Brief Transition */}
-                <div className="mt-4 flex flex-col items-center justify-center min-h-[300px] lg:min-h-[360px] bg-black/40 border border-border p-4">
+                {/* Switcher Frame Preview */}
+                <div className="mt-4 flex flex-col items-center justify-center min-h-[300px] bg-black/40 border border-border p-2 sm:p-4 rounded-lg">
                   <AnimatePresence mode="wait">
-                    {deviceView === "phone" ? (
+                    {selectedCase.title.includes("ShineLine") ? (
+                      deviceView === "phone" ? (
+                        <motion.div
+                          key="shineline-phone-frame"
+                          initial={{ opacity: 0, scale: 0.98 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.98 }}
+                          transition={{ duration: 0.2 }}
+                          className="relative w-full max-w-[380px] mx-auto rounded-3xl border-4 border-[#1E293B] bg-[#090B0D] shadow-2xl overflow-hidden flex flex-col"
+                        >
+                          <div className="h-5 w-full bg-[#090B0D] border-b border-[#1E293B] flex justify-center items-center shrink-0">
+                            <div className="w-12 h-1.5 rounded-full bg-slate-700" />
+                          </div>
+                          <div className="p-1 sm:p-2 max-h-[650px] overflow-y-auto overscroll-contain">
+                            <ShineLineConceptMiniSite deviceView="phone" onNavigateToContact={handleNavigateToContact} />
+                          </div>
+                          <div className="h-4 w-full bg-[#090B0D] border-t border-[#1E293B] flex justify-center items-center shrink-0">
+                            <div className="w-20 h-1 rounded-full bg-slate-700" />
+                          </div>
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key="shineline-desktop-frame"
+                          initial={{ opacity: 0, scale: 0.98 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.98 }}
+                          transition={{ duration: 0.2 }}
+                          className="relative w-full rounded-lg border-2 border-[#1E293B] bg-[#090B0D] shadow-2xl overflow-hidden flex flex-col"
+                        >
+                          <div className="h-7 w-full bg-[#0F172A] border-b border-[#1E293B] px-3 flex items-center justify-between shrink-0">
+                            <div className="flex items-center gap-1.5">
+                              <div className="size-2.5 rounded-full bg-red-500/80" />
+                              <div className="size-2.5 rounded-full bg-yellow-500/80" />
+                              <div className="size-2.5 rounded-full bg-green-500/80" />
+                            </div>
+                            <div className="font-mono text-[10px] text-slate-400 bg-[#090B0D] px-3 py-0.5 rounded border border-[#1E293B]">
+                              https://shineline.kyzyne.preview
+                            </div>
+                            <div className="w-10" />
+                          </div>
+                          <div className="p-2 sm:p-4 max-h-[700px] overflow-y-auto overscroll-contain">
+                            <ShineLineConceptMiniSite deviceView="desktop" onNavigateToContact={handleNavigateToContact} />
+                          </div>
+                        </motion.div>
+                      )
+                    ) : deviceView === "phone" ? (
                       <motion.div
                         key="phone-frame"
                         initial={{ opacity: 0, scale: 0.96 }}
@@ -499,13 +582,17 @@ export default function GalleryWordPanels({
                 <p className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
                   Concept Build · Designed by Jakai Flagg
                 </p>
-                <a
-                  href="#contact"
-                  onClick={handleClose}
-                  className="btn-primary btn-accent-sweep active:scale-[0.98] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground"
+                <button
+                  type="button"
+                  onClick={handleNavigateToContact}
+                  className="btn-primary btn-accent-sweep active:scale-[0.98] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground cursor-pointer"
                 >
-                  <span className="btn-label">Build Similar Platform For Your Business</span>
-                </a>
+                  <span className="btn-label">
+                    {selectedCase.title.includes("ShineLine")
+                      ? "Work directly with Jakai. Get the scope and price in writing before you pay a deposit."
+                      : "Build Similar Platform For Your Business"}
+                  </span>
+                </button>
               </div>
             </motion.div>
           </motion.div>
@@ -514,3 +601,4 @@ export default function GalleryWordPanels({
     </section>
   );
 }
+
