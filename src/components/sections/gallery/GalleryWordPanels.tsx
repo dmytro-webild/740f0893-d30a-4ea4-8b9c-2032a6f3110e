@@ -488,7 +488,7 @@ export default function GalleryWordPanels({
                 </div>
 
                 {/* Switcher Frame Preview */}
-                <div className="mt-4 flex flex-col items-center justify-center min-h-[300px] bg-black/40 border border-border p-2 sm:p-4 rounded-lg">
+                <div className="mt-4 flex flex-col items-center justify-center min-h-[300px] bg-[#16191F] border border-[#262A30] p-2 sm:p-4 rounded-lg">
                   <AnimatePresence mode="wait">
                     {selectedCase.title.includes("ShineLine") ? (
                       deviceView === "phone" ? (
@@ -498,22 +498,22 @@ export default function GalleryWordPanels({
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.98 }}
                           transition={{ duration: 0.2 }}
-                          className="relative w-full max-w-[380px] mx-auto rounded-[32px] border-[5px] border-[#2A2E35] bg-[#0E1013] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_2px_1px_rgba(255,255,255,0.08)] overflow-hidden flex flex-col"
+                          className="relative w-full max-w-[375px] mx-auto rounded-[32px] border border-[#383F4A] bg-[#0A0B0E] p-1 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_2px_1px_rgba(255,255,255,0.05)] overflow-hidden flex flex-col"
                         >
-                          <div className="h-5 w-full bg-[#0E1013] border-b border-[#2A2E35]/60 flex justify-center items-center shrink-0">
-                            <div className="w-14 h-1.5 rounded-full bg-[#2A2E35]" />
+                          <div className="h-5 w-full bg-[#0A0B0E] border-b border-[#262A30]/80 flex justify-center items-center shrink-0 pointer-events-none">
+                            <div className="w-14 h-1.5 rounded-full bg-[#262A30]" />
                           </div>
                           <div
                             data-lenis-prevent
                             data-lenis-prevent-touch
                             data-lenis-prevent-wheel
-                            className="p-1 sm:p-2 h-[480px] max-h-[55vh] sm:max-h-[580px] overflow-y-auto overscroll-contain touch-pan-y"
+                            className="w-full box-border h-[480px] max-h-[55vh] sm:max-h-[580px] overflow-y-auto overscroll-contain touch-pan-y"
                             style={{ overscrollBehavior: "contain" }}
                           >
                             <ShineLineConceptMiniSite deviceView="phone" onNavigateToContact={handleNavigateToContact} />
                           </div>
-                          <div className="h-4 w-full bg-[#0E1013] border-t border-[#2A2E35]/60 flex justify-center items-center shrink-0">
-                            <div className="w-20 h-1 rounded-full bg-[#2A2E35]" />
+                          <div className="h-4 w-full bg-[#0A0B0E] border-t border-[#262A30]/80 flex justify-center items-center shrink-0 pointer-events-none">
+                            <div className="w-20 h-1 rounded-full bg-[#262A30]" />
                           </div>
                         </motion.div>
                       ) : (
