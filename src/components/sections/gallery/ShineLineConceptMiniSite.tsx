@@ -71,17 +71,17 @@ export default function ShineLineConceptMiniSite({
   };
 
   return (
-    <div className="w-full bg-[#000000] text-[#E2E8F0] font-sans selection:bg-[#38BDF8]/30 selection:text-white border border-border shadow-2xl">
-      {/* Concept Banner Header */}
-      <div className="bg-[#090B0D] border-b border-border px-4 py-3 flex items-center justify-between font-mono text-[length:var(--text-label)]">
-        <div className="flex items-center gap-2.5">
-          <span className="size-2 rounded-full bg-[#38BDF8] animate-pulse" />
-          <span className="text-[#38BDF8] font-semibold uppercase tracking-wider">ShineLine Detail Co.</span>
-          <span className="text-muted-foreground">|</span>
-          <span className="text-muted-foreground">Mobile Detailing Platform</span>
+    <div className="w-full bg-[#101215] text-[#F4F2EE] font-sans selection:bg-[#64CFFF]/30 selection:text-white border border-[#1A1D21]">
+      {/* Editorial Concept Banner Header */}
+      <div className="bg-[#1A1D21] border-b border-[#262A30] px-4 py-3 flex items-center justify-between text-xs font-sans">
+        <div className="flex items-center gap-2">
+          <span className="size-1.5 rounded-full bg-[#64CFFF]" />
+          <span className="text-[#64CFFF] font-semibold uppercase tracking-widest text-[11px]">ShineLine Detail Co.</span>
+          <span className="text-[#AAB1BA]">/</span>
+          <span className="text-[#AAB1BA]">Mobile Detailing Concept</span>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 border border-[#38BDF8]/40 bg-[#38BDF8]/10 text-[#38BDF8]">
-          Demo Only: Nothing is sent
+        <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 border border-[#262A30] bg-[#101215] text-[#AAB1BA]">
+          Demo only: nothing is sent
         </span>
       </div>
 
@@ -90,42 +90,41 @@ export default function ShineLineConceptMiniSite({
         {deviceView === "desktop" ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#38BDF8]/10 border border-[#38BDF8]/30 text-[#38BDF8] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">
-                <span>SHINELINE DETAIL CO.</span>
-              </div>
-              <h1 className="text-[length:var(--text-h2)] lg:text-[length:var(--text-h1)] font-heading font-light text-foreground leading-[1.15] tracking-[-0.035em]">
+              <span className="text-[#64CFFF] text-xs font-medium uppercase tracking-widest block">
+                SHINELINE DETAIL CO.
+              </span>
+              <h1 className="text-3xl lg:text-4xl font-heading font-light text-[#F4F2EE] leading-tight tracking-tight">
                 A sharper finish. <br />
-                <span className="text-[#38BDF8] font-normal">Right in your driveway.</span>
+                <span className="text-[#64CFFF] font-normal">Right in your driveway.</span>
               </h1>
-              <p className="text-[length:var(--text-body)] text-muted-foreground leading-[1.6] font-sans max-w-xl">
+              <p className="text-base text-[#AAB1BA] leading-relaxed max-w-xl font-sans">
                 Bespoke mobile paint correction, multi-stage ceramic coatings, and interior restoration delivered straight to your home or office with 100% self-contained water and power.
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={scrollToQuote}
-                  className="px-6 py-3 bg-[#38BDF8] text-[#000000] font-mono font-medium text-[length:var(--text-label)] uppercase tracking-wider hover:bg-[#7DD3FC] transition-colors cursor-pointer active:scale-95 shadow-[0_0_20px_rgba(56,189,248,0.25)]"
+                  className="px-6 py-3.5 bg-[#64CFFF] text-[#101215] font-semibold text-xs uppercase tracking-wider hover:bg-[#82d7ff] transition-colors cursor-pointer"
                 >
                   Try the quote flow ↓
                 </button>
-                <div className="font-mono text-[length:var(--text-label)] text-muted-foreground flex items-center gap-2">
-                  <span className="text-[#38BDF8]">✓</span> Direct Studio Booking
+                <div className="text-xs text-[#AAB1BA] flex items-center gap-2 font-sans">
+                  <span className="text-[#64CFFF]">✓</span> Direct Studio Booking
                 </div>
               </div>
             </div>
-            <div className="lg:col-span-5 relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-[#38BDF8]/20 to-cyan-500/10 blur-lg opacity-70 group-hover:opacity-100 transition duration-500" />
-              <div className="relative aspect-[4/3] border border-[#38BDF8]/30 bg-[#090B0D] overflow-hidden">
+            <div className="lg:col-span-5 relative">
+              <div className="relative aspect-[4/3] border border-[#262A30] bg-[#1A1D21] overflow-hidden">
                 <img
-                  src="https://img.b2bpic.net/free-photo/stylish-rear-light-new-red-auto_23-2147963017.jpg"
-                  alt="Stylish rear light on new red auto"
+                  src="https://img.b2bpic.net/free-photo/superhero-car-vintage-style_23-2151636143.jpg"
+                  alt="Superhero car in vintage style"
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent opacity-60" />
-                <div className="absolute bottom-3 left-3 right-3 font-mono text-[11px] text-foreground bg-[#090B0D]/90 backdrop-blur-sm p-2.5 border border-border flex justify-between items-center">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101215]/80 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3 text-[11px] text-[#F4F2EE] bg-[#101215]/90 backdrop-blur-sm p-2.5 border border-[#262A30] flex justify-between items-center font-sans">
                   <span>PAINT CORRECTION & CERAMIC</span>
-                  <span className="text-[#38BDF8]">MOBILE UNIT</span>
+                  <span className="text-[#64CFFF]">MOBILE STUDIO</span>
                 </div>
               </div>
             </div>
@@ -133,99 +132,100 @@ export default function ShineLineConceptMiniSite({
         ) : (
           /* Phone stacked layout: headline, CTA, then image */
           <div className="space-y-4 pt-1">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#38BDF8]/10 border border-[#38BDF8]/30 text-[#38BDF8] font-mono text-[10px] uppercase tracking-wider">
-              <span>SHINELINE DETAIL CO.</span>
-            </div>
-            <h1 className="text-[length:var(--text-h2)] font-heading font-light text-foreground leading-[1.15] tracking-[-0.035em]">
+            <span className="text-[#64CFFF] text-xs font-medium uppercase tracking-widest block">
+              SHINELINE DETAIL CO.
+            </span>
+            <h1 className="text-2xl font-heading font-light text-[#F4F2EE] leading-tight tracking-tight">
               A sharper finish. <br />
-              <span className="text-[#38BDF8] font-normal">Right in your driveway.</span>
+              <span className="text-[#64CFFF] font-normal">Right in your driveway.</span>
             </h1>
-            <p className="text-[length:var(--text-small)] text-muted-foreground leading-[1.6] font-sans">
-              Bespoke mobile paint correction, multi-stage ceramic coatings, and interior restoration delivered straight to your location.
+            <p className="text-sm text-[#AAB1BA] leading-relaxed font-sans">
+              Mobile detailing at your home or office.
             </p>
             <div>
               <button
                 type="button"
                 onClick={scrollToQuote}
-                className="w-full py-3 bg-[#38BDF8] text-[#000000] font-mono font-medium text-[length:var(--text-label)] uppercase tracking-wider hover:bg-[#7DD3FC] transition-colors cursor-pointer shadow-[0_0_15px_rgba(56,189,248,0.25)] active:scale-95"
+                className="w-full py-3 bg-[#64CFFF] text-[#101215] font-semibold text-xs uppercase tracking-wider hover:bg-[#82d7ff] transition-colors cursor-pointer"
               >
                 Try the quote flow ↓
               </button>
             </div>
-            <div className="relative aspect-[16/10] border border-[#38BDF8]/30 bg-[#090B0D] overflow-hidden mt-3">
+            <div className="relative aspect-[16/10] border border-[#262A30] bg-[#1A1D21] overflow-hidden mt-3">
               <img
-                src="https://img.b2bpic.net/free-photo/preparing-car-before-spray-painting_1157-36580.jpg"
-                alt="Preparing a car before spray painting"
+                src="https://img.b2bpic.net/free-photo/details-car-with-sunset-sky-reflecting-it_181624-43732.jpg"
+                alt="Details of a car with the sunset sky reflecting in it"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-2 left-2 right-2 font-mono text-[10px] text-foreground bg-[#090B0D]/95 p-2 border border-border flex justify-between">
+              <div className="absolute bottom-2 left-2 right-2 text-[10px] text-[#F4F2EE] bg-[#101215]/90 p-2 border border-[#262A30] flex justify-between font-sans">
                 <span>SHINELINE MOBILE</span>
-                <span className="text-[#38BDF8]">SOUTH FLORIDA</span>
+                <span className="text-[#64CFFF]">EDITORIAL STUDIO</span>
               </div>
             </div>
           </div>
         )}
 
-        {/* SERVICE CARDS SECTION */}
-        <div className="space-y-5 pt-6 border-t border-border">
-          <div className="flex items-center justify-between border-b border-border pb-4">
+        {/* SERVICE CARDS SECTION: Stacked full-width cards */}
+        <div className="space-y-5 pt-6 border-t border-[#262A30]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#262A30] pb-4 gap-2">
             <div>
-              <h2 className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-[#38BDF8] mb-1">
-                Interactive Service Packages
+              <span className="text-[#64CFFF] text-xs font-medium uppercase tracking-widest block mb-1">
+                CURATED SERVICES
+              </span>
+              <h2 className="text-xl sm:text-2xl font-heading font-light text-[#F4F2EE]">
+                Precision Mobile Detailing Tiers
               </h2>
-              <p className="text-[length:var(--text-h3)] font-heading font-light text-foreground">
-                Select detailing tiers for instant quote
-              </p>
             </div>
-            <span className="hidden sm:inline-block font-mono text-[10px] text-muted-foreground border border-border bg-[#090B0D] px-2.5 py-1">
-              Tap card to select
+            <span className="text-xs text-[#AAB1BA]">
+              Select service tiers to build your scope
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="space-y-4">
             {SERVICES.map((service) => {
               const isSelected = selectedServices.includes(service.id);
               return (
                 <div
                   key={service.id}
                   onClick={() => toggleService(service.id)}
-                  className={`group relative p-5 border transition-all duration-200 cursor-pointer flex flex-col justify-between ${
+                  className={`p-5 border transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                     isSelected
-                      ? "bg-[color-mix(in_srgb,#38BDF8_10%,#000000)] border-[#38BDF8] shadow-[0_0_20px_rgba(56,189,248,0.15)] ring-1 ring-[#38BDF8]/50"
-                      : "bg-[#000000] border-border hover:border-foreground/40 hover:bg-[#090B0D]"
+                      ? "bg-[#1A1D21] border-[#64CFFF]"
+                      : "bg-[#1A1D21]/60 border-[#262A30] hover:border-[#AAB1BA]/40 hover:bg-[#1A1D21]"
                   }`}
                 >
-                  {service.popular && (
-                    <div className="absolute -top-2.5 right-3 bg-[#38BDF8] text-[#000000] font-mono text-[9px] uppercase tracking-widest font-bold px-2.5 py-0.5 shadow">
-                      MOST POPULAR
-                    </div>
-                  )}
-
-                  <div className="space-y-4">
+                  <div className="space-y-3">
                     <div className="flex justify-between items-start">
                       <div>
-                        <h3 className="text-[length:var(--text-h3)] font-heading font-light text-foreground group-hover:text-[#38BDF8] transition-colors">
-                          {service.name}
-                        </h3>
-                        <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">{service.duration}</span>
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-lg font-heading font-normal text-[#F4F2EE]">
+                            {service.name}
+                          </h3>
+                          {service.popular && (
+                            <span className="bg-[#64CFFF]/10 border border-[#64CFFF]/30 text-[#64CFFF] text-[10px] uppercase tracking-wider font-medium px-2 py-0.5">
+                              Most Requested
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-xs text-[#AAB1BA] mt-0.5 block">{service.duration}</span>
                       </div>
                       <div className="text-right">
-                        <span className="font-mono text-[length:var(--text-h3)] font-light text-[#38BDF8]">${service.price}</span>
+                        <span className="text-xl font-heading font-light text-[#64CFFF]">${service.price}</span>
                       </div>
                     </div>
 
-                    <div className="p-3 bg-[#090B0D] border border-border text-[length:var(--text-small)] font-sans text-muted-foreground">
-                      <span className="font-mono text-[length:var(--text-label)] uppercase text-[#38BDF8] block mb-1 tracking-wider">Key Benefit:</span>
+                    <div className="p-3 bg-[#101215] border border-[#262A30] text-xs text-[#F4F2EE] leading-relaxed">
+                      <span className="text-[#64CFFF] font-medium uppercase text-[10px] tracking-wider block mb-0.5">Key Benefit:</span>
                       {service.benefit}
                     </div>
 
-                    <p className="text-[length:var(--text-small)] text-muted-foreground font-sans leading-relaxed">{service.description}</p>
+                    <p className="text-xs text-[#AAB1BA] leading-relaxed font-sans">{service.description}</p>
                   </div>
 
-                  <div className="pt-4 mt-5 border-t border-border/70 flex items-center justify-between">
-                    <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">
-                      {isSelected ? "Included in Quote" : "Click to Add"}
+                  <div className="pt-4 mt-4 border-t border-[#262A30] flex items-center justify-between">
+                    <span className="text-xs text-[#AAB1BA]">
+                      {isSelected ? "Included in Scope" : "Click to Add Tier"}
                     </span>
                     <button
                       type="button"
@@ -233,13 +233,13 @@ export default function ShineLineConceptMiniSite({
                         e.stopPropagation();
                         toggleService(service.id);
                       }}
-                      className={`px-3.5 py-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-wider transition-colors ${
+                      className={`px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
                         isSelected
-                          ? "bg-[#38BDF8] text-[#000000] font-semibold"
-                          : "border border-border text-foreground hover:bg-foreground/10"
+                          ? "bg-[#64CFFF] text-[#101215]"
+                          : "border border-[#262A30] text-[#F4F2EE] hover:bg-[#F4F2EE]/10"
                       }`}
                     >
-                      {isSelected ? "Selected ✓" : "+ Select"}
+                      {isSelected ? "Selected ✓" : "+ Select Tier"}
                     </button>
                   </div>
                 </div>
@@ -249,21 +249,21 @@ export default function ShineLineConceptMiniSite({
         </div>
 
         {/* LOCAL-STATE QUOTE FLOW ENGINE & FORM */}
-        <div ref={quoteRef} className="pt-6 border-t border-border space-y-6">
-          <div className="bg-[#000000] border border-border p-5 sm:p-6 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
+        <div ref={quoteRef} className="pt-6 border-t border-[#262A30] space-y-6">
+          <div className="bg-[#1A1D21] border border-[#262A30] p-5 sm:p-6 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#262A30] pb-4">
               <div>
-                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-[#38BDF8]">Interactive Quote Flow</span>
-                <h3 className="text-[length:var(--text-h2)] font-heading font-light text-foreground mt-0.5">Simulate Detailing Request</h3>
+                <span className="text-[#64CFFF] text-xs font-medium uppercase tracking-widest block">Interactive Scope Builder</span>
+                <h3 className="text-xl font-heading font-light text-[#F4F2EE] mt-0.5">Build a sample request</h3>
               </div>
-              <div className="font-mono text-[length:var(--text-small)] text-muted-foreground bg-[#090B0D] px-4 py-2 border border-border">
-                Estimated Scope Total: <span className="text-[#38BDF8] font-bold text-base ml-1">${calculatedTotal}</span>
+              <div className="text-xs text-[#AAB1BA] bg-[#101215] px-4 py-2 border border-[#262A30]">
+                Estimated Scope Total: <span className="text-[#64CFFF] font-bold text-sm ml-1">${calculatedTotal}</span>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className="block font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground mb-2">
+                <label className="block text-xs uppercase tracking-wider text-[#AAB1BA] mb-2 font-medium">
                   Vehicle Year / Make / Model
                 </label>
                 <input
@@ -271,12 +271,12 @@ export default function ShineLineConceptMiniSite({
                   value={vehicleDetails}
                   onChange={(e) => setVehicleDetails(e.target.value)}
                   placeholder="e.g. 2023 Porsche 911 GT3"
-                  className="w-full bg-[#090B0D] border border-border px-4 py-2.5 text-[length:var(--text-body)] font-sans text-foreground focus:outline-none focus:border-[#38BDF8] transition-colors placeholder:text-muted-foreground/50"
+                  className="w-full bg-[#101215] border border-[#262A30] px-4 py-2.5 text-sm font-sans text-[#F4F2EE] focus:outline-none focus:border-[#64CFFF] transition-colors placeholder:text-[#AAB1BA]/40"
                 />
               </div>
 
               <div>
-                <label className="block font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground mb-2">
+                <label className="block text-xs uppercase tracking-wider text-[#AAB1BA] mb-2 font-medium">
                   Service ZIP Code
                 </label>
                 <input
@@ -284,66 +284,74 @@ export default function ShineLineConceptMiniSite({
                   value={zipCode}
                   onChange={(e) => setZipCode(e.target.value)}
                   placeholder="e.g. 33139"
-                  className="w-full bg-[#090B0D] border border-border px-4 py-2.5 text-[length:var(--text-body)] font-sans text-foreground focus:outline-none focus:border-[#38BDF8] transition-colors placeholder:text-muted-foreground/50"
+                  className="w-full bg-[#101215] border border-[#262A30] px-4 py-2.5 text-sm font-sans text-[#F4F2EE] focus:outline-none focus:border-[#64CFFF] transition-colors placeholder:text-[#AAB1BA]/40"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-border/50">
-              <div className="font-mono text-[length:var(--text-label)] text-muted-foreground flex items-center gap-2">
-                <span className="size-2 rounded-full bg-[#38BDF8]" />
-                <span>Selected: {selectedServices.map((id) => SERVICES.find((s) => s.id === id)?.name).join(" + ")}</span>
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-[#262A30]">
+              <div className="text-xs text-[#AAB1BA] flex items-center gap-2">
+                <span className="size-1.5 rounded-full bg-[#64CFFF]" />
+                <span>Active Scope: {selectedServices.map((id) => SERVICES.find((s) => s.id === id)?.name).join(" + ")}</span>
               </div>
 
               <button
                 type="button"
                 onClick={() => setQuoteSubmitted(true)}
-                className="w-full sm:w-auto px-6 py-3 bg-[#38BDF8] text-[#000000] font-mono font-semibold text-[length:var(--text-label)] uppercase tracking-wider hover:bg-[#7DD3FC] transition-all cursor-pointer active:scale-95 shadow-[0_0_15px_rgba(56,189,248,0.25)]"
+                className="w-full sm:w-auto px-6 py-3 bg-[#64CFFF] text-[#101215] font-semibold text-xs uppercase tracking-wider hover:bg-[#82d7ff] transition-colors cursor-pointer"
               >
-                Generate Owner View Summary
+                Generate sample request
               </button>
             </div>
           </div>
 
-          {/* SIMULATED OWNER INQUIRY SUMMARY ("Owner view" / "Sample") */}
-          <div className="bg-[#000000] border border-border p-5 font-mono text-[length:var(--text-small)] space-y-4">
-            <div className="flex items-center justify-between border-b border-border pb-3">
+          {/* REBRANDED SAMPLE OWNER VIEW SUMMARY */}
+          <div className="bg-[#1A1D21] border border-[#262A30] p-5 text-xs space-y-4">
+            <div className="flex items-center justify-between border-b border-[#262A30] pb-3">
               <div className="flex items-center gap-2.5">
-                <span className="px-2.5 py-0.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-bold uppercase tracking-widest font-mono">
-                  Sample
+                <span className="px-2 py-0.5 bg-[#64CFFF]/10 border border-[#64CFFF]/30 text-[#64CFFF] text-[10px] font-medium uppercase tracking-wider">
+                  Sample Request Summary
                 </span>
-                <span className="text-foreground font-semibold uppercase tracking-wider">Owner View Summary</span>
+                <span className="text-[#F4F2EE] font-medium uppercase tracking-wider text-[11px]">Owner View</span>
               </div>
-              <span className="text-[10px] text-muted-foreground">FORMAT SIMULATION</span>
+              <span className="text-[10px] text-[#AAB1BA]">LOCAL SIMULATION</span>
             </div>
 
-            <div className="space-y-2 text-muted-foreground font-mono text-[length:var(--text-small)] leading-relaxed bg-[#090B0D] p-4 border border-border">
-              <div className="text-[#38BDF8] font-semibold mb-1">=== SHINELINE INCOMING INQUIRY PAYLOAD ===</div>
-              <div><span className="text-muted-foreground">TIMESTAMP:</span> {new Date().toISOString().replace('T', ' ').substring(0, 19)} EST</div>
-              <div><span className="text-muted-foreground">VEHICLE:</span> <span className="text-foreground">{vehicleDetails || "Not specified"}</span></div>
-              <div><span className="text-muted-foreground">LOCATION ZIP:</span> <span className="text-foreground">{zipCode || "Not specified"}</span></div>
-              <div><span className="text-muted-foreground">REQUESTED PACKAGES:</span></div>
-              {selectedServices.map((id) => {
-                const s = SERVICES.find((item) => item.id === id);
-                return (
-                  <div key={id} className="pl-4 text-muted-foreground">
-                    • <span className="text-foreground">{s?.name}</span> (${s?.price}) — <span className="text-muted-foreground">{s?.benefit}</span>
-                  </div>
-                );
-              })}
-              <div className="pt-1.5 border-t border-border/60 mt-2"><span className="text-muted-foreground">CALCULATED ESTIMATE:</span> <span className="text-[#38BDF8] font-bold">${calculatedTotal}.00</span></div>
-              <div className="text-[10px] text-muted-foreground/70 pt-1">
-                DEMO STATE: Pure local React state. No network request sent.
+            <div className="space-y-3 text-[#AAB1BA] text-xs leading-relaxed bg-[#101215] p-4 border border-[#262A30]">
+              <div className="text-[#64CFFF] font-medium uppercase text-[11px] tracking-wider mb-2 border-b border-[#262A30] pb-2">
+                SHINELINE INQUIRY SPECIFICATION
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div><span className="text-[#AAB1BA]">TIMESTAMP:</span> <span className="text-[#F4F2EE]">{new Date().toISOString().replace('T', ' ').substring(0, 19)} EST</span></div>
+                <div><span className="text-[#AAB1BA]">VEHICLE:</span> <span className="text-[#F4F2EE]">{vehicleDetails || "Not specified"}</span></div>
+                <div><span className="text-[#AAB1BA]">LOCATION ZIP:</span> <span className="text-[#F4F2EE]">{zipCode || "Not specified"}</span></div>
+                <div><span className="text-[#AAB1BA]">ESTIMATED TOTAL:</span> <span className="text-[#64CFFF] font-semibold">${calculatedTotal}.00</span></div>
+              </div>
+              <div className="pt-2 border-t border-[#262A30] mt-2">
+                <span className="text-[#AAB1BA] block mb-1">SELECTED TIERS:</span>
+                <div className="space-y-1">
+                  {selectedServices.map((id) => {
+                    const s = SERVICES.find((item) => item.id === id);
+                    return (
+                      <div key={id} className="pl-3 text-[#AAB1BA]">
+                        • <span className="text-[#F4F2EE] font-medium">{s?.name}</span> (${s?.price}) — <span className="text-[#AAB1BA]">{s?.benefit}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+              <div className="text-[10px] text-[#AAB1BA]/70 pt-2 border-t border-[#262A30]/60">
+                Pure local React state simulation. No network request sent.
               </div>
             </div>
 
             {quoteSubmitted && (
-              <div className="p-3 bg-[#38BDF8]/10 border border-[#38BDF8]/30 text-[#38BDF8] text-[length:var(--text-small)] flex items-center justify-between font-mono">
-                <span>✓ Simulated request formatted successfully in local state.</span>
+              <div className="p-3 bg-[#64CFFF]/10 border border-[#64CFFF]/30 text-[#64CFFF] text-xs flex items-center justify-between">
+                <span>✓ Sample request generated in local state.</span>
                 <button
                   type="button"
                   onClick={() => setQuoteSubmitted(false)}
-                  className="text-muted-foreground hover:text-foreground underline cursor-pointer"
+                  className="text-[#AAB1BA] hover:text-[#F4F2EE] underline cursor-pointer"
                 >
                   Reset
                 </button>
@@ -352,20 +360,20 @@ export default function ShineLineConceptMiniSite({
           </div>
 
           {/* REQUIRED DEMO DISCLAIMER & KYZYNE CTA */}
-          <div className="bg-[#000000] border border-[#38BDF8]/40 p-5 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <span className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-muted-foreground">
+          <div className="bg-[#1A1D21] border border-[#262A30] p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#262A30] pb-3">
+              <span className="text-xs uppercase tracking-wider text-[#AAB1BA]">
                 Demo only: nothing is sent
               </span>
-              <span className="size-2 rounded-full bg-[#38BDF8]" />
+              <span className="size-1.5 rounded-full bg-[#64CFFF]" />
             </div>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 pt-1">
               <div className="space-y-1">
-                <h4 className="text-[length:var(--text-h3)] font-heading font-light text-foreground">
+                <h4 className="text-lg font-heading font-light text-[#F4F2EE]">
                   Ready to build a high-converting web platform like ShineLine?
                 </h4>
-                <p className="text-[length:var(--text-body)] text-muted-foreground font-sans">
+                <p className="text-xs sm:text-sm text-[#AAB1BA]">
                   Work directly with Jakai. Get the scope and price in writing before you pay a deposit.
                 </p>
               </div>
@@ -380,9 +388,9 @@ export default function ShineLineConceptMiniSite({
                     if (el) el.scrollIntoView({ behavior: "smooth" });
                   }
                 }}
-                className="w-full sm:w-auto shrink-0 px-6 py-3.5 bg-[#38BDF8] text-[#000000] font-mono font-semibold text-[length:var(--text-label)] uppercase tracking-wider hover:bg-[#7DD3FC] transition-colors cursor-pointer shadow-[0_0_20px_rgba(56,189,248,0.25)] active:scale-95"
+                className="w-full sm:w-auto shrink-0 px-6 py-3.5 bg-[#64CFFF] text-[#101215] font-semibold text-xs uppercase tracking-wider hover:bg-[#82d7ff] transition-colors cursor-pointer"
               >
-                Work directly with Jakai. Get the scope and price in writing before you pay a deposit.
+                Work directly with Jakai
               </button>
             </div>
           </div>
