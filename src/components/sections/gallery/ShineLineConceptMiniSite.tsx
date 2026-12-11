@@ -324,49 +324,54 @@ export default function ShineLineConceptMiniSite({
           </div>
 
           {/* CLEAN SAMPLE REQUEST CARD (Replacing SHINELINE INQUIRY SPECIFICATION & debug labels) */}
-          <div className="bg-[#14171A] border border-[#22262B] p-4 text-xs space-y-3 w-full box-border min-w-0">
+          <div className="bg-[#14171A] border border-[#22262B] p-3.5 sm:p-4 text-xs space-y-3 w-full box-border min-w-0 text-left">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#22262B] pb-2.5 w-full min-w-0">
-              <h4 className="text-sm font-heading font-medium text-[#F4F2EE] uppercase tracking-wider">
-                Sample request
-              </h4>
+              <div className="min-w-0">
+                <h4 className="text-sm font-heading font-medium text-[#F4F2EE] uppercase tracking-wider">
+                  Sample request
+                </h4>
+                <p className="text-[11px] font-sans text-[#AAB1BA] mt-0.5">
+                  What the detailer would see.
+                </p>
+              </div>
               <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 border border-[#22262B] bg-[#101215] text-[#AAB1BA] shrink-0">
                 Demo only: nothing is sent
               </span>
             </div>
 
-            <div className="space-y-2 text-[#AAB1BA] text-xs leading-relaxed bg-[#101215] p-3 border border-[#22262B] w-full box-border min-w-0">
-              <div className="grid grid-cols-1 gap-2 text-xs w-full min-w-0">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 border-b border-[#22262B]/60 pb-1.5 w-full min-w-0">
-                  <span className="text-[#AAB1BA] font-mono font-medium shrink-0">Service:</span>
-                  <span className="text-[#F4F2EE] font-medium text-right break-words min-w-0">
+            <div className="space-y-2 text-[#AAB1BA] text-xs leading-relaxed bg-[#101215] p-3 border border-[#22262B] w-full box-border min-w-0 text-left">
+              <div className="flex flex-col gap-2 text-xs w-full min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-[#22262B]/60 pb-2 w-full min-w-0">
+                  <span className="text-[#AAB1BA] font-mono text-[11px] uppercase tracking-wider shrink-0 text-left">Service</span>
+                  <span className="text-[#F4F2EE] font-sans font-medium text-left sm:text-right break-words min-w-0">
                     {selectedServices.map((id) => SERVICES.find((s) => s.id === id)?.name).filter(Boolean).join(", ")}
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 border-b border-[#22262B]/60 pb-1.5 w-full min-w-0">
-                  <span className="text-[#AAB1BA] font-mono font-medium shrink-0">Vehicle:</span>
-                  <span className="text-[#F4F2EE] font-medium text-right break-words min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-[#22262B]/60 pb-2 w-full min-w-0">
+                  <span className="text-[#AAB1BA] font-mono text-[11px] uppercase tracking-wider shrink-0 text-left">Vehicle</span>
+                  <span className="text-[#F4F2EE] font-sans font-medium text-left sm:text-right break-words min-w-0">
                     {vehicleDetails || "Not specified"}
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 border-b border-[#22262B]/60 pb-1.5 w-full min-w-0">
-                  <span className="text-[#AAB1BA] font-mono font-medium shrink-0">ZIP code:</span>
-                  <span className="text-[#F4F2EE] font-mono font-medium text-right break-words min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 w-full min-w-0">
+                  <span className="text-[#AAB1BA] font-mono text-[11px] uppercase tracking-wider shrink-0 text-left">ZIP Code</span>
+                  <span className="text-[#F4F2EE] font-mono font-medium text-left sm:text-right break-words min-w-0">
                     {zipCode || "Not specified"}
                   </span>
                 </div>
+              </div>
 
-                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 w-full min-w-0 pt-0.5">
-                  <span className="text-[#AAB1BA] font-mono font-medium shrink-0">Sample estimate:</span>
-                  <span className="text-[#64CFFF] font-mono font-bold text-sm text-right min-w-0">
-                    ${calculatedTotal}.00
-                  </span>
-                </div>
+              <div className="pt-2.5 mt-2.5 border-t border-[#22262B] flex flex-wrap items-baseline justify-between gap-2 w-full min-w-0">
+                <span className="text-[#AAB1BA] font-mono text-xs font-medium text-left shrink-0">Sample estimate</span>
+                <span className="text-[#64CFFF] font-mono font-bold text-base text-right min-w-0">
+                  ${calculatedTotal}.00
+                </span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 min-w-0 text-left">
               <button
                 type="button"
                 onClick={useSampleDetails}

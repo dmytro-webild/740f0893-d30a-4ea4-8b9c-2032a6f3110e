@@ -54,7 +54,9 @@ vec3 role(int k, out vec3 col){
     float w = snoise(p * .6 + vec3(0., 0., t * .25)) * .3 + snoise(p * 1.6 - t * .2) * .09;
     p += n * w;
     p = rotY(sin(t * .25) * .35 + uTilt.x) * rotX(.2 + uTilt.y) * p;
-    col = mix(violet, teal, smoothstep(-2.8, 2.6, p.y + p.x * .3));
+    float rim = smoothstep(-0.1, 0.85, normalize(p).x * 0.7 + normalize(p).y * 0.5);
+    vec3 rimCol = mix(blue, teal, rim);
+    col = mix(violet, rimCol, smoothstep(-2.4, 2.4, p.y + p.x * 0.4));
     return p;
   }
   if (k == 1) {
@@ -81,8 +83,15 @@ void main(){
   vec3 pa = role(int(uFrom + .5), ca), pb = role(int(uTo + .5), cb);
   vec3 p = mix(pa, pb, local);
   float mid = sin(local * 3.14159) * uCalm * step(.5, abs(uTo - uFrom));
-  p += vec3(snoise(p * .5 + 3.1), snoise(p * .5 + 7.7), snoise(p * .5 + 1.3)) * mid * .3;
+  float trailScale = (uSize < 2.5) ? 0.35 : 0.7;
+  vec3 noiseTrail = vec3(snoise(p * .5 + 3.1), snoise(p * .5 + 7.7), snoise(p * .5 + 1.3));
+  p += noiseTrail * mid * trailScale;
   vec3 col = mix(ca, cb, local);
+  float burstPulse = sin(local * 3.14159) * uCalm;
+  float spark = step(0.91, aSeed.y) * burstPulse;
+  col = mix(col, pink, spark * 0.8);
+  float shockRing = smoothstep(0.35, 0.55, local) * (1.0 - smoothstep(0.55, 0.75, local)) * uCalm;
+  col = mix(col, blue, shockRing * 0.45);
   vec4 wp = modelMatrix * vec4(p, 1.);
   vec3 d = wp.xyz - uPointer; float dist = length(d.xy);
   float fall = exp(-dist * dist * 3.2) * uPower;
