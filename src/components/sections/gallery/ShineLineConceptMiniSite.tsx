@@ -117,8 +117,8 @@ export default function ShineLineConceptMiniSite({
               <div className="absolute -inset-1 bg-gradient-to-r from-[#38BDF8]/20 to-cyan-500/10 blur-lg opacity-70 group-hover:opacity-100 transition duration-500" />
               <div className="relative aspect-[4/3] border border-[#38BDF8]/30 bg-[#090B0D] overflow-hidden">
                 <img
-                  src="https://img.b2bpic.net/free-photo/man-car-service-doing-car-ceramic-procedure_1303-29063.jpg"
-                  alt="ShineLine ceramic coating detail service"
+                  src="https://img.b2bpic.net/free-photo/stylish-rear-light-new-red-auto_23-2147963017.jpg"
+                  alt="Stylish rear light on new red auto"
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
@@ -154,8 +154,8 @@ export default function ShineLineConceptMiniSite({
             </div>
             <div className="relative aspect-[16/10] border border-[#38BDF8]/30 bg-[#090B0D] overflow-hidden mt-3">
               <img
-                src="https://img.b2bpic.net/free-photo/man-car-service-doing-car-ceramic-procedure_1303-29063.jpg"
-                alt="ShineLine mobile detailer performing ceramic procedure"
+                src="https://img.b2bpic.net/free-photo/preparing-car-before-spray-painting_1157-36580.jpg"
+                alt="Preparing a car before spray painting"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
