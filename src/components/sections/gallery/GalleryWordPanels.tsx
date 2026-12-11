@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { useLenis } from "lenis/react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import PerspectiveTiles, { type CaseStudyTile } from "@/components/showcase/PerspectiveTiles";
 import ShineLineConceptMiniSite from "./ShineLineConceptMiniSite";
@@ -180,6 +181,9 @@ export default function GalleryWordPanels({
   const [deviceView, setDeviceView] = useState<"phone" | "desktop">("phone");
   const openerRef = useRef<HTMLElement | null>(null);
   const scrollYRef = useRef<number>(0);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const lenis = useLenis();
 
   const handleSelectCase = (item: CaseStudy, e?: React.SyntheticEvent) => {
     if (e?.target) {
@@ -211,14 +215,20 @@ export default function GalleryWordPanels({
     }, 60);
   };
 
-  /* Scroll lock for open dialog */
+  /* Scroll lock for open dialog & Lenis integration */
   useEffect(() => {
     if (selectedCase) {
-      scrollYRef.current = window.scrollY;
+      const currentScroll = window.scrollY || window.pageYOffset || 0;
+      scrollYRef.current = currentScroll;
+      lenis?.stop();
       document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollYRef.current}px`;
+      document.body.style.top = `-${currentScroll}px`;
       document.body.style.width = "100%";
       document.body.style.overflow = "hidden";
+
+      setTimeout(() => {
+        closeButtonRef.current?.focus();
+      }, 50);
     } else {
       if (document.body.style.position === "fixed") {
         const savedScroll = scrollYRef.current;
@@ -227,6 +237,10 @@ export default function GalleryWordPanels({
         document.body.style.width = "";
         document.body.style.overflow = "";
         window.scrollTo(0, savedScroll);
+        if (lenis) {
+          lenis.scrollTo(savedScroll, { immediate: true });
+          lenis.start();
+        }
       }
     }
 
@@ -238,17 +252,48 @@ export default function GalleryWordPanels({
         document.body.style.width = "";
         document.body.style.overflow = "";
         window.scrollTo(0, savedScroll);
+        if (lenis) {
+          lenis.scrollTo(savedScroll, { immediate: true });
+          lenis.start();
+        }
       }
     };
-  }, [selectedCase]);
+  }, [selectedCase, lenis]);
 
-  /* Keyboard accessibility: Escape key closes modal */
+  /* Keyboard accessibility & focus trapping: Escape key closes modal */
   useEffect(() => {
+    if (!selectedCase) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && selectedCase) {
+      if (e.key === "Escape") {
+        e.preventDefault();
         handleClose();
+        return;
+      }
+
+      if (e.key === "Tab" && modalRef.current) {
+        const focusables = modalRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+
+        const firstElement = focusables[0];
+        const lastElement = focusables[focusables.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
       }
     };
+
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedCase]);
@@ -359,18 +404,25 @@ export default function GalleryWordPanels({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-background/90 backdrop-blur-md overscroll-contain overflow-hidden"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-background/90 backdrop-blur-md overflow-hidden"
             onClick={handleClose}
           >
             <motion.div
+              ref={modalRef}
+              tabIndex={-1}
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative kit-glass w-full max-w-5xl h-[92vh] max-h-[92dvh] overflow-y-auto overscroll-contain p-4 sm:p-6 lg:p-10 text-foreground shadow-2xl border border-border"
+              data-lenis-prevent
+              data-lenis-prevent-touch
+              data-lenis-prevent-wheel
+              className="relative kit-glass w-full max-w-5xl h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain p-4 sm:p-6 lg:p-10 text-foreground shadow-2xl border border-border focus:outline-none"
+              style={{ overscrollBehavior: "contain" }}
             >
               {/* Obvious Close Button */}
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={handleClose}
                 aria-label="Close preview"
@@ -451,7 +503,13 @@ export default function GalleryWordPanels({
                           <div className="h-5 w-full bg-[#090B0D] border-b border-[#1E293B] flex justify-center items-center shrink-0">
                             <div className="w-12 h-1.5 rounded-full bg-slate-700" />
                           </div>
-                          <div className="p-1 sm:p-2 max-h-[650px] overflow-y-auto overscroll-contain">
+                          <div
+                            data-lenis-prevent
+                            data-lenis-prevent-touch
+                            data-lenis-prevent-wheel
+                            className="p-1 sm:p-2 h-[480px] max-h-[55vh] sm:max-h-[580px] overflow-y-auto overscroll-contain touch-pan-y"
+                            style={{ overscrollBehavior: "contain" }}
+                          >
                             <ShineLineConceptMiniSite deviceView="phone" onNavigateToContact={handleNavigateToContact} />
                           </div>
                           <div className="h-4 w-full bg-[#090B0D] border-t border-[#1E293B] flex justify-center items-center shrink-0">
