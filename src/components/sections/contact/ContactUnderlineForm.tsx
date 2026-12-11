@@ -2,7 +2,14 @@ import { useState, useEffect } from "react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
 
-type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "textarea"; placeholder?: string; required?: boolean };
+type Field = {
+  name: string;
+  label: string;
+  type?: "text" | "email" | "tel" | "textarea";
+  placeholder?: string;
+  required?: boolean;
+  autoComplete?: string;
+};
 
 export type PackageOption = {
   name: string;
@@ -26,16 +33,17 @@ type ContactUnderlineFormProps = {
 };
 
 const DEFAULT_FIELDS: Field[] = [
-  { name: "name", label: "Full Name", placeholder: "Enter your name here", required: true },
-  { name: "email", label: "Email Address", type: "email", placeholder: "you@example.com", required: true },
-  { name: "phone", label: "Phone number (optional, for a callback)", type: "tel", placeholder: "(555) 123-4567", required: false },
-  { name: "business", label: "Business / Brand Name", placeholder: "Your company or local business", required: false },
+  { name: "name", label: "Full Name", placeholder: "Enter your name here", required: true, autoComplete: "name" },
+  { name: "email", label: "Email Address", type: "email", placeholder: "you@example.com", required: true, autoComplete: "email" },
+  { name: "phone", label: "Phone number (optional, for a callback)", type: "tel", placeholder: "(555) 123-4567", required: false, autoComplete: "tel" },
+  { name: "business", label: "Business / Brand Name", placeholder: "Your company or local business", required: false, autoComplete: "organization" },
   {
     name: "project",
     label: "Tell me a little about your project.",
     type: "textarea",
     placeholder: "What does your business do, and what do you want your website to help you accomplish? If you have a site already, feel free to include the link.",
     required: true,
+    autoComplete: "off",
   },
 ];
 
@@ -198,6 +206,7 @@ export default function ContactUnderlineForm({
                     name={field.name}
                     placeholder={field.placeholder}
                     required={field.required}
+                    autoComplete={field.autoComplete ?? "off"}
                     rows={4}
                     className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground focus-visible:ring-1 focus-visible:ring-foreground placeholder:text-muted-foreground/55 placeholder:opacity-[0.55]"
                   />
@@ -208,6 +217,7 @@ export default function ContactUnderlineForm({
                     type={field.type ?? "text"}
                     placeholder={field.placeholder}
                     required={field.required}
+                    autoComplete={field.autoComplete ?? (field.type === "email" ? "email" : field.name === "name" ? "name" : field.name === "phone" ? "tel" : "on")}
                     className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground focus-visible:ring-1 focus-visible:ring-foreground placeholder:text-muted-foreground/55 placeholder:opacity-[0.55]"
                   />
                 )}
@@ -215,10 +225,26 @@ export default function ContactUnderlineForm({
             ))}
 
             {button && (
-              <BlurReveal className="pt-4 flex flex-col gap-2">
+              <BlurReveal className="pt-4 flex flex-col gap-3">
                 <button type="submit" disabled={form.sent || form.sending} className="btn-primary w-full sm:w-auto">
                   <span className="btn-label">{form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : button.text}</span>
                 </button>
+
+                {form.failed && (
+                  <div className="border border-red-500/30 bg-red-500/10 p-4 rounded text-sm text-foreground flex flex-col gap-1.5 font-mono">
+                    <p className="font-medium text-red-400">
+                      {form.error || "Submission failed. Please try sending your inquiry again."}
+                    </p>
+                    <p className="text-muted-foreground text-xs font-mono">
+                      Your entered form details have been retained above. If issues persist, please email us directly at{" "}
+                      <a href="mailto:kyzyne.studio@gmail.com" className="text-foreground underline hover:text-accent font-medium">
+                        kyzyne.studio@gmail.com
+                      </a>
+                      .
+                    </p>
+                  </div>
+                )}
+
                 <p className="font-mono text-[length:var(--text-small)] text-muted-foreground">
                   No payment is required to send an inquiry.
                 </p>
