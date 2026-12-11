@@ -170,9 +170,17 @@ export default function PerspectiveTiles({
                 ref={(el) => {
                   tileRefs.current[i] = el;
                 }}
+                role="button"
+                tabIndex={0}
                 aria-hidden={!isFront}
                 onClick={() => onSelect?.(item)}
-                className="group flex w-[min(82vw,24rem)] lg:w-[min(38vw,30rem)] flex-col gap-4 will-change-transform [grid-area:1/1] cursor-pointer"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelect?.(item);
+                  }
+                }}
+                className="group flex w-[min(82vw,24rem)] lg:w-[min(38vw,30rem)] flex-col gap-4 will-change-transform [grid-area:1/1] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/20 bg-black backdrop-blur-md shadow-2xl transition-all duration-300 group-hover:border-white/50 group-hover:shadow-[0_0_25px_rgba(255,255,255,0.15)]">
                   <img

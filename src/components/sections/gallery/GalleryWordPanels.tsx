@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import PerspectiveTiles, { type CaseStudyTile } from "@/components/showcase/PerspectiveTiles";
 
-export type CaseStudy = CaseStudyTile;
+export type CaseStudy = CaseStudyTile & {
+  phoneSrc?: string;
+  desktopSrc?: string;
+};
 
 type GalleryWordPanelsProps = {
   label?: string;
@@ -26,6 +29,8 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     badge: "Concept Build",
     clientType: "Boutique Grooming Studio",
     impactMetric: "+42% Recurring VIP Member Conversions",
+    phoneSrc: "https://img.b2bpic.net/free-photo/close-up-details-hairdresser-salon_23-2149205862.jpg",
+    desktopSrc: "https://img.b2bpic.net/free-photo/brown-vintage-leather-chair-stylish-barber-shop_627829-6180.jpg",
     images: [
       {
         src: "https://img.b2bpic.net/free-photo/brown-vintage-leather-chair-stylish-barber-shop_627829-6180.jpg",
@@ -34,7 +39,7 @@ const DEFAULT_ITEMS: CaseStudy[] = [
       },
       {
         src: "https://img.b2bpic.net/free-photo/brave-enough-brutal-lumberjack-cutting-wood-sharp-blade-brutality-masculinity-bearded-lumberjack-lumberjack-style-man-with-axe-bearded-man-hold-axe-isolated-white-danger-concept_231208-8923.jpg",
-        alt: "Brave enough. Brutal lumberjack. Cutting wood. Sharp blade. Brutality and masculinity. Bearded lumberjack. Lumberjack st",
+        alt: "Service Scope & Craftsmanship Detail",
         label: "02 / Service Scope & Craftsmanship Detail",
       },
       {
@@ -61,10 +66,12 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     badge: "Concept Build",
     clientType: "Elite Athletic Training Facility",
     impactMetric: "+3.5x High-Tier Membership Inquiries",
+    phoneSrc: "https://img.b2bpic.net/free-photo/muscular-man-lifting-dumbbells_23-2147688206.jpg",
+    desktopSrc: "https://img.b2bpic.net/free-photo/athlete-with-barbell-swings-his-arms-gym-sport-lifestyle_169016-58380.jpg",
     images: [
       {
         src: "https://img.b2bpic.net/free-photo/athlete-with-barbell-swings-his-arms-gym-sport-lifestyle_169016-58380.jpg",
-        alt: "An athlete with a barbell swings his arms in the gym Sport lifestyle",
+        alt: "An athlete with a barbell swings his arms in the gym",
         label: "01 / Membership Showcase & Assessment Hero",
       },
       {
@@ -96,6 +103,8 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     badge: "Concept Build",
     clientType: "High-End Culinary Restaurant",
     impactMetric: "Fully Booked Weekend Private Dining Slots",
+    phoneSrc: "https://img.b2bpic.net/free-photo/dessert-with-strawberry-cafe_181624-26180.jpg",
+    desktopSrc: "https://img.b2bpic.net/free-photo/delicious-smoke-cooked-food_23-2151259634.jpg",
     images: [
       {
         src: "https://img.b2bpic.net/free-photo/delicious-smoke-cooked-food_23-2151259634.jpg",
@@ -104,7 +113,7 @@ const DEFAULT_ITEMS: CaseStudy[] = [
       },
       {
         src: "https://img.b2bpic.net/free-photo/unrecognizable-man-holding-eating-asian-curry-soup-with-vegetables-dark-background-selective-focus_1220-7662.jpg",
-        alt: "Unrecognizable man holding eating asian curry soup with vegetables on dark background Selective focus",
+        alt: "Curry soup on dark background",
         label: "02 / Kitchen Craft & Wood-Fired Preparation",
       },
       {
@@ -114,7 +123,7 @@ const DEFAULT_ITEMS: CaseStudy[] = [
       },
       {
         src: "https://img.b2bpic.net/free-photo/restaurant-with-green-wall-wooden-table-with-row-tables-planter-with-plant-background_188544-37710.jpg",
-        alt: "A restaurant with a green wall and a wooden table with a row of tables and a planter with a plant in the background.",
+        alt: "Restaurant with wooden table and plants",
         label: "04 / Venue Atmosphere & Private Event Suite",
       },
     ],
@@ -131,16 +140,18 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     badge: "Concept Build",
     clientType: "Luxury Automotive Workshop",
     impactMetric: "+68% Higher Average Ticket Value",
+    phoneSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193578.jpg",
+    desktopSrc: "https://img.b2bpic.net/free-photo/man-car-service-doing-car-ceramic-procedure_1303-29063.jpg",
     images: [
       {
-        src: "https://img.b2bpic.net/free-photo/man-car-service-doing-car-ceramic-procedure_1303-29063.jpg",
-        alt: "Man at car service doing car ceramic procedure",
-        label: "01 / Digital Quote Engine & Wheel Detail Hero",
+        src: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193578.jpg",
+        alt: "Mobile quote flow screenshot",
+        label: "01 / Mobile Quote Flow & Paint Correction",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/modern-minimalist-office-black-white_23-2151777533.jpg",
-        alt: "Modern and minimalist office in black and white",
-        label: "02 / Ceramic Coating & Paint Correction Gloss",
+        src: "https://img.b2bpic.net/free-photo/man-car-service-doing-car-ceramic-procedure_1303-29063.jpg",
+        alt: "Desktop browser flagship view screenshot",
+        label: "02 / Desktop Ceramic Coating & Workshop View",
       },
       {
         src: "https://img.b2bpic.net/free-photo/beautiful-car-polishing-service_23-2149212246.jpg",
@@ -165,21 +176,44 @@ export default function GalleryWordPanels({
 }: GalleryWordPanelsProps) {
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
   const [activeImageIdx, setActiveImageIdx] = useState<number>(0);
+  const [deviceView, setDeviceView] = useState<"phone" | "desktop">("phone");
+  const openerRef = useRef<HTMLElement | null>(null);
 
-  const handleSelectCase = (item: CaseStudy) => {
+  const handleSelectCase = (item: CaseStudy, e?: React.SyntheticEvent) => {
+    if (e?.target) {
+      openerRef.current = e.target as HTMLElement;
+    } else {
+      openerRef.current = document.activeElement as HTMLElement;
+    }
     setSelectedCase(item);
     setActiveImageIdx(0);
+    setDeviceView("phone");
   };
+
+  const handleClose = () => {
+    setSelectedCase(null);
+    if (openerRef.current) {
+      openerRef.current.focus();
+    }
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && selectedCase) {
+        handleClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedCase]);
 
   const currentCaseImages = selectedCase?.images ?? [
     {
       src: selectedCase?.imageSrc ?? "",
       alt: selectedCase?.imageAlt ?? selectedCase?.title ?? "",
-      label: "01 / Primary Digital Flagship View",
+      label: "01 / Primary View",
     },
   ];
-
-  const activePhoto = currentCaseImages[activeImageIdx] ?? currentCaseImages[0];
 
   return (
     <section data-drift="hero" aria-label={ariaLabel ?? "Selected work"} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
@@ -205,16 +239,17 @@ export default function GalleryWordPanels({
           return (
             <BlurReveal delay={0.1}>
               <div
-                onClick={() => handleSelectCase(shineLine)}
+                onClick={(e) => handleSelectCase(shineLine, e)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    handleSelectCase(shineLine);
+                    handleSelectCase(shineLine, e);
                   }
                 }}
                 role="button"
                 tabIndex={0}
-                className="group relative cursor-pointer border border-border bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-5 sm:p-6 transition-all duration-300 hover:border-foreground/50 hover:bg-foreground/[0.03] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+                aria-label="Open ShineLine Detail Co. interactive preview"
+                className="group relative cursor-pointer border border-border bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-5 sm:p-6 transition-all duration-300 hover:border-foreground/50 hover:bg-foreground/[0.03] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <div className="flex flex-col sm:flex-row items-center gap-6">
                   {/* Mobile Screenshot Frame */}
@@ -223,7 +258,7 @@ export default function GalleryWordPanels({
                       <div className="w-8 h-1 rounded-full bg-muted-foreground/30"></div>
                     </div>
                     <img
-                      src={shineLine.images?.[0]?.src ?? shineLine.imageSrc}
+                      src={shineLine.phoneSrc ?? shineLine.images?.[0]?.src ?? shineLine.imageSrc}
                       alt={shineLine.images?.[0]?.alt ?? shineLine.imageAlt ?? "ShineLine Detail Co. Mobile Quote Flow"}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -243,7 +278,7 @@ export default function GalleryWordPanels({
                       <h3 className="font-heading text-[length:var(--text-h3)] font-light text-foreground">
                         {shineLine.title}
                       </h3>
-                      <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed max-w-2xl">
+                      <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed max-w-2xl font-sans">
                         Request a detailing quote right from your phone.
                       </p>
                     </div>
@@ -265,7 +300,7 @@ export default function GalleryWordPanels({
         <div className="py-4">
           <PerspectiveTiles
             items={items}
-            onSelect={handleSelectCase}
+            onSelect={(item) => handleSelectCase(item)}
             ariaLabel="Interactive Concept Builds 3D Ring"
           />
         </div>
@@ -279,7 +314,7 @@ export default function GalleryWordPanels({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/90 backdrop-blur-md"
-            onClick={() => setSelectedCase(null)}
+            onClick={handleClose}
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
@@ -288,14 +323,18 @@ export default function GalleryWordPanels({
               onClick={(e) => e.stopPropagation()}
               className="relative kit-glass w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 lg:p-10 text-foreground shadow-2xl border border-border"
             >
+              {/* Obvious Close Button */}
               <button
-                onClick={() => setSelectedCase(null)}
-                className="absolute top-6 right-6 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-muted-foreground hover:text-foreground cursor-pointer"
+                type="button"
+                onClick={handleClose}
+                aria-label="Close preview"
+                className="absolute top-6 right-6 flex items-center gap-2 border border-border bg-background px-3 py-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-foreground hover:bg-foreground hover:text-background transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
               >
-                [ Close ]
+                <span>✕</span>
+                <span>Close</span>
               </button>
 
-              <div className="flex flex-wrap items-center gap-3 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-muted-foreground pr-24">
                 <span className="text-foreground">{selectedCase.category}</span>
                 <span>·</span>
                 <span>{selectedCase.clientType}</span>
@@ -306,67 +345,124 @@ export default function GalleryWordPanels({
               </div>
 
               <h3 className="mt-4 font-heading text-[length:var(--text-h3)] font-light text-foreground">{selectedCase.title}</h3>
-              <p className="mt-2 text-[length:var(--text-body-lg)] text-muted-foreground font-sans">{selectedCase.tagline}</p>
+              <p className="mt-2 text-[length:var(--text-body-lg)] text-muted-foreground font-sans">
+                {selectedCase.title.includes("ShineLine") ? "Request a detailing quote right from your phone." : selectedCase.tagline}
+              </p>
 
-              {/* Showcase Preview & 4 Imagery Placeholders Gallery */}
+              {/* Viewport Control Carousel: Phone / Desktop Switches */}
               <div className="mt-6 border border-border bg-background p-4 lg:p-6">
-                <div className="flex flex-wrap items-center justify-between pb-3 border-b border-border font-mono text-[length:var(--text-label)] text-muted-foreground gap-2">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between pb-3 border-b border-border gap-3">
+                  <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] text-muted-foreground">
                     <span className="size-2 rounded-full bg-border" />
                     <span className="size-2 rounded-full bg-border" />
                     <span className="size-2 rounded-full bg-border" />
-                    <span className="ml-4 truncate text-foreground font-mono">
-                      kyzyne-preview.internal/{selectedCase.title.toLowerCase().replace(/\s+/g, '-')}
+                    <span className="ml-2 truncate text-foreground font-mono">
+                      kyzyne-preview.internal/{selectedCase.title.toLowerCase().replace(/\s+/g, "-")}
                     </span>
                   </div>
-                  <span className="text-[length:var(--text-label)] uppercase font-mono border border-border px-2 py-0.5">
-                    Concept Gallery · View {activeImageIdx + 1} of {currentCaseImages.length}
-                  </span>
-                </div>
 
-                <div className="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-5">
-                  <div className="lg:col-span-2 overflow-hidden border border-border relative group bg-black/40">
-                    <img
-                      src={activePhoto.src}
-                      alt={activePhoto.alt}
-                      className="w-full h-[280px] lg:h-[320px] object-cover transition-all duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent flex items-end p-4">
-                      <span className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-foreground bg-background px-3 py-1 border border-border">
-                        {activePhoto.label}
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <div className="border border-border bg-background p-5 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">
-                        <span>Concept Aesthetics</span>
-                        <span className="size-2 rounded-full bg-foreground animate-ping" />
-                      </div>
-                      <p className="mt-3 font-sans text-[length:var(--text-body)] text-foreground leading-snug">
-                        {selectedCase.description}
-                      </p>
-                    </div>
-                    <div className="mt-6 pt-4 border-t border-border">
-                      <span className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground block">Key Metric Target</span>
-                      <p className="font-mono text-[length:var(--text-small)] font-bold text-foreground mt-1">{selectedCase.impactMetric}</p>
-                    </div>
+                  {/* Labeled Phone vs Desktop Controls */}
+                  <div className="flex items-center gap-1.5 border border-border bg-background p-1 rounded" role="tablist" aria-label="Viewport Controls">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={deviceView === "phone"}
+                      onClick={() => setDeviceView("phone")}
+                      className={`px-3 py-1 font-mono text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                        deviceView === "phone"
+                          ? "bg-foreground text-background font-semibold shadow-sm"
+                          : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
+                      }`}
+                    >
+                      Phone
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={deviceView === "desktop"}
+                      onClick={() => setDeviceView("desktop")}
+                      className={`px-3 py-1 font-mono text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                        deviceView === "desktop"
+                          ? "bg-foreground text-background font-semibold shadow-sm"
+                          : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
+                      }`}
+                    >
+                      Desktop
+                    </button>
                   </div>
                 </div>
 
-                {/* 4 High-Quality Imagery Placeholders Selector Strip */}
+                {/* Missing Asset Status Report */}
+                {deviceView === "desktop" && !selectedCase.desktopSrc && currentCaseImages.length < 2 && (
+                  <div className="mt-3 flex items-center gap-2.5 border border-amber-500/30 bg-amber-500/10 p-3 font-mono text-xs text-amber-200">
+                    <span className="size-2 rounded-full bg-amber-400 animate-pulse" />
+                    <span>Report: Desktop screenshot asset unavailable for this concept. Showing mobile viewport layout.</span>
+                  </div>
+                )}
+
+                {/* Switcher Frame Preview with Brief Transition */}
+                <div className="mt-4 flex flex-col items-center justify-center min-h-[300px] lg:min-h-[360px] bg-black/40 border border-border p-4">
+                  <AnimatePresence mode="wait">
+                    {deviceView === "phone" ? (
+                      <motion.div
+                        key="phone-frame"
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.96 }}
+                        transition={{ duration: 0.25 }}
+                        className="relative w-full max-w-[280px] aspect-[9/17] rounded-3xl border-4 border-border bg-background shadow-2xl overflow-hidden flex flex-col"
+                      >
+                        <div className="h-5 w-full bg-background border-b border-border flex justify-center items-center shrink-0">
+                          <div className="w-12 h-1.5 rounded-full bg-muted-foreground/30" />
+                        </div>
+                        <img
+                          src={selectedCase.phoneSrc ?? currentCaseImages[0]?.src ?? selectedCase.imageSrc}
+                          alt={currentCaseImages[0]?.alt ?? selectedCase.imageAlt ?? `${selectedCase.title} Phone View`}
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute bottom-2 left-0 right-0 flex justify-center pointer-events-none">
+                          <div className="w-20 h-1 rounded-full bg-white/40" />
+                        </div>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="desktop-frame"
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.96 }}
+                        transition={{ duration: 0.25 }}
+                        className="relative w-full aspect-[16/10] rounded-lg border-2 border-border bg-background shadow-2xl overflow-hidden flex flex-col"
+                      >
+                        <div className="h-6 w-full bg-border/40 border-b border-border px-3 flex items-center gap-1.5 shrink-0">
+                          <div className="size-2 rounded-full bg-red-400/70" />
+                          <div className="size-2 rounded-full bg-yellow-400/70" />
+                          <div className="size-2 rounded-full bg-green-400/70" />
+                        </div>
+                        <img
+                          src={selectedCase.desktopSrc ?? currentCaseImages[1]?.src ?? selectedCase.imageSrc}
+                          alt={currentCaseImages[1]?.alt ?? `${selectedCase.title} Desktop View`}
+                          className="w-full h-full object-cover"
+                        />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Thumbnail Strip */}
                 <div className="mt-5 pt-4 border-t border-border">
                   <div className="flex items-center justify-between mb-3 font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
-                    <span>Industry Imagery Placeholders ({currentCaseImages.length} Views)</span>
-                    <span>Click thumbnail to switch preview</span>
+                    <span>Concept Imagery Placeholders ({currentCaseImages.length} Views)</span>
+                    <span>Click thumbnail to inspect</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {currentCaseImages.map((img, idx) => (
                       <button
                         key={img.src + idx}
-                        onClick={() => setActiveImageIdx(idx)}
-                        className={`group relative flex flex-col overflow-hidden border text-left transition-all duration-300 cursor-pointer ${
+                        onClick={() => {
+                          setActiveImageIdx(idx);
+                          setDeviceView(idx % 2 === 0 ? "phone" : "desktop");
+                        }}
+                        className={`group relative flex flex-col overflow-hidden border text-left transition-all duration-200 cursor-pointer ${
                           activeImageIdx === idx
                             ? "border-foreground ring-1 ring-foreground bg-foreground/5"
                             : "border-border opacity-70 hover:opacity-100 hover:border-foreground/50"
@@ -394,11 +490,11 @@ export default function GalleryWordPanels({
               <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-border">
                 <div>
                   <h4 className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-muted-foreground">Strategic Rationale</h4>
-                  <p className="mt-2 text-[length:var(--text-body)] text-foreground leading-relaxed">{selectedCase.rationale}</p>
+                  <p className="mt-2 text-[length:var(--text-body)] text-foreground leading-relaxed font-sans">{selectedCase.rationale}</p>
                 </div>
                 <div>
                   <h4 className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-muted-foreground">Intended Action</h4>
-                  <p className="mt-2 text-[length:var(--text-body)] text-foreground leading-relaxed">{selectedCase.intendedAction}</p>
+                  <p className="mt-2 text-[length:var(--text-body)] text-foreground leading-relaxed font-sans">{selectedCase.intendedAction}</p>
                 </div>
               </div>
 
@@ -408,8 +504,8 @@ export default function GalleryWordPanels({
                 </p>
                 <a
                   href="#contact"
-                  onClick={() => setSelectedCase(null)}
-                  className="btn-primary"
+                  onClick={handleClose}
+                  className="btn-primary btn-accent-sweep active:scale-[0.98] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground"
                 >
                   <span className="btn-label">Build Similar Platform For Your Business</span>
                 </a>

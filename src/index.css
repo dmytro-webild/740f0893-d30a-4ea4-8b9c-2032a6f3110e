@@ -183,6 +183,44 @@
     outline: none;
   }
 
+  .btn-accent-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-accent-sweep::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    pointer-events: none;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 10;
+  }
+
+  .btn-accent-sweep::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    pointer-events: none;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 9;
+  }
+
+  .btn-accent-sweep:hover::before,
+  .btn-accent-sweep:focus-visible::before,
+  .btn-accent-sweep:hover::after,
+  .btn-accent-sweep:focus-visible::after {
+    transform: translateX(200%);
+  }
+
   .btn-secondary {
     background: transparent;
     color: #ffffff;
