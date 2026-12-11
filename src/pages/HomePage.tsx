@@ -38,7 +38,7 @@ export default function HomePage() {
       <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
         <GalleryWordPanels
           label="FLAGSHIP WORK"
-          title="Case Studies built to earn trust."
+          title="Concept Builds built to earn trust."
         />
       </div>
 

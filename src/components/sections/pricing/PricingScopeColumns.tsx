@@ -122,7 +122,7 @@ export default function PricingScopeColumns({
   carePlansTitle = "Optional Hosting & Care",
   carePlans = DEFAULT_CARE_PLANS,
   careNotes = DEFAULT_CARE_NOTES,
-  hostingTerms,
+  hostingTerms = "My proposal spells out what files and accounts are handed over, along with any hosting or platform requirements, and promise full source-code ownership.",
   ariaLabel,
   className,
 }: PricingScopeColumnsProps) {

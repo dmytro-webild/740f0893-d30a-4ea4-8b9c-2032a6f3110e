@@ -158,7 +158,7 @@ const DEFAULT_ITEMS: CaseStudy[] = [
 
 export default function GalleryWordPanels({
   label = "FLAGSHIP WORK",
-  title = "Case Studies built to earn trust.",
+  title = "Concept Builds built to earn trust.",
   items = DEFAULT_ITEMS,
   ariaLabel,
   className,
@@ -203,12 +203,12 @@ export default function GalleryWordPanels({
           <PerspectiveTiles
             items={items}
             onSelect={handleSelectCase}
-            ariaLabel="Interactive Case Studies 3D Ring"
+            ariaLabel="Interactive Concept Builds 3D Ring"
           />
         </div>
       </div>
 
-      {/* Expandable Case Study Breakdown Modal */}
+      {/* Expandable Concept Build Breakdown Modal */}
       <AnimatePresence>
         {selectedCase && (
           <motion.div

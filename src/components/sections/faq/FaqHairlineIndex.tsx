@@ -25,8 +25,8 @@ const DEFAULT_QUESTIONS: Question[] = [
     description: "Starter Sites typically take 5–7 calendar days, Growth Sites 7–14 calendar days, and Premium Custom Builds 3–4 weeks. Timelines start once we have your deposit and all required content. Custom features and delays in feedback can extend the schedule.",
   },
   {
-    title: "Do we own the full source code and design assets after launch?",
-    description: "Yes, 100%. You receive complete ownership of all repository code, design tokens, asset packages, and production build files with zero ongoing platform lock-in.",
+    title: "Do we own the full source code and what is included in project handoff?",
+    description: "My proposal spells out what files and accounts are handed over, along with any hosting or platform requirements, and promise full source-code ownership.",
   },
   {
     title: "How do we schedule a free project discovery call?",
