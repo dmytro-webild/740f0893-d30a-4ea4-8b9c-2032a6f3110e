@@ -8,41 +8,41 @@
 }
 
 :root {
-  --primary-cta: #ffffff;
-  --primary-cta-text: #000000;
-  --secondary-cta: #000000;
-  --secondary-cta-text: #ffffff;
-  --background-accent: #18181b;
+  --primary-cta: #64CFFF;
+  --primary-cta-text: #101215;
+  --secondary-cta: #1A1D21;
+  --secondary-cta-text: #F4F2EE;
+  --background-accent: #16191D;
 
-  --background: #18181b;
-  --foreground: #ffffff;
-  --card: #000000;
-  --card-foreground: #ffffff;
-  --popover: #000000;
-  --popover-foreground: #ffffff;
+  --background: #101215;
+  --foreground: #F4F2EE;
+  --card: #14171A;
+  --card-foreground: #F4F2EE;
+  --popover: #14171A;
+  --popover-foreground: #F4F2EE;
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #000000;
-  --muted-foreground: #9aa3a2;
-  --accent: #ffffff;
-  --accent-foreground: #000000;
-  --deep: #18181b;
-  --deep-foreground: #ffffff;
-  --destructive: #ff6b6b;
-  --destructive-foreground: #000000;
-  --border: #27272a;
-  --input: #27272a;
-  --ring: var(--primary-cta);
+  --muted: #1A1D21;
+  --muted-foreground: #AAB1BA;
+  --accent: #64CFFF;
+  --accent-foreground: #101215;
+  --deep: #101215;
+  --deep-foreground: #F4F2EE;
+  --destructive: #FF6B6B;
+  --destructive-foreground: #101215;
+  --border: #22262B;
+  --input: #22262B;
+  --ring: #64CFFF;
 
-  --particle-a: #2fdbb8;
-  --particle-b: #7a52ff;
-  --particle-c: #db80ff;
-  --particle-d: #4073ff;
-  --aurora-1: #0f5c63;
-  --aurora-2: #2d7f9a;
-  --aurora-3: #2a2470;
+  --particle-a: #64CFFF;
+  --particle-b: #38BDF8;
+  --particle-c: #0284C7;
+  --particle-d: #0EA5E9;
+  --aurora-1: #0B2533;
+  --aurora-2: #0F3B52;
+  --aurora-3: #132E3D;
 
   --font-heading: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -178,64 +178,29 @@
   }
 
   .btn-primary {
-    background: #ffffff;
-    color: var(--primary-foreground);
+    background: #64CFFF;
+    color: #101215;
+    font-weight: 600;
   }
 
   .btn-primary:hover,
   .btn-primary:focus-visible {
-    background: #dcdcdc;
+    background: #82D7FF;
+    color: #101215;
     outline: none;
-  }
-
-  .btn-accent-sweep {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .btn-accent-sweep::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, currentColor, transparent);
-    pointer-events: none;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 10;
-  }
-
-  .btn-accent-sweep::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-    pointer-events: none;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 9;
-  }
-
-  .btn-accent-sweep:hover::before,
-  .btn-accent-sweep:focus-visible::before,
-  .btn-accent-sweep:hover::after,
-  .btn-accent-sweep:focus-visible::after {
-    transform: translateX(200%);
   }
 
   .btn-secondary {
     background: transparent;
-    color: #ffffff;
-    box-shadow: inset 0 0 0 1px #ffffff;
+    color: #F4F2EE;
+    border: 1px solid #22262B;
   }
 
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
-    background: #ffffff;
-    color: var(--primary-foreground);
+    background: #1A1D21;
+    color: #F4F2EE;
+    border-color: #64CFFF;
     outline: none;
   }
 
