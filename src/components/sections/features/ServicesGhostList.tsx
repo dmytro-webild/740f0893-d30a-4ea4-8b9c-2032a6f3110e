@@ -27,7 +27,7 @@ const DEFAULT_SERVICES: Service[] = [
   },
   {
     title: "Growth Site",
-    description: "Up to three pages, light copy editing, two rounds of revisions, and a tested inquiry form. Lead with this for most local service businesses.",
+    description: "Up to three pages, light copy editing, two rounds of revisions, and a tested inquiry form.",
     price: "$1,095 (recommended)",
     button: { text: "Select Growth", href: "#contact" },
   },
@@ -35,7 +35,7 @@ const DEFAULT_SERVICES: Service[] = [
     title: "Premium Custom Build",
     description: "Up to five pages, dedicated service pages, and inquiry tracking. Quote custom booking, e-commerce, CRM integrations, and full copywriting separately.",
     price: "Starts at $1,495",
-    button: { text: "Select Flagship", href: "#contact" },
+    button: { text: "Select Premium", href: "#contact" },
   },
 ];
 
