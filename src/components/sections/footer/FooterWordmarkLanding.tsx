@@ -134,7 +134,7 @@ export default function FooterWordmarkLanding({
                   </ul>
                   <h4 className="font-mono font-bold text-foreground uppercase text-[length:var(--text-label)] pt-2">How Inquiries Are Handled</h4>
                   <p>
-                    Inquiries are processed and handled with assistance from Webild platform tools and Gmail to receive, evaluate, and respond to your messages.
+                    Inquiries are processed and handled with assistance from Webild platform tools and Gmail to receive, evaluate, and respond to your messages. Phone numbers provided in the form are used solely to reach out for a requested callback regarding your project inquiry.
                   </p>
                   <h4 className="font-mono font-bold text-foreground uppercase text-[length:var(--text-label)]">Data Protection & Privacy</h4>
                   <p>
