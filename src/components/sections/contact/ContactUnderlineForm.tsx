@@ -110,6 +110,9 @@ export default function ContactUnderlineForm({
             </BlurReveal>
           )}
           <BlurReveal as="h2" words={title} delay={0.05} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
+          <BlurReveal as="p" delay={0.1} className="max-w-[65ch] text-balance text-[length:var(--text-body)] text-muted-foreground font-sans">
+            Work directly with Jakai. You’ll get the scope and price in writing before paying a deposit.
+          </BlurReveal>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">

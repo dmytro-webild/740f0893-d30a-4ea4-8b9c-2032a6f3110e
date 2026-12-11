@@ -63,7 +63,7 @@ const DEFAULT_PLANS: Plan[] = [
     period: "USD / Multi-page build",
     timeline: "Timeline: 7–14 days",
     highlighted: true,
-    description: "Up to three pages, light copy editing, two rounds of revisions, and a tested inquiry form.",
+    description: "Up to three pages and a tested inquiry form.",
     specs: [
       { label: "Scope", value: "Up to three pages" },
       { label: "Copywriting", value: "Light copy editing" },
@@ -78,7 +78,7 @@ const DEFAULT_PLANS: Plan[] = [
     price: "Starts at $1,495",
     period: "USD / Tailored Scope",
     timeline: "Timeline: 3–4 weeks",
-    description: "Up to five pages, dedicated service pages, and inquiry tracking. Quote custom booking, e-commerce, CRM integrations, and full copywriting separately.",
+    description: "Up to five pages, dedicated service pages, and inquiry tracking.",
     specs: [
       { label: "Scope", value: "Up to five pages" },
       { label: "Architecture", value: "Dedicated service pages" },

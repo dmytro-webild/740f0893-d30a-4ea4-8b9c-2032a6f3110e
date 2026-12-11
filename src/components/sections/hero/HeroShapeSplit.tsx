@@ -18,9 +18,9 @@ type HeroShapeSplitProps = {
 export default function HeroShapeSplit({
   tag = "KYZYNE STUDIO — SOUTH FLORIDA",
   title = "Make it easier for customers to request a quote.",
-  description = "Custom websites built for local service businesses and high-growth brands. Turn online interest into direct-to-founder inquiries with zero agency bloat.",
+  description = "Kyzyne builds websites for South Florida service businesses. Show your best work and give customers a clear way to request a quote.",
   primaryButton = { text: "Request a Quote", href: "#contact" },
-  secondaryButton = { text: "See a working demo", href: "#gallery" },
+  secondaryButton = { text: "Try the detailing demo", href: "#gallery" },
   scrollLabel = "Scroll to explore",
   introDelay = 0,
   ariaLabel,
@@ -32,6 +32,10 @@ export default function HeroShapeSplit({
         detail: { packageName: "Not sure yet" },
       })
     );
+  };
+
+  const handleSecondaryClick = () => {
+    window.dispatchEvent(new CustomEvent("kyzyne:open-shineline"));
   };
 
   return (
@@ -71,6 +75,7 @@ export default function HeroShapeSplit({
               {secondaryButton && (
                 <a
                   href={secondaryButton.href}
+                  onClick={handleSecondaryClick}
                   className="btn-secondary inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-all"
                 >
                   <span className="btn-label">{secondaryButton.text}</span>

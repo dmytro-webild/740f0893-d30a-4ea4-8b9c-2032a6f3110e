@@ -262,6 +262,17 @@ export default function GalleryWordPanels({
 
   /* Keyboard accessibility & focus trapping: Escape key closes modal */
   useEffect(() => {
+    const handleOpenShineLine = () => {
+      const shineLine = items.find((item) => item.title.includes("ShineLine")) ?? items[3];
+      if (shineLine) {
+        handleSelectCase(shineLine);
+      }
+    };
+    window.addEventListener("kyzyne:open-shineline", handleOpenShineLine);
+    return () => window.removeEventListener("kyzyne:open-shineline", handleOpenShineLine);
+  }, [items]);
+
+  useEffect(() => {
     if (!selectedCase) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -357,28 +368,36 @@ export default function GalleryWordPanels({
 
                   {/* Info & Call to Action */}
                   <div className="flex flex-col justify-between flex-1 gap-3 text-center sm:text-left w-full">
-                    <div className="space-y-2">
+                    <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                         <span className="font-mono text-[10px] uppercase tracking-widest bg-foreground/10 text-foreground px-2.5 py-0.5 rounded border border-foreground/20">
-                          CONCEPT BUILD
-                        </span>
-                        <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
-                          {shineLine.category}
+                          Interactive concept · Mobile detailing
                         </span>
                       </div>
                       <h3 className="font-heading text-[length:var(--text-h3)] font-light text-[#FFFFFF]">
                         {shineLine.title}
                       </h3>
-                      <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed font-sans">
-                        Request a detailing quote right from your phone.
-                      </p>
+                      
+                      {/* Before / After comparison */}
+                      <div className="grid grid-cols-1 gap-2 pt-1 font-sans text-xs text-left">
+                        <div className="p-2.5 rounded bg-background/60 border border-border/60 text-muted-foreground leading-relaxed">
+                          <span className="font-mono text-[10px] uppercase text-red-400 font-medium block mb-0.5">Before</span>
+                          “How much for a detail?”
+                        </div>
+                        <div className="p-2.5 rounded bg-foreground/[0.06] border border-foreground/20 text-foreground leading-relaxed">
+                          <span className="font-mono text-[10px] uppercase text-[#64CFFF] font-medium block mb-0.5">After</span>
+                          Service, vehicle, and ZIP code in the first message.
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="pt-3 border-t border-border/50 flex items-center justify-center sm:justify-start gap-2 font-mono text-[length:var(--text-label)] text-[#FFFFFF] group-hover:underline">
-                      <span>See the concept breakdown</span>
-                      <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
+                    <div className="pt-3 border-t border-border/50 flex items-center justify-center sm:justify-start">
+                      <span className="btn-secondary inline-flex items-center gap-2 px-5 py-2 text-xs font-mono uppercase tracking-wider text-foreground group-hover:bg-foreground group-hover:text-background transition-colors">
+                        <span>Try a sample quote</span>
+                        <svg className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                      </span>
                     </div>
                   </div>
                 </div>
