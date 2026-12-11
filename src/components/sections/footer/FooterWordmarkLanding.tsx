@@ -18,7 +18,7 @@ export default function FooterWordmarkLanding({
   links = [
     { text: "Privacy Policy", href: "#privacy", action: "privacy" },
     { text: "Terms of Service", href: "#terms", action: "terms" },
-    { text: "Book Consultation", href: "#contact" },
+    { text: "Request a Quote", href: "#contact" },
   ],
   tagline = "Precision becoming presence.",
   copyright = "© 2026 Kyzyne Studio. All rights reserved.",

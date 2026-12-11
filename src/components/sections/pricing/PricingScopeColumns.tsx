@@ -184,7 +184,17 @@ export default function PricingScopeColumns({
               )}
 
               {item.button && (
-                <a href={item.button.href} className={item.highlighted ? "btn-primary mt-auto w-full justify-center" : "btn-secondary mt-auto w-full justify-center"}>
+                <a
+                  href={item.button.href}
+                  onClick={() => {
+                    window.dispatchEvent(
+                      new CustomEvent("kyzyne:select-package", {
+                        detail: { packageIndex: index, packageName: item.title },
+                      })
+                    );
+                  }}
+                  className={item.highlighted ? "btn-primary mt-auto w-full justify-center" : "btn-secondary mt-auto w-full justify-center"}
+                >
                   <span className="btn-label">{item.button.text}</span>
                 </a>
               )}

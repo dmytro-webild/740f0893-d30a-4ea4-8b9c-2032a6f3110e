@@ -23,7 +23,7 @@ export default function HomePage() {
           title="Make your business impossible to ignore."
           description="Custom websites built to earn trust and turn interest into inquiries."
           primaryButton={{
-            text: "Book a Free Call",
+            text: "Request a Quote",
             href: "#contact"
           }}
           secondaryButton={{

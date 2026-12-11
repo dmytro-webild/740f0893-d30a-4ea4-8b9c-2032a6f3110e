@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
 
@@ -58,8 +58,38 @@ export default function ContactUnderlineForm({
   ariaLabel,
   className,
 }: ContactUnderlineFormProps) {
-  const [activePackage, setActivePackage] = useState(1);
+  const defaultPackageIndex = packages.findIndex((p) =>
+    p.name.toLowerCase().includes("not sure")
+  );
+  const initialIndex =
+    defaultPackageIndex !== -1 ? defaultPackageIndex : packages.length > 3 ? 3 : 0;
+  const [activePackage, setActivePackage] = useState(initialIndex);
   const form = useSiteForm();
+
+  useEffect(() => {
+    const handleSelectPackage = (e: Event) => {
+      const customEvent = e as CustomEvent<{ packageIndex?: number; packageName?: string }>;
+      if (
+        typeof customEvent.detail?.packageIndex === "number" &&
+        customEvent.detail.packageIndex >= 0 &&
+        customEvent.detail.packageIndex < packages.length
+      ) {
+        setActivePackage(customEvent.detail.packageIndex);
+      } else if (customEvent.detail?.packageName) {
+        const idx = packages.findIndex((p) =>
+          p.name.toLowerCase().includes(customEvent.detail.packageName!.toLowerCase())
+        );
+        if (idx !== -1) {
+          setActivePackage(idx);
+        }
+      }
+    };
+
+    window.addEventListener("kyzyne:select-package", handleSelectPackage as EventListener);
+    return () => {
+      window.removeEventListener("kyzyne:select-package", handleSelectPackage as EventListener);
+    };
+  }, [packages]);
 
   return (
     <section id="contact" data-drift="hero" aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>

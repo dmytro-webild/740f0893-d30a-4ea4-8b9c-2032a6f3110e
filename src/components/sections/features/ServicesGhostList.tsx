@@ -84,7 +84,17 @@ export default function ServicesGhostList({
                 </div>
 
                 {item.button && (
-                  <a href={item.button.href} className="btn-link self-start border-t border-border pt-4 text-[length:var(--text-small)]">
+                  <a
+                    href={item.button.href}
+                    onClick={() => {
+                      window.dispatchEvent(
+                        new CustomEvent("kyzyne:select-package", {
+                          detail: { packageIndex: index, packageName: item.title },
+                        })
+                      );
+                    }}
+                    className="btn-link self-start border-t border-border pt-4 text-[length:var(--text-small)]"
+                  >
                     {item.button.text} →
                   </a>
                 )}
