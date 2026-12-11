@@ -195,8 +195,8 @@ export default function PricingScopeColumns({
                   }}
                   className={
                     item.highlighted
-                      ? "btn-primary mt-auto w-full justify-center transition-transform duration-100 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                      : "btn-secondary mt-auto w-full justify-center transition-transform duration-100 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                      ? "btn-primary btn-accent-sweep mt-auto w-full justify-center transition-transform duration-100 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                      : "btn-secondary btn-accent-sweep mt-auto w-full justify-center transition-transform duration-100 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                   }
                 >
                   <span className="btn-label">{item.button.text}</span>
