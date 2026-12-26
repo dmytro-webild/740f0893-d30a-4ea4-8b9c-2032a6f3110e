@@ -22,7 +22,7 @@ export default function HeroShapeSplit({
   description = "Kyzyne is a digital-growth studio connecting custom websites, SEO, CRM follow-up, and marketing campaigns—so service businesses get found, earn trust, and capture better inquiries.",
   primaryButton = { text: "Request a Quote", href: "#contact" },
   secondaryButton = { text: "Explore Demo", href: "#gallery" },
-  tertiaryButton = { text: "Book a Consultation", href: "#contact" },
+  tertiaryButton = { text: "Request a Consultation", href: "#contact" },
   scrollLabel = "Scroll to explore",
   introDelay = 0,
   ariaLabel,
@@ -42,16 +42,25 @@ export default function HeroShapeSplit({
 
   return (
     <section data-drift="hero" aria-label={ariaLabel ?? "Introduction"} className={`relative min-h-[36rem] py-[var(--section-space)] overflow-x-clip ${className ?? ""}`}>
-      {/* Scrim behind hero copy block */}
+      {/* Scrim behind hero copy block to protect readability over orb & wordmark */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
-          background: "radial-gradient(ellipse at 22% 55%, rgba(16,18,21,0.85), rgba(16,18,21,0) 70%)",
+          background:
+            "radial-gradient(ellipse 68% 72% at 24% 48%, rgba(16,18,21,0.9) 0%, rgba(16,18,21,0.68) 45%, rgba(16,18,21,0.12) 78%, rgba(16,18,21,0) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 lg:hidden"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(16,18,21,0.52) 0%, rgba(16,18,21,0.72) 48%, rgba(16,18,21,0.88) 100%)",
         }}
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[65vh] w-[var(--container)] flex-col justify-between pt-16 lg:pt-24">
+      <div className="relative z-10 mx-auto flex min-h-[65vh] w-[var(--container)] flex-col justify-between pt-20 sm:pt-24 lg:pt-24">
         <div>
           {tag && (
             <BlurReveal delay={introDelay} className="mb-6 flex items-center gap-3 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-[#AAB1BA]">

@@ -111,7 +111,7 @@ export default function ContactUnderlineForm({
           )}
           <BlurReveal as="h2" words={title} delay={0.05} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
           <BlurReveal as="p" delay={0.1} className="max-w-[65ch] text-balance text-[length:var(--text-body)] text-muted-foreground font-sans">
-            Work directly with Jakai to request a quote or book a consultation. You’ll get the scope and price in writing before paying a deposit.
+            Work directly with Jakai to request a quote or consultation. Submitting sends an inquiry—you’ll receive follow-up directly plus the scope and price in writing before paying a deposit.
           </BlurReveal>
         </div>
 
