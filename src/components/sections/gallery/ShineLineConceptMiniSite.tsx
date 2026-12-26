@@ -45,7 +45,7 @@ type ShineLineConceptMiniSiteProps = {
   heroImageAlt?: string;
 };
 
-const DEFAULT_HERO_IMAGE_SRC = "photo://exotic sports car dark automotive detailing studio overhead inspection lights";
+const DEFAULT_HERO_IMAGE_SRC = "https://img.b2bpic.net/free-photo/closeup-shot-headlights-modern-red-car_181624-23589.jpg";
 const DEFAULT_HERO_IMAGE_ALT = "Exotic sports car under overhead inspection lights inside a dark automotive paint-correction and ceramic coating studio";
 
 export default function ShineLineConceptMiniSite({
