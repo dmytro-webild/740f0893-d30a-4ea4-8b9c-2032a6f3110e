@@ -41,7 +41,7 @@ export default function NavbarMenuPill({
     <header className={`fixed left-1/2 top-3.5 z-50 w-[min(48rem,100%-2*var(--gutter))] -translate-x-1/2 ${className ?? ""}`}>
       <div ref={panelRef} className="relative border border-border bg-[color-mix(in_srgb,var(--background)_72%,transparent)] text-foreground backdrop-blur-[14px]">
         <div className="flex h-[2.875rem] items-center justify-between gap-4 py-[7px] pl-4 pr-[7px]">
-          <a href="#" className="flex items-center gap-2.5 text-[length:var(--text-body)]">
+          <a href="#" className="flex items-center gap-2.5 text-[length:var(--text-body)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
             {logoSrc ? (
               <img src={logoSrc} alt="" className="size-[18px] object-contain" />
             ) : (
@@ -80,7 +80,7 @@ export default function NavbarMenuPill({
               aria-label={open ? closeText : menuText}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="relative flex aspect-square h-full items-center justify-center shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_40%,transparent)] lg:hidden cursor-pointer"
+              className="relative flex aspect-square h-full items-center justify-center shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_40%,transparent)] lg:hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
             >
               <div aria-hidden="true" className={`absolute h-px w-3.5 bg-current transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[3px]"}`} />
               <div aria-hidden="true" className={`absolute h-px w-3.5 bg-current transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-[3px]"}`} />
@@ -103,7 +103,7 @@ export default function NavbarMenuPill({
                 <span className="btn-label">Request a Quote</span>
               </a>
               {contact && (
-                <a href={contact.href} onClick={() => setOpen(false)} className="mt-2 block text-center font-mono text-xs text-muted-foreground hover:text-foreground py-2 text-center">
+                <a href={contact.href} onClick={() => setOpen(false)} className="mt-2 block text-center font-mono text-xs text-muted-foreground hover:text-foreground py-2">
                   {contact.text}
                 </a>
               )}

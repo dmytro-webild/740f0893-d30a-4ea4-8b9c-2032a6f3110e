@@ -14,11 +14,15 @@ type FaqHairlineIndexProps = {
 const DEFAULT_QUESTIONS: Question[] = [
   {
     title: "Where is Kyzyne Studio based, and do you take non-Florida clients?",
-    description: "Kyzyne is headquartered in South Florida. We partner with ambitious local businesses throughout South Florida as well as high-growth brands nationwide.",
+    description: "Kyzyne is based in South Florida. We partner with local service businesses throughout South Florida as well as businesses nationwide.",
   },
   {
-    title: "Who will we collaborate with directly during our build?",
-    description: "You work directly with founder & principal design engineer Jakai Flagg on every milestone. No middle managers, junior developers, or bloated account agency tiers.",
+    title: "Who will we work with directly during our build?",
+    description: "You work directly with founder Jakai Flagg from kickoff to launch. No account managers, middle layers, or handoffs to junior developers.",
+  },
+  {
+    title: "Are SEO, CRM follow-up, and marketing included in website packages?",
+    description: "Core website packages include basic SEO setup and mobile-first inquiry capture. Ongoing SEO campaigns, CRM integrations and customer follow-up, marketing campaigns, custom booking tools, e-commerce, and full copywriting are optional and quoted separately based on your goals.",
   },
   {
     title: "What is the typical timeline for a studio build?",
@@ -29,8 +33,8 @@ const DEFAULT_QUESTIONS: Question[] = [
     description: "You own your domain. Your proposal lists the files and accounts included in your handoff and any hosting requirements.",
   },
   {
-    title: "How do we schedule a free project discovery call?",
-    description: "Fill out our project inquiry form below, email founder Jakai Flagg directly at Kyzyne.studio@gmail.com, or reach us at 240-802-0625.",
+    title: "How do we request a quote or book a consultation?",
+    description: "Use the inquiry form below, email founder Jakai Flagg directly at Kyzyne.studio@gmail.com, or call 240-802-0625.",
   },
 ];
 

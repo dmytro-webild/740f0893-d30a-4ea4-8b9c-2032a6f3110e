@@ -22,12 +22,16 @@ export type CaseStudyTile = {
   description: string;
   rationale: string;
   intendedAction: string;
+  problem?: string;
+  solution?: string;
+  customerJourney?: string;
+  keyFeature?: string;
+  practicalValue?: string;
   imageSrc: string;
   imageAlt?: string;
   images?: ConceptImage[];
   badge?: string;
   clientType?: string;
-  impactMetric?: string;
 };
 
 export type PerspectiveTilesProps = {
@@ -171,7 +175,7 @@ export default function PerspectiveTiles({
                   tileRefs.current[i] = el;
                 }}
                 role="button"
-                tabIndex={0}
+                tabIndex={isFront ? 0 : -1}
                 aria-hidden={!isFront}
                 onClick={() => onSelect?.(item)}
                 onKeyDown={(e) => {
@@ -196,17 +200,11 @@ export default function PerspectiveTiles({
                     style={{ opacity: "var(--shade, 0)" }}
                   />
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none z-10">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-white bg-black/90 px-2.5 py-1 backdrop-blur-md border border-white/30">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-white bg-black/85 px-2.5 py-1 backdrop-blur-md border border-white/25">
                       {item.category}
                     </span>
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-white bg-black/80 px-2 py-0.5 backdrop-blur-md border border-white/30 rounded-full">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-white bg-black/80 px-2.5 py-1 backdrop-blur-md border border-white/25 rounded-full">
                       {item.badge ?? "Concept Build"}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-white bg-black/90 px-2 py-0.5 backdrop-blur-md border border-white/30 rounded flex items-center gap-1.5">
-                      <span className="size-1.5 rounded-full bg-emerald-400" />
-                      4 Imagery Views
                     </span>
                   </div>
                 </div>
@@ -219,7 +217,7 @@ export default function PerspectiveTiles({
                     {item.tagline}
                   </p>
                   <span className="mt-1 font-mono text-[11px] uppercase tracking-wider text-white flex items-center gap-1 group-hover:underline">
-                    Explore Breakdown <span className="transition-transform group-hover:translate-x-1">→</span>
+                    View Concept Walkthrough <span className="transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </div>
               </div>
@@ -227,28 +225,28 @@ export default function PerspectiveTiles({
           })}
         </div>
 
-        {/* Arrow Controls & Step Counter */}
+        {/* Arrow Controls & Pagination Counter */}
         <div className="relative z-10 flex items-center gap-5 pt-2">
           <button
             type="button"
-            aria-label="Previous photo"
+            aria-label="Previous concept"
             onClick={() => goRef.current(-1)}
-            className="group/ctrl cursor-pointer rounded-full p-3.5 bg-black border border-white/20 text-white hover:border-white hover:bg-white/10 transition-all duration-300 shadow-lg active:scale-95"
+            className="group/ctrl cursor-pointer rounded-full p-3.5 bg-black border border-white/20 text-white hover:border-white hover:bg-white/10 transition-all duration-300 shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
             <svg viewBox="0 0 24 24" fill="none" className="size-5 transition-transform group-hover/ctrl:-translate-x-1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
           </button>
 
-          <div className="font-mono text-xs text-white uppercase tracking-widest px-3 py-1.5 border border-white/20 bg-black rounded-full">
-            <span className="text-white font-bold">{String(active + 1).padStart(2, "0")}</span> / {String(items.length).padStart(2, "0")}
+          <div className="font-mono text-xs text-white uppercase tracking-widest px-3.5 py-1.5 border border-white/20 bg-black rounded-full" aria-live="polite">
+            <span className="text-white font-bold">{active + 1}</span> / {items.length}
           </div>
 
           <button
             type="button"
-            aria-label="Next photo"
+            aria-label="Next concept"
             onClick={() => goRef.current(1)}
-            className="group/ctrl cursor-pointer rounded-full p-3.5 bg-black border border-white/20 text-white hover:border-white hover:bg-white/10 transition-all duration-300 shadow-lg active:scale-95"
+            className="group/ctrl cursor-pointer rounded-full p-3.5 bg-black border border-white/20 text-white hover:border-white hover:bg-white/10 transition-all duration-300 shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
             <svg viewBox="0 0 24 24" fill="none" className="size-5 transition-transform group-hover/ctrl:translate-x-1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7" />

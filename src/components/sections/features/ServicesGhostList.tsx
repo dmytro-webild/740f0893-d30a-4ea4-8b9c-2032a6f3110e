@@ -16,8 +16,6 @@ type ServicesGhostListProps = {
   className?: string;
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 const DEFAULT_SERVICES: Service[] = [
   {
     title: "Starter Site",
@@ -65,16 +63,15 @@ export default function ServicesGhostList({
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
-            <DepthTiltCard key={index} maxTilt={6} className="h-full">
+            <DepthTiltCard key={item.title} maxTilt={6} className="h-full">
               <BlurReveal as="article" delay={(index % 3) * 0.1} className="kit-card flex h-full flex-col gap-6 p-6 lg:p-8">
-                <div className="flex items-baseline justify-between gap-4">
-                  <p aria-hidden="true" className="whitespace-nowrap font-mono text-[length:var(--text-label)] text-muted-foreground">{`[ ${pad(index + 1)} ]`}</p>
-                  {item.price && (
+                {item.price && (
+                  <div className="flex items-baseline justify-end gap-4">
                     <span className="font-mono text-[length:var(--text-label)] uppercase text-foreground">
                       {item.price}
                     </span>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 <div className="mt-auto flex flex-col gap-3">
                   <h3 className="text-balance text-[length:var(--text-h3)] font-light [overflow-wrap:anywhere]">{item.title}</h3>

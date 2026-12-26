@@ -9,6 +9,7 @@ type HeroShapeSplitProps = {
   description?: string;
   primaryButton?: Button;
   secondaryButton?: Button;
+  tertiaryButton?: Button;
   scrollLabel?: string;
   introDelay?: number;
   ariaLabel?: string;
@@ -18,9 +19,10 @@ type HeroShapeSplitProps = {
 export default function HeroShapeSplit({
   tag = "KYZYNE STUDIO — SOUTH FLORIDA",
   title = "Make it easier for customers to request a quote.",
-  description = "Kyzyne builds websites for South Florida service businesses. Show your best work and give customers a clear way to request a quote.",
+  description = "Kyzyne is a digital-growth studio connecting custom websites, SEO, CRM follow-up, and marketing campaigns—so service businesses get found, earn trust, and capture better inquiries.",
   primaryButton = { text: "Request a Quote", href: "#contact" },
-  secondaryButton = { text: "Try the detailing demo", href: "#gallery" },
+  secondaryButton = { text: "Explore Demo", href: "#gallery" },
+  tertiaryButton = { text: "Book a Consultation", href: "#contact" },
   scrollLabel = "Scroll to explore",
   introDelay = 0,
   ariaLabel,
@@ -53,7 +55,7 @@ export default function HeroShapeSplit({
         <div>
           {tag && (
             <BlurReveal delay={introDelay} className="mb-6 flex items-center gap-3 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-[#AAB1BA]">
-              <span className="size-2 rounded-full bg-[#64CFFF] animate-pulse" />
+              <span className="size-2 rounded-full bg-[#64CFFF] animate-pulse motion-reduce:animate-none" />
               <span>{tag}</span>
             </BlurReveal>
           )}
@@ -68,23 +70,35 @@ export default function HeroShapeSplit({
           
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between pt-2">
             {description && (
-              <BlurReveal as="p" delay={introDelay + 0.15} className="max-w-[65ch] text-balance font-sans text-[length:var(--text-body-lg)] leading-[1.6] text-[#AAB1BA]">
+              <BlurReveal as="p" delay={introDelay + 0.15} className="max-w-[60ch] text-balance font-sans text-[length:var(--text-body-lg)] leading-[1.6] text-[#AAB1BA]">
                 {description}
               </BlurReveal>
             )}
 
-            <BlurReveal delay={introDelay + 0.3} className="flex flex-col gap-4 sm:flex-row sm:items-center shrink-0">
-              {secondaryButton && (
+            <BlurReveal delay={introDelay + 0.3} className="flex flex-col gap-3 sm:items-end shrink-0">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center w-full sm:w-auto">
+                {secondaryButton && (
+                  <a
+                    href={secondaryButton.href}
+                    onClick={handleSecondaryClick}
+                    className="btn-secondary inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-all"
+                  >
+                    <span className="btn-label">{secondaryButton.text}</span>
+                  </a>
+                )}
+                {primaryButton && (
+                  <StarButton text={primaryButton.text} href={primaryButton.href} onClick={handlePrimaryClick} className="w-full sm:w-auto" />
+                )}
+              </div>
+              {tertiaryButton && (
                 <a
-                  href={secondaryButton.href}
-                  onClick={handleSecondaryClick}
-                  className="btn-secondary inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-all"
+                  href={tertiaryButton.href}
+                  onClick={handlePrimaryClick}
+                  className="btn-link self-start sm:self-end font-mono text-[length:var(--text-label)] uppercase tracking-[0.04em] text-[#AAB1BA] hover:text-[#64CFFF] focus-visible:text-[#64CFFF] transition-colors"
                 >
-                  <span className="btn-label">{secondaryButton.text}</span>
+                  <span>{tertiaryButton.text}</span>
+                  <span aria-hidden="true">→</span>
                 </a>
-              )}
-              {primaryButton && (
-                <StarButton text={primaryButton.text} href={primaryButton.href} onClick={handlePrimaryClick} className="w-full sm:w-auto" />
               )}
             </BlurReveal>
           </div>
@@ -94,7 +108,7 @@ export default function HeroShapeSplit({
               <div className="size-7 border border-border bg-[#14171A] flex items-center justify-center font-bold text-[#64CFFF]">
                 JF
               </div>
-              <p>Direct Founder Engineering · <span className="text-[#F4F2EE]">Jakai Flagg</span></p>
+              <p>Founder-Led Studio · <span className="text-[#F4F2EE]">Jakai Flagg</span></p>
             </div>
             {scrollLabel && (
               <div className="hidden lg:flex items-center gap-2 text-[#AAB1BA]">
