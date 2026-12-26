@@ -41,7 +41,7 @@ mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c,
 
 const VERTEX = `
 attribute vec3 aHero, aGalaxy, aStars, aModel, aClose; attribute vec2 aSeed;
-uniform float uTime, uFrom, uTo, uMix, uPower, uSize, uPR, uCalm, uRing; uniform vec3 uPointer; uniform vec2 uTilt;
+uniform float uTime, uFrom, uTo, uMix, uPower, uSize, uPR, uCalm, uRing, uHeroDim; uniform vec3 uPointer; uniform vec2 uTilt;
 uniform vec3 teal, blue, violet, pink;
 varying vec3 vColor; varying float vAlpha;
 ${NOISE}
@@ -102,8 +102,8 @@ void main(){
   gl_Position = projectionMatrix * mv;
   float twinkle = .75 + .25 * sin(uTime * 2. + aSeed.y * 60.);
   gl_PointSize = uSize * uPR * (.55 + aSeed.y * .9) * (9. / max(-mv.z, 7.)) * (1. + fall * 1.5);
-  vColor = col * (.8 + .5 * twinkle);
-  vAlpha = (.7 + .5 * aSeed.y) * smoothstep(1.5, 5., -mv.z);
+  vColor = col * (.8 + .5 * twinkle) * mix(0.68, 1.0, uHeroDim);
+  vAlpha = (.7 + .5 * aSeed.y) * smoothstep(1.5, 5., -mv.z) * uHeroDim;
 }`;
 
 const FRAGMENT = `
@@ -156,6 +156,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
         uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uRing: { value: set.heroRing },
         uPointer: { value: new THREE.Vector3(99, 99, 0) }, uPower: { value: 0 }, uTilt: { value: new THREE.Vector2() },
         uSize: { value: small ? 2.2 : 2.8 }, uPR: { value: renderer.getPixelRatio() }, uCalm: { value: reduced ? 0 : 1 },
+        uHeroDim: { value: small ? 0.42 : 0.68 },
         teal: { value: new THREE.Color() }, blue: { value: new THREE.Color() }, violet: { value: new THREE.Color() }, pink: { value: new THREE.Color() },
       },
       vertexShader: VERTEX,
@@ -270,15 +271,20 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
       u.uTilt.value.copy(tilt);
       const heroWeight = (from === 0 ? 1 - f : 0) + (to === 0 ? f : 0);
       const isLowHeight = innerHeight < 900;
-      let shift = small ? 0.3 : heroWeight * 0.5;
-      if (isLowHeight && heroWeight > 0.05) {
-        const minShiftFor62Pct = camera.aspect * (0.12 * 2 * Math.tan(((camera.fov ?? 38) * Math.PI) / 360) * camera.position.z);
-        shift = Math.max(shift, minShiftFor62Pct);
+      const isMobile = innerWidth < 880;
+      const halfWidthAtZ = camera.aspect * Math.tan(((camera.fov ?? 38) * Math.PI) / 360) * camera.position.z;
+      let shift = isMobile ? heroWeight * Math.min(halfWidthAtZ * 0.25, 0.9) : heroWeight * Math.min(halfWidthAtZ * 0.48, 2.55);
+      if (isLowHeight && !isMobile && heroWeight > 0.05) {
+        shift = Math.max(shift, halfWidthAtZ * 0.5);
       }
+      const targetY = isMobile ? heroWeight * 1.15 : heroWeight * 0.2;
       points.position.x += (shift - points.position.x) * Math.min(1, dt * 4);
-      const targetScale = isLowHeight && heroWeight > 0.05 ? 0.85 : 1.0;
+      points.position.y += (targetY - points.position.y) * Math.min(1, dt * 4);
+      const targetScale = heroWeight > 0.05 ? (isMobile ? 0.68 : isLowHeight ? 0.8 : 0.88) : 1.0;
       const currentScale = points.scale.x + (targetScale - points.scale.x) * Math.min(1, dt * 4);
       points.scale.set(currentScale, currentScale, currentScale);
+      const targetDim = THREE.MathUtils.lerp(1.0, isMobile ? 0.42 : 0.68, heroWeight);
+      u.uHeroDim.value += (targetDim - u.uHeroDim.value) * Math.min(1, dt * 4);
       motes.rotation.y += dt * 0.01;
 
       renderer.render(scene, camera);

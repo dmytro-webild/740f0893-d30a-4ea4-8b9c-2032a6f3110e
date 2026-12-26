@@ -33,7 +33,7 @@ const DEFAULT_QUESTIONS: Question[] = [
     description: "You own your domain. Your proposal lists the files and accounts included in your handoff and any hosting requirements.",
   },
   {
-    title: "How do we request a quote or book a consultation?",
+    title: "How do we request a quote or consultation?",
     description: "Use the inquiry form below, email founder Jakai Flagg directly at Kyzyne.studio@gmail.com, or call 240-802-0625.",
   },
 ];

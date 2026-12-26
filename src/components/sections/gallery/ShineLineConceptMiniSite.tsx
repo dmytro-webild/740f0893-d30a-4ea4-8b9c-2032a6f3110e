@@ -41,11 +41,18 @@ const SERVICES: Service[] = [
 type ShineLineConceptMiniSiteProps = {
   deviceView: "phone" | "desktop";
   onNavigateToContact?: () => void;
+  heroImageSrc?: string;
+  heroImageAlt?: string;
 };
+
+const DEFAULT_HERO_IMAGE_SRC = "photo://exotic sports car dark automotive detailing studio overhead inspection lights";
+const DEFAULT_HERO_IMAGE_ALT = "Exotic sports car under overhead inspection lights inside a dark automotive paint-correction and ceramic coating studio";
 
 export default function ShineLineConceptMiniSite({
   deviceView,
   onNavigateToContact,
+  heroImageSrc = DEFAULT_HERO_IMAGE_SRC,
+  heroImageAlt = DEFAULT_HERO_IMAGE_ALT,
 }: ShineLineConceptMiniSiteProps) {
   const [selectedServices, setSelectedServices] = useState<string[]>(["exterior-detail"]);
   const [vehicleDetails, setVehicleDetails] = useState<string>("2023 Porsche 911 GT3");
@@ -124,8 +131,8 @@ export default function ShineLineConceptMiniSite({
             <div className="lg:col-span-5 relative min-w-0">
               <div className="relative aspect-[4/3] border border-[#22262B] bg-[#14171A] overflow-hidden w-full box-border">
                 <img
-                  src="https://img.b2bpic.net/free-photo/superhero-car-vintage-style_23-2151636143.jpg"
-                  alt="dark luxury automotive detailing studio polished black sports car overhead hex lights"
+                  src={heroImageSrc}
+                  alt={heroImageAlt}
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
@@ -161,8 +168,8 @@ export default function ShineLineConceptMiniSite({
             </div>
             <div className="relative aspect-[16/10] border border-[#22262B] bg-[#14171A] overflow-hidden mt-3 w-full box-border min-w-0">
               <img
-                src="https://img.b2bpic.net/free-photo/front-side-vintage-amethyst-color-sedan-car_114579-4389.jpg"
-                alt="Front side of a vintage amethyst color sedan car"
+                src={heroImageSrc}
+                alt={heroImageAlt}
                 loading="lazy"
                 className="w-full h-full object-cover"
               />

@@ -28,7 +28,7 @@ export default function HomePage() {
             href: "#gallery"
           }}
           tertiaryButton={{
-            text: "Book a Consultation",
+            text: "Request a Consultation",
             href: "#contact"
           }}
           scrollLabel="Scroll to explore"
@@ -49,7 +49,7 @@ export default function HomePage() {
           title="Direct collaboration with founder Jakai Flagg. Built to connect the whole inquiry path."
           description="Based in South Florida and partnering with service businesses nationwide. Instead of handing you an isolated website, Kyzyne aligns design, search visibility, customer follow-up, and marketing around one practical goal: turning visits into qualified inquiries."
           button={{
-            text: "Book a Consultation",
+            text: "Request a Consultation",
             href: "#contact"
           }}
           visionTag="CONNECTED FOCUS"
@@ -89,7 +89,7 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45]">
         <ContactUnderlineForm
           tag="DIRECT FOUNDER INQUIRY"
-          title="Request a quote or book a consultation."
+          title="Request a quote or consultation."
         />
       </div>
     </>

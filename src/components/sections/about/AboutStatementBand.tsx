@@ -55,7 +55,7 @@ export default function AboutStatementBand({
   tag = "DIGITAL-GROWTH STUDIO",
   title = "Direct collaboration with founder Jakai Flagg. Built to connect the whole inquiry path.",
   description = "Based in South Florida and partnering with service businesses nationwide. Instead of handing you an isolated website, Kyzyne aligns design, search visibility, customer follow-up, and marketing around one practical goal: turning visits into qualified inquiries.",
-  button = { text: "Book a Consultation", href: "#contact" },
+  button = { text: "Request a Consultation", href: "#contact" },
   visionTag = "CONNECTED FOCUS",
   items = [{ title: "WEBSITES" }, { title: "SEO" }, { title: "CRM FOLLOW-UP" }, { title: "MARKETING" }],
   line = "✦ Precision becoming presence.",

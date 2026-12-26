@@ -50,10 +50,10 @@ export default function LoaderWordmarkHandoff({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden lg:justify-end lg:pr-[10vw]"
+      className="pointer-events-none absolute inset-0 z-0 flex items-start justify-end overflow-hidden pt-20 pr-3 opacity-20 sm:pt-24 sm:pr-6 sm:opacity-30 lg:items-center lg:pt-8 lg:pr-[4vw] lg:opacity-55"
     >
       <div
-        className="relative flex items-center justify-center w-[290px] h-[190px] sm:w-[380px] sm:h-[240px] lg:w-[440px] lg:h-[280px]"
+        className="relative flex items-center justify-center w-[210px] h-[140px] sm:w-[290px] sm:h-[185px] lg:w-[390px] lg:h-[245px]"
         style={{ perspective: "1000px" }}
       >
         {/* Orbit SVG & Accent Line Tracing */}
@@ -133,7 +133,7 @@ export default function LoaderWordmarkHandoff({
 
         {/* Central White KYZYNE Wordmark */}
         <div className="relative z-10 flex items-center justify-center pointer-events-none select-none">
-          <span className="font-sans font-light tracking-[0.3em] text-[length:clamp(1.75rem,1.2rem+2vw,2.75rem)] text-white uppercase drop-shadow-[0_2px_14px_rgba(255,255,255,0.3)]">
+          <span className="font-sans font-light tracking-[0.28em] text-[length:clamp(1.25rem,0.95rem+1.6vw,2.25rem)] text-white/75 uppercase drop-shadow-[0_2px_10px_rgba(255,255,255,0.16)]">
             {brand}
           </span>
         </div>
