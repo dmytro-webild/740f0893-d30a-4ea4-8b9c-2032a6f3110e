@@ -173,13 +173,13 @@ const DEFAULT_ITEMS: CaseStudy[] = [
         label: "Ceramic Coating & Studio Process",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/hairdresser-cutting-man-s-hair-barber-shop_23-2149186470.jpg",
-        alt: "glossy car paint reflection bright detailing inspection lamp garage",
+        src: "https://img.b2bpic.net/free-photo/modern-laptop-with-blank-white-screen-isolated-black-background-close-up_169016-63906.jpg",
+        alt: "Modern laptop with blank white screen isolated on black background Close up",
         label: "Inspection Lighting & Tooling",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/hairdresser-cutting-man-s-hair-barber-shop_23-2149186470.jpg",
-        alt: "luxury sports car clean leather interior detailing studio",
+        src: "https://img.b2bpic.net/free-photo/modern-laptop-with-blank-white-screen-isolated-black-background-close-up_169016-63906.jpg",
+        alt: "Modern laptop with blank white screen isolated on black background Close up",
         label: "Finished Vehicle & Delivery View",
       },
     ],
