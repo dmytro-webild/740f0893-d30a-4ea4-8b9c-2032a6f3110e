@@ -37,8 +37,6 @@ type PricingScopeColumnsProps = {
   className?: string;
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 const DEFAULT_PLANS: Plan[] = [
   {
     title: "Starter Site",
@@ -150,21 +148,20 @@ export default function PricingScopeColumns({
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
             <BlurReveal
-              key={index}
+              key={item.title}
               as="article"
               delay={(index % 3) * 0.1}
               className={`flex h-full flex-col gap-6 border bg-card p-6 lg:p-8 text-foreground ${item.highlighted ? "border-foreground shadow-lg" : "border-border"}`}
             >
               <div className="flex flex-col gap-2">
-                <div className="flex items-baseline justify-between gap-4">
+                <div className="flex items-center justify-between gap-3">
                   <h3 className="min-w-0 text-[length:var(--text-h3)] font-light text-foreground [overflow-wrap:anywhere]">{item.title}</h3>
-                  <p className="shrink-0 whitespace-nowrap font-mono text-[length:var(--text-label)] text-muted-foreground">{`[ ${pad(index + 1)} ]`}</p>
+                  {item.badge && (
+                    <span className="shrink-0 rounded-full border border-white bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-black">
+                      {item.badge}
+                    </span>
+                  )}
                 </div>
-                {item.badge && (
-                  <span className="self-start rounded-full border border-white bg-white px-2.5 py-0.5 font-mono text-[length:var(--text-label)] font-semibold tracking-wider text-black">
-                    {item.badge}
-                  </span>
-                )}
               </div>
 
               {item.price && (
@@ -179,8 +176,8 @@ export default function PricingScopeColumns({
 
               {item.specs && item.specs.length > 0 && (
                 <ul className="flex flex-col border-t border-border mt-auto pt-4">
-                  {item.specs.map((spec, s) => (
-                    <li key={s} className="flex flex-col gap-1 border-b border-border/60 py-2.5 text-[length:var(--text-small)]">
+                  {item.specs.map((spec) => (
+                    <li key={spec.label} className="flex flex-col gap-1 border-b border-border/60 py-2.5 text-[length:var(--text-small)]">
                       <p className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">{spec.label}</p>
                       <p className="text-foreground">{spec.value}</p>
                     </li>
@@ -211,6 +208,11 @@ export default function PricingScopeColumns({
           ))}
         </div>
 
+        <BlurReveal delay={0.15} className="border border-border bg-card/70 px-5 py-4 text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
+          <span className="font-mono uppercase text-[length:var(--text-label)] text-foreground mr-2">Optional &amp; Separately Scoped:</span>
+          Ongoing SEO campaigns, CRM integrations and automated follow-up, marketing campaigns, custom booking tools, e-commerce, and full copywriting are quoted separately based on your goals.
+        </BlurReveal>
+
         {carePlans && carePlans.length > 0 && (
           <div className="flex flex-col gap-6 border-t border-border pt-8">
             <div className="flex flex-col gap-1.5">
@@ -227,14 +229,14 @@ export default function PricingScopeColumns({
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {carePlans.map((plan, index) => (
                 <BlurReveal
-                  key={index}
+                  key={plan.title}
                   as="article"
                   delay={0.1 + index * 0.1}
                   className="flex h-full flex-col justify-between gap-5 border border-border bg-card p-6 lg:p-8 text-foreground"
                 >
                   <div className="flex flex-col gap-3">
                     <div className="flex items-baseline justify-between gap-4 border-b border-border pb-3">
-                      <h3 className="text-[length:var(--text-h3)] font-light text-foreground">{plan.title}</h3>
+                      <h4 className="text-[length:var(--text-h3)] font-light text-foreground">{plan.title}</h4>
                       <div className="flex items-baseline gap-1">
                         <span className="text-[length:var(--text-h2)] font-light tracking-[-0.035em] text-foreground">{plan.price}</span>
                         {plan.period && <span className="font-mono text-[length:var(--text-small)] text-muted-foreground">{plan.period}</span>}
@@ -245,9 +247,9 @@ export default function PricingScopeColumns({
 
                   {plan.features && plan.features.length > 0 && (
                     <ul className="flex flex-col border-t border-border pt-3 gap-2">
-                      {plan.features.map((feat, f) => (
-                        <li key={f} className="flex items-center gap-2 text-[length:var(--text-small)] text-foreground">
-                          <span className="text-muted-foreground font-mono text-[length:var(--text-label)]">✦</span>
+                      {plan.features.map((feat) => (
+                        <li key={feat} className="flex items-center gap-2 text-[length:var(--text-small)] text-foreground">
+                          <span className="text-accent font-mono text-[length:var(--text-label)]" aria-hidden="true">✦</span>
                           <span>{feat}</span>
                         </li>
                       ))}

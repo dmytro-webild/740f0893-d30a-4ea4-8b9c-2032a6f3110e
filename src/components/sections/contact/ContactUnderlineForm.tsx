@@ -111,7 +111,7 @@ export default function ContactUnderlineForm({
           )}
           <BlurReveal as="h2" words={title} delay={0.05} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
           <BlurReveal as="p" delay={0.1} className="max-w-[65ch] text-balance text-[length:var(--text-body)] text-muted-foreground font-sans">
-            Work directly with Jakai. You’ll get the scope and price in writing before paying a deposit.
+            Work directly with Jakai to request a quote or book a consultation. You’ll get the scope and price in writing before paying a deposit.
           </BlurReveal>
         </div>
 
@@ -129,10 +129,10 @@ export default function ContactUnderlineForm({
                   </p>
                   {packages[activePackage] && (
                     <div className="flex flex-col gap-0.5 text-left sm:text-right">
-                      <div style={{ fontSize: "13px", color: "#FFFFFF" }} className="font-mono font-medium">
+                      <div className="font-mono text-[length:var(--text-label)] font-medium text-foreground">
                         Selected: {packages[activePackage].name}
                       </div>
-                      <div style={{ fontSize: "12px", color: "#9AA3A2" }} className="font-mono">
+                      <div className="font-mono text-xs text-muted-foreground">
                         Tap another package to change.
                       </div>
                     </div>
@@ -259,33 +259,34 @@ export default function ContactUnderlineForm({
           <div className="lg:col-span-4 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-border pt-8 lg:pt-0 lg:pl-8 font-mono text-[length:var(--text-label)]">
             <div className="flex flex-col gap-6">
               <div>
-                <h4 className="uppercase text-muted-foreground">Founder Contact</h4>
+                <h3 className="font-mono text-[length:var(--text-label)] font-normal uppercase text-muted-foreground">Founder Contact</h3>
                 <p className="mt-1 font-heading text-[length:var(--text-h3)] text-foreground font-light">Jakai Flagg</p>
-                <p className="text-muted-foreground">Lead Design Engineer</p>
+                <p className="text-muted-foreground">Founder &amp; Lead Design Engineer</p>
               </div>
 
               <div>
-                <h4 className="uppercase text-muted-foreground">Studio Email</h4>
+                <h3 className="font-mono text-[length:var(--text-label)] font-normal uppercase text-muted-foreground">Studio Email</h3>
                 <a href="mailto:Kyzyne.studio@gmail.com" className="mt-1 block text-foreground hover:underline break-all sm:break-normal">
                   Kyzyne.studio@gmail.com
                 </a>
               </div>
 
               <div>
-                <h4 className="uppercase text-muted-foreground">Direct Phone</h4>
+                <h3 className="font-mono text-[length:var(--text-label)] font-normal uppercase text-muted-foreground">Direct Phone</h3>
                 <a href="tel:2408020625" className="mt-1 block text-foreground hover:underline">
                   240-802-0625
                 </a>
               </div>
 
               <div>
-                <h4 className="uppercase text-muted-foreground">Studio HQ</h4>
-                <p className="mt-1 text-muted-foreground">South Florida · Partnering with ambitious local businesses nationwide</p>
+                <h3 className="font-mono text-[length:var(--text-label)] font-normal uppercase text-muted-foreground">Studio HQ</h3>
+                <p className="mt-1 text-muted-foreground">South Florida · Serving businesses nationwide</p>
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-border text-muted-foreground">
+            <div className="mt-8 pt-6 border-t border-border text-muted-foreground space-y-1">
               <p>Direct responses within 24 hours.</p>
+              <p className="font-sans text-xs">No automated bookings are confirmed here—every consultation and quote is followed up directly by email or phone.</p>
             </div>
           </div>
         </div>

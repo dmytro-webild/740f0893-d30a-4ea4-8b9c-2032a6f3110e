@@ -22,111 +22,123 @@ const DEFAULT_ITEMS: CaseStudy[] = [
   {
     title: "BLVCK CHAIR",
     category: "Grooming / Appointments",
-    tagline: "High-Contrast Editorial Barber Lounge",
-    description: "Monochrome booking experience built to convert walk-ins into high-frequency VIP members.",
-    rationale: "Eliminates scheduling friction for discerning clients while establishing an unshakeable luxury brand aesthetic.",
-    intendedAction: "VIP Seat Reservation & Membership Tier Selection",
-    imageSrc: "https://img.b2bpic.net/free-photo/close-up-details-hairdresser-salon_23-2149205862.jpg",
-    imageAlt: "Close up details of hairdresser salon",
+    tagline: "Editorial Barber Lounge & Appointment Flow",
+    description: "Refined booking experience built to present grooming services clearly and guide clients straight into an appointment.",
+    rationale: "Reduces back-and-forth scheduling by grouping services, barber craft, and appointment timing in one focused flow.",
+    intendedAction: "Appointment Selection & Lounge Inquiry",
+    problem: "Walk-in and social-media prospects often drop off when pricing, services, and how to reserve a chair are scattered across DMs.",
+    solution: "A high-contrast, mobile-first service showcase that presents cuts, grooming tiers, and lounge standards with one clear booking path.",
+    customerJourney: "Discover lounge → review services and craft → pick a preferred appointment option → submit inquiry or booking request.",
+    keyFeature: "Structured service cards paired with mobile-friendly appointment routing.",
+    practicalValue: "Helps prospective clients understand value before arriving and cuts repetitive scheduling messages.",
+    imageSrc: "https://img.b2bpic.net/free-photo/hairdresser-cutting-man-s-hair-barber-shop_23-2149186470.jpg",
+    imageAlt: "Hairdresser cutting a mans hair at the barber shop",
     badge: "Concept Build",
     clientType: "Boutique Grooming Studio",
-    impactMetric: "+42% Recurring VIP Member Conversions",
-    phoneSrc: "https://img.b2bpic.net/free-photo/close-up-details-hairdresser-salon_23-2149205862.jpg",
-    desktopSrc: "https://img.b2bpic.net/free-photo/brown-vintage-leather-chair-stylish-barber-shop_627829-6180.jpg",
+    phoneSrc: "https://img.b2bpic.net/free-photo/hairdresser-getting-ready-their-clients_23-2149205931.jpg",
+    desktopSrc: "https://img.b2bpic.net/free-photo/close-up-man-hair-salon_23-2149220551.jpg",
     images: [
       {
-        src: "https://img.b2bpic.net/free-photo/illustrator-tools-arrangement-still-life_23-2150174529.jpg",
-        alt: "Illustrator tools arrangement still life",
-        label: "01 / Primary Digital Flagship & Booking Hero",
+        src: "https://img.b2bpic.net/free-photo/young-man-posing-near-mirror_171337-16538.jpg",
+        alt: "Young Man posing near the mirror",
+        label: "Booking Hero & Lounge Overview",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/empty-professional-psychotherapy-office-with-modern-couch-furniture_482257-124895.jpg",
-        alt: "Empty professional psychotherapy office with a modern couch and furniture",
-        label: "02 / Service Scope & Craftsmanship Detail",
+        src: "https://img.b2bpic.net/free-photo/flat-lay-composition-shaving-objects_23-2148121968.jpg",
+        alt: "Flat lay composition of shaving objects",
+        label: "Service Craft & Grooming Detail",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/it-employees-startup-office-working-computer-desks_482257-125003.jpg",
-        alt: "IT employees in startup office working at computer desks",
-        label: "03 / Studio Atmosphere & VIP Lounge",
+        src: "https://img.b2bpic.net/free-photo/close-up-hairdresser-using-scissors_23-2149141721.jpg",
+        alt: "Close up hairdresser using scissors",
+        label: "Appointment Experience",
       },
       {
-        src: "https://img.b2bpic.net/free-vector/gradient-brand-manual-presentation_23-2149851331.jpg",
-        alt: "Gradient brand manual presentation",
-        label: "04 / VIP Client Experience & Membership View",
+        src: "https://img.b2bpic.net/free-photo/barber-wallpaper-background-with-tools-job-career-concept_53876-148092.jpg",
+        alt: "Barber wallpaper background with tools, job and career concept",
+        label: "Lounge Atmosphere & Membership View",
       },
     ],
   },
   {
     title: "FORGE Athletic",
     category: "Fitness / Memberships",
-    tagline: "Architectural Performance Club",
-    description: "High-contrast membership showcase and digital identity for elite athletic training facility.",
-    rationale: "Positions local training facility as an elite regional athletic club, maximizing membership conversion rates.",
-    intendedAction: "Private Assessment Booking & Membership Enrollment",
-    imageSrc: "https://img.b2bpic.net/free-photo/coworkers-office-with-architecture-plans-computer_329181-12346.jpg",
-    imageAlt: "Coworkers at office with architecture plans and a computer",
+    tagline: "Modern Strength Training Club",
+    description: "Focused membership showcase and intro-assessment path designed for a serious local strength facility.",
+    rationale: "Communicates equipment quality, coaching focus, and how to start—turning curious locals into scheduled gym tours.",
+    intendedAction: "Assessment Booking & Membership Inquiry",
+    problem: "Prospective members hesitate to join when websites feel generic or hide what the training floor and coaching actually look like.",
+    solution: "Authentic facility visuals paired with straightforward program summaries and a friction-free intro-assessment request.",
+    customerJourney: "Explore training space → compare programs → book an intro assessment → receive direct follow-up.",
+    keyFeature: "Program clarity blocks with a single, low-friction assessment inquiry path.",
+    practicalValue: "Attracts better-fit inquiries by setting clear expectations about the facility and coaching style up front.",
+    imageSrc: "https://img.b2bpic.net/free-photo/abstract-blur-defocus-fitness-equipment-gym-interior_74190-8926.jpg",
+    imageAlt: "Abstract blur and defocus fitness equipment in gym interior",
     badge: "Concept Build",
-    clientType: "Elite Athletic Training Facility",
-    impactMetric: "+3.5x High-Tier Membership Inquiries",
-    phoneSrc: "https://img.b2bpic.net/free-photo/muscular-man-lifting-dumbbells_23-2147688206.jpg",
-    desktopSrc: "https://img.b2bpic.net/free-photo/athlete-with-barbell-swings-his-arms-gym-sport-lifestyle_169016-58380.jpg",
+    clientType: "Strength & Performance Gym",
+    phoneSrc: "https://img.b2bpic.net/free-photo/young-athletic-man-listing-barbell-while-having-weight-training-health-club_637285-2473.jpg",
+    desktopSrc: "https://img.b2bpic.net/free-photo/rows-metal-dumbbells-rack-gym-sport-club-weight-training-equipment_1439-5.jpg",
     images: [
       {
-        src: "https://img.b2bpic.net/free-photo/athlete-with-barbell-swings-his-arms-gym-sport-lifestyle_169016-58380.jpg",
-        alt: "An athlete with a barbell swings his arms in the gym",
-        label: "01 / Membership Showcase & Assessment Hero",
+        src: "https://img.b2bpic.net/free-photo/fit-woman-man-gym-full-shot_23-2149734688.jpg",
+        alt: "Fit woman and man at gym full shot",
+        label: "Membership Showcase & Assessment Hero",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/high-angle-children-s-desk-with-calculator-laptop_23-2149025222.jpg",
-        alt: "High angle of childrens desk with calculator and laptop",
-        label: "02 / Performance Equipment & Iron Rig Detail",
+        src: "https://img.b2bpic.net/free-photo/kettlebell-shaker-bottle-concrete-floor-fitness-training_84443-91479.jpg",
+        alt: "Kettlebell and shaker bottle on concrete floor for fitness training",
+        label: "Strength Equipment & Rig Detail",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/side-view-woman-garage-sale_23-2150574510.jpg",
-        alt: "Side view woman at garage sale",
-        label: "03 / High-Intensity Program & Coaching View",
+        src: "https://img.b2bpic.net/free-photo/view-woman-helping-man-exercise-gym_52683-98093.jpg",
+        alt: "View of woman helping man exercise at the gym",
+        label: "Coaching & Program View",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/top-view-perfumes-arrangement_23-2149234323.jpg",
-        alt: "Top view perfumes arrangement",
-        label: "04 / Training Grounds & Facility Layout",
+        src: "https://img.b2bpic.net/free-photo/close-up-details-hairdresser-salon_23-2149205862.jpg",
+        alt: "wide shot modern dark strength gym interior dumbbells turf racks moody lighting",
+        label: "Training Grounds & Facility Layout",
       },
     ],
   },
   {
     title: "EMBER",
     category: "Dining / Reservations",
-    tagline: "Sensory Culinary Destination",
-    description: "Cinematic digital showroom with immersive venue highlights and automated table reservation routing.",
-    rationale: "Immerses guests in atmosphere prior to arrival, driving high-margin private party bookings and weekend table reservations.",
-    intendedAction: "Table Reservation & Private Event Inquiry Routing",
-    imageSrc: "https://img.b2bpic.net/free-photo/middle-aged-hispanic-business-people_23-2151099207.jpg",
-    imageAlt: "Middle aged hispanic business people",
+    tagline: "Wood-Fired Dining & Private Events",
+    description: "Warm, atmospheric restaurant concept pairing credible dining photography with clear table and private-event inquiry paths.",
+    rationale: "Shows the room, menu craft, and beverage program clearly so guests can decide quickly and inquire about group dining.",
+    intendedAction: "Table Reservation & Private Event Inquiry",
+    problem: "Diners checking on mobile leave quickly when menus are hard to read or private-event inquiries require digging for an email.",
+    solution: "A clean editorial presentation of the dining room, plated food, and bar paired with prominent reservation and event inquiry actions.",
+    customerJourney: "Browse atmosphere and dishes → check dining & private-event details → tap to reserve or send an event inquiry.",
+    keyFeature: "Dedicated split between everyday table reservations and private-event inquiries.",
+    practicalValue: "Simplifies group inquiries by capturing event details early and keeps mobile guests moving toward a table.",
+    imageSrc: "https://img.b2bpic.net/free-photo/there-are-glasses-wine-water-table-with-white-cloth-are-ready-dining_613910-3428.jpg",
+    imageAlt: "There are glasses for wine and water on the table with white cloth are ready for dining.",
     badge: "Concept Build",
-    clientType: "High-End Culinary Restaurant",
-    impactMetric: "Fully Booked Weekend Private Dining Slots",
-    phoneSrc: "https://img.b2bpic.net/free-photo/dessert-with-strawberry-cafe_181624-26180.jpg",
-    desktopSrc: "https://img.b2bpic.net/free-photo/delicious-smoke-cooked-food_23-2151259634.jpg",
+    clientType: "Contemporary Restaurant",
+    phoneSrc: "https://img.b2bpic.net/free-photo/grilled-beef-steaks-with-spices-herbs-black-slate-black-background-ai-generative_123827-23820.jpg",
+    desktopSrc: "https://img.b2bpic.net/free-photo/christmas-table-living-room-with-objects-holiday-decor-new-year-eve-concept_132075-11240.jpg",
     images: [
       {
-        src: "https://img.b2bpic.net/free-photo/top-view-cup-coffee-with-watercolors_23-2148563646.jpg",
-        alt: "Top view cup of coffee with watercolors",
-        label: "01 / Culinary Showcase & Reservation Hero",
+        src: "https://img.b2bpic.net/free-photo/restaurant-interior_1127-3394.jpg",
+        alt: "Restaurant interior",
+        label: "Dining Showcase & Reservation Hero",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/white-board-office-from-close-perspective_1153-3801.jpg",
-        alt: "White board in the office from close perspective",
-        label: "02 / Kitchen Craft & Wood-Fired Preparation",
+        src: "https://img.b2bpic.net/free-photo/front-view-delicious-food-concept_23-2148510924.jpg",
+        alt: "Front view of delicious food concept",
+        label: "Wood-Fired Kitchen Craft",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/interior-designer-working-out-office_23-2150379234.jpg",
-        alt: "Interior designer working out of the office",
-        label: "03 / Mixology & Beverage Program Highlight",
+        src: "https://img.b2bpic.net/free-photo/refreshing-fruity-drink-table_23-2148667960.jpg",
+        alt: "Refreshing fruity drink on table",
+        label: "Beverage & Bar Program",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/still-life-graphic-design-studio_23-2151320714.jpg",
-        alt: "Still life of graphic design studio",
-        label: "04 / Venue Atmosphere & Private Event Suite",
+        src: "https://img.b2bpic.net/free-photo/wine-glass_74190-3487.jpg",
+        alt: "Wine glass",
+        label: "Private Dining & Event Space",
       },
     ],
   },
@@ -134,43 +146,47 @@ const DEFAULT_ITEMS: CaseStudy[] = [
     title: "ShineLine Detail Co.",
     category: "Detailing / Quotes",
     tagline: "Exotic Paint Correction & Ceramic Studio",
-    description: "Bespoke digital quotes engine and high-resolution craftsmanship gallery for luxury automotive detailers.",
-    rationale: "A self-initiated concept exploring how a detailing studio could turn service tiers into a clear quote request.",
-    intendedAction: "Custom Quote Request & Vehicle Scheduling",
-    imageSrc: "https://img.b2bpic.net/free-photo/cropped-shot-female-hands-drawing-digital-graphic-tablet-with-pen-sitting-with-cup-coffee-o_1258-137867.jpg",
-    imageAlt: "Cropped shot of female hands drawing on digital graphic tablet with pen sitting with cup of coffee o",
-    badge: "Concept Build",
-    clientType: "Luxury Automotive Workshop",
-    impactMetric: "+68% Higher Average Ticket Value",
-    phoneSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193578.jpg",
-    desktopSrc: "https://img.b2bpic.net/free-photo/man-car-service-doing-car-ceramic-procedure_1303-29063.jpg",
+    description: "Interactive mobile quote concept built to show how a detailing business can collect cleaner quote requests up front.",
+    rationale: "A self-initiated concept exploring how a detailing studio turns service tiers into a structured, ready-to-reply quote request.",
+    intendedAction: "Interactive Sample Quote Flow (Demo Only)",
+    problem: "Messages like “How much for a detail?” force owners to chase vehicle details, condition, and ZIP code before giving a ballpark.",
+    solution: "A guided service-tier selector and sample quote builder that structures service, vehicle, and ZIP code in the first message.",
+    customerJourney: "Compare detailing tiers → select service(s) → enter sample vehicle & ZIP → preview the structured quote request.",
+    keyFeature: "Live interactive sample quote builder (runs locally as a demo—nothing is sent).",
+    practicalValue: "Shows prospects how structured forms save reply time and turn casual clicks into actionable local leads.",
+    imageSrc: "https://img.b2bpic.net/free-photo/soft-vintage-gradient-blur-background-with-pastel-colored-well-use-as-studio-room-product-presentation-banner_1258-71588.jpg",
+    imageAlt: "A soft vintage gradient blur background with a pastel colored well use as studio room, product presentation and banner",
+    badge: "Interactive Concept",
+    clientType: "Automotive Detailing Studio",
+    phoneSrc: "https://img.b2bpic.net/free-photo/close-up-details-hairdresser-salon_23-2149205862.jpg",
+    desktopSrc: "https://img.b2bpic.net/free-photo/man-washing-his-car-garage_1157-26075.jpg",
     images: [
       {
-        src: "https://img.b2bpic.net/free-photo/cropped-shot-female-hands-drawing-digital-graphic-tablet-with-pen-sitting-with-cup-coffee-o_1258-137867.jpg",
-        alt: "Cropped shot of female hands drawing on digital graphic tablet with pen sitting with cup of coffee o",
-        label: "01 / Mobile Quote Flow & Paint Correction",
+        src: "https://img.b2bpic.net/free-photo/photo-infiniti-g37-coupe-parking_158538-24745.jpg",
+        alt: "Photo of Infiniti G37 coupe at the parking",
+        label: "Mobile Quote Flow & Paint Correction",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/aesthetic-abstract-chromatography-background-blue-tone_53876-129346.jpg",
-        alt: "Aesthetic abstract chromatography background in blue tone",
-        label: "02 / Desktop Ceramic Coating & Workshop View",
+        src: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193579.jpg",
+        alt: "Close up on car care process",
+        label: "Ceramic Coating & Studio Process",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/studio-with-props-photography_23-2148885663.jpg",
-        alt: "Studio with props for photography",
-        label: "03 / Studio Craftsmanship & Inspection Lighting",
+        src: "https://img.b2bpic.net/free-photo/man-polish-car-garage_1157-26059.jpg",
+        alt: "Man polish a car in a garage",
+        label: "Inspection Lighting & Tooling",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/concentrated-male-worker-stylish-office_23-2147689383.jpg",
-        alt: "Concentrated male worker in stylish office",
-        label: "04 / Showroom Delivery & Finished Vehicle Gallery",
+        src: "https://img.b2bpic.net/free-photo/beautiful-car-interior-clean-up-service_23-2149212262.jpg",
+        alt: "Beautiful car at interior clean up service",
+        label: "Finished Vehicle & Delivery View",
       },
     ],
   },
 ];
 
 export default function GalleryWordPanels({
-  label = "FLAGSHIP WORK",
+  label = "CONCEPT SHOWCASE",
   title = "Concept Builds",
   items = DEFAULT_ITEMS,
   ariaLabel,
@@ -260,7 +276,7 @@ export default function GalleryWordPanels({
     };
   }, [selectedCase, lenis]);
 
-  /* Keyboard accessibility & focus trapping: Escape key closes modal */
+  /* Event listener so hero / other CTAs can open ShineLine demo directly */
   useEffect(() => {
     const handleOpenShineLine = () => {
       const shineLine = items.find((item) => item.title.includes("ShineLine")) ?? items[3];
@@ -272,6 +288,7 @@ export default function GalleryWordPanels({
     return () => window.removeEventListener("kyzyne:open-shineline", handleOpenShineLine);
   }, [items]);
 
+  /* Keyboard accessibility & focus trapping: Escape key closes modal */
   useEffect(() => {
     if (!selectedCase) return;
 
@@ -313,12 +330,12 @@ export default function GalleryWordPanels({
     {
       src: selectedCase?.imageSrc ?? "",
       alt: selectedCase?.imageAlt ?? selectedCase?.title ?? "",
-      label: "01 / Primary View",
+      label: "Primary View",
     },
   ];
 
   return (
-    <section data-drift="hero" aria-label={ariaLabel ?? "Selected work"} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
+    <section data-drift="hero" aria-label={ariaLabel ?? "Concept builds"} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
       <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 lg:p-8 backdrop-blur-[14px]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between border-b border-border pb-6">
           <div>
@@ -330,7 +347,7 @@ export default function GalleryWordPanels({
             <BlurReveal as="h2" words={title} delay={0.05} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
           </div>
           <BlurReveal delay={0.15} className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">
-            3D Interactive Photo Ring · <span className="hidden sm:inline">Click any project to explore</span><span className="sm:hidden">Tap any project to explore</span>
+            Self-Initiated Concepts · <span className="hidden sm:inline">Select any build to explore</span><span className="sm:hidden">Tap any build to explore</span>
           </BlurReveal>
         </div>
 
@@ -350,34 +367,37 @@ export default function GalleryWordPanels({
                 }}
                 role="button"
                 tabIndex={0}
-                aria-label="Open ShineLine Detail Co. interactive preview"
+                aria-label="Open ShineLine Detail Co. interactive concept demo"
                 className="group relative cursor-pointer border border-border bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-5 sm:p-6 transition-all duration-300 hover:border-foreground/50 hover:bg-foreground/[0.03] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                <div className="mx-auto max-w-[720px] flex flex-col sm:flex-row items-center gap-6">
-                  {/* Mobile Screenshot Frame */}
+                <div className="mx-auto max-w-[760px] flex flex-col sm:flex-row items-center gap-6">
+                  {/* Mobile Preview Frame */}
                   <div className="relative shrink-0 w-full sm:w-[240px] aspect-[9/16] rounded-2xl border-2 border-border bg-background shadow-lg overflow-hidden flex flex-col group-hover:border-foreground/50 transition-colors">
                     <div className="h-4 w-full bg-background border-b border-border flex justify-center items-center shrink-0">
                       <div className="w-8 h-1 rounded-full bg-muted-foreground/30"></div>
                     </div>
                     <img
                       src={shineLine.phoneSrc ?? shineLine.images?.[0]?.src ?? shineLine.imageSrc}
-                      alt={shineLine.images?.[0]?.alt ?? shineLine.imageAlt ?? "ShineLine Detail Co. Mobile Quote Flow"}
+                      alt={shineLine.images?.[0]?.alt ?? shineLine.imageAlt ?? "ShineLine Detail Co. mobile detailing preview"}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
 
                   {/* Info & Call to Action */}
-                  <div className="flex flex-col justify-between flex-1 gap-3 text-center sm:text-left w-full">
+                  <div className="flex flex-col justify-between flex-1 gap-4 text-center sm:text-left w-full">
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                        <span className="font-mono text-[10px] uppercase tracking-widest bg-foreground/10 text-foreground px-2.5 py-0.5 rounded border border-foreground/20">
+                        <span className="font-mono text-[11px] uppercase tracking-wider bg-foreground/10 text-foreground px-2.5 py-0.5 rounded border border-foreground/20">
                           Interactive concept · Mobile detailing
                         </span>
                       </div>
-                      <h3 className="font-heading text-[length:var(--text-h3)] font-light text-[#FFFFFF]">
+                      <h3 className="font-heading text-[length:var(--text-h3)] font-light text-foreground">
                         {shineLine.title}
                       </h3>
-                      
+                      <p className="font-sans text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
+                        Walk through a sample quote experience built for mobile visitors—ideal to explore solo or during a call. Uses demo data only; nothing is sent.
+                      </p>
+
                       {/* Before / After comparison */}
                       <div className="grid grid-cols-1 gap-2 pt-1 font-sans text-xs text-left">
                         <div className="p-2.5 rounded bg-background/60 border border-border/60 text-muted-foreground leading-relaxed">
@@ -385,18 +405,21 @@ export default function GalleryWordPanels({
                           “How much for a detail?”
                         </div>
                         <div className="p-2.5 rounded bg-foreground/[0.06] border border-foreground/20 text-foreground leading-relaxed">
-                          <span className="font-mono text-[10px] uppercase text-[#64CFFF] font-medium block mb-0.5">After</span>
+                          <span className="font-mono text-[10px] uppercase text-accent font-medium block mb-0.5">After</span>
                           Service, vehicle, and ZIP code in the first message.
                         </div>
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-border/50 flex items-center justify-center sm:justify-start">
+                    <div className="pt-3 border-t border-border/50 flex flex-wrap items-center justify-center sm:justify-start gap-3">
                       <span className="btn-secondary inline-flex items-center gap-2 px-5 py-2 text-xs font-mono uppercase tracking-wider text-foreground group-hover:bg-foreground group-hover:text-background transition-colors">
-                        <span>Try a sample quote</span>
-                        <svg className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <span>Explore Demo</span>
+                        <svg aria-hidden="true" className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
+                      </span>
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                        Sample data only
                       </span>
                     </div>
                   </div>
@@ -406,17 +429,17 @@ export default function GalleryWordPanels({
           );
         })()}
 
-        {/* 3D Turning Photo Ring */}
+        {/* Turning Showcase Carousel */}
         <div className="py-4">
           <PerspectiveTiles
             items={items}
             onSelect={(item) => handleSelectCase(item)}
-            ariaLabel="Interactive Concept Builds 3D Ring"
+            ariaLabel="Interactive Concept Builds Carousel"
           />
         </div>
       </div>
 
-      {/* Expandable Concept Build Breakdown Modal */}
+      {/* Concept Build Walkthrough Modal */}
       <AnimatePresence>
         {selectedCase && (
           <motion.div
@@ -428,6 +451,9 @@ export default function GalleryWordPanels({
           >
             <motion.div
               ref={modalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="concept-modal-title"
               tabIndex={-1}
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -439,7 +465,7 @@ export default function GalleryWordPanels({
               className="relative kit-glass w-full max-w-5xl h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain p-4 sm:p-6 lg:p-10 text-foreground shadow-2xl border border-border focus:outline-none"
               style={{ overscrollBehavior: "contain" }}
             >
-              {/* Obvious Close Button */}
+              {/* Close Button */}
               <button
                 ref={closeButtonRef}
                 type="button"
@@ -447,7 +473,7 @@ export default function GalleryWordPanels({
                 aria-label="Close preview"
                 className="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center gap-2 border border-border bg-background px-3 py-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-widest text-foreground hover:bg-foreground hover:text-background transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground z-10"
               >
-                <span>✕</span>
+                <span aria-hidden="true">✕</span>
                 <span>Close</span>
               </button>
 
@@ -461,9 +487,11 @@ export default function GalleryWordPanels({
                 </span>
               </div>
 
-              <h3 className="mt-4 font-heading text-[length:var(--text-h3)] font-light text-foreground">{selectedCase.title}</h3>
+              <h3 id="concept-modal-title" className="mt-4 font-heading text-[length:var(--text-h3)] font-light text-foreground">{selectedCase.title}</h3>
               <p className="mt-2 text-[length:var(--text-body-lg)] text-muted-foreground font-sans">
-                {selectedCase.title.includes("ShineLine") ? "Request a detailing quote right from your phone." : selectedCase.tagline}
+                {selectedCase.title.includes("ShineLine")
+                  ? "Interactive detailing quote walkthrough using sample data only."
+                  : selectedCase.tagline}
               </p>
 
               {/* Viewport Control Carousel: Phone / Desktop Switches */}
@@ -473,6 +501,7 @@ export default function GalleryWordPanels({
                     <span className="size-2 rounded-full bg-border" />
                     <span className="size-2 rounded-full bg-border" />
                     <span className="size-2 rounded-full bg-border" />
+                    <span className="ml-2 text-[11px] uppercase tracking-wider">Concept Walkthrough · Demo Data</span>
                   </div>
 
                   {/* Labeled Phone vs Desktop Controls */}
@@ -551,7 +580,7 @@ export default function GalleryWordPanels({
                               <div className="size-2.5 rounded-full bg-green-500/80" />
                             </div>
                             <div className="font-mono text-[10px] text-slate-400 bg-[#090B0D] px-3 py-0.5 rounded border border-[#1E293B]">
-                              https://shineline.kyzyne.preview
+                              shineline.kyzyne.preview
                             </div>
                             <div className="w-10" />
                           </div>
@@ -573,8 +602,8 @@ export default function GalleryWordPanels({
                           <div className="w-12 h-1.5 rounded-full bg-muted-foreground/30" />
                         </div>
                         <img
-                          src={selectedCase.phoneSrc ?? currentCaseImages[0]?.src ?? selectedCase.imageSrc}
-                          alt={currentCaseImages[0]?.alt ?? selectedCase.imageAlt ?? `${selectedCase.title} Phone View`}
+                          src={currentCaseImages[activeImageIdx]?.src ?? selectedCase.phoneSrc ?? selectedCase.imageSrc}
+                          alt={currentCaseImages[activeImageIdx]?.alt ?? selectedCase.imageAlt ?? `${selectedCase.title} Phone View`}
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute bottom-2 left-0 right-0 flex justify-center pointer-events-none">
@@ -596,8 +625,8 @@ export default function GalleryWordPanels({
                           <div className="size-2 rounded-full bg-green-400/70" />
                         </div>
                         <img
-                          src={selectedCase.desktopSrc ?? currentCaseImages[1]?.src ?? selectedCase.imageSrc}
-                          alt={currentCaseImages[1]?.alt ?? `${selectedCase.title} Desktop View`}
+                          src={currentCaseImages[activeImageIdx]?.src ?? selectedCase.desktopSrc ?? selectedCase.imageSrc}
+                          alt={currentCaseImages[activeImageIdx]?.alt ?? `${selectedCase.title} Desktop View`}
                           className="w-full h-full object-cover"
                         />
                       </motion.div>
@@ -607,22 +636,23 @@ export default function GalleryWordPanels({
 
                 {/* Thumbnail Strip */}
                 <div className="mt-5 pt-4 border-t border-border">
-                  <div className="flex items-center justify-between mb-3 font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
-                    <span>Concept Imagery Placeholders ({currentCaseImages.length} Views)</span>
-                    <span>Click thumbnail to inspect</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3 font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
+                    <span>Concept Views</span>
+                    <span>Select a frame to inspect</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {currentCaseImages.map((img, idx) => (
                       <button
-                        key={img.src + idx}
+                        key={img.src + img.label}
+                        type="button"
                         onClick={() => {
                           setActiveImageIdx(idx);
                           setDeviceView(idx % 2 === 0 ? "phone" : "desktop");
                         }}
-                        className={`group relative flex flex-col overflow-hidden border text-left transition-all duration-200 cursor-pointer ${
+                        className={`group relative flex flex-col overflow-hidden border text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${
                           activeImageIdx === idx
                             ? "border-foreground ring-1 ring-foreground bg-foreground/5"
-                            : "border-border opacity-70 hover:opacity-100 hover:border-foreground/50"
+                            : "border-border opacity-75 hover:opacity-100 hover:border-foreground/50"
                         }`}
                       >
                         <div className="aspect-[16/10] w-full overflow-hidden relative">
@@ -631,12 +661,9 @@ export default function GalleryWordPanels({
                             alt={img.alt}
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           />
-                          <div className="absolute top-1.5 left-1.5 font-mono text-[9px] uppercase px-1.5 py-0.5 bg-background/90 text-foreground border border-border">
-                            0{idx + 1}
-                          </div>
                         </div>
                         <div className="p-2 font-mono text-[10px] uppercase truncate text-foreground border-t border-border bg-background">
-                          {img.label.split("/")[1]?.trim() ?? img.label}
+                          {img.label}
                         </div>
                       </button>
                     ))}
@@ -644,31 +671,50 @@ export default function GalleryWordPanels({
                 </div>
               </div>
 
-              <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-border">
-                <div>
-                  <h4 className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-muted-foreground">Strategic Rationale</h4>
-                  <p className="mt-2 text-[length:var(--text-body)] text-foreground leading-relaxed font-sans">{selectedCase.rationale}</p>
+              {/* Structured Client Walkthrough */}
+              <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pt-6 border-t border-border">
+                <div className="border border-border bg-card p-4">
+                  <h4 className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-accent">Business Problem</h4>
+                  <p className="mt-2 text-[length:var(--text-small)] text-foreground leading-relaxed font-sans">
+                    {selectedCase.problem ?? selectedCase.rationale}
+                  </p>
                 </div>
-                <div>
-                  <h4 className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-muted-foreground">Intended Action</h4>
-                  <p className="mt-2 text-[length:var(--text-body)] text-foreground leading-relaxed font-sans">{selectedCase.intendedAction}</p>
+                <div className="border border-border bg-card p-4">
+                  <h4 className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-accent">Solution</h4>
+                  <p className="mt-2 text-[length:var(--text-small)] text-foreground leading-relaxed font-sans">
+                    {selectedCase.solution ?? selectedCase.description}
+                  </p>
+                </div>
+                <div className="border border-border bg-card p-4">
+                  <h4 className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-accent">Customer Journey</h4>
+                  <p className="mt-2 text-[length:var(--text-small)] text-foreground leading-relaxed font-sans">
+                    {selectedCase.customerJourney ?? selectedCase.intendedAction}
+                  </p>
+                </div>
+                <div className="border border-border bg-card p-4">
+                  <h4 className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-accent">Key Feature</h4>
+                  <p className="mt-2 text-[length:var(--text-small)] text-foreground leading-relaxed font-sans">
+                    {selectedCase.keyFeature ?? selectedCase.intendedAction}
+                  </p>
+                </div>
+                <div className="border border-border bg-card p-4 md:col-span-2 lg:col-span-2">
+                  <h4 className="font-mono text-[length:var(--text-label)] uppercase tracking-widest text-accent">Practical Value</h4>
+                  <p className="mt-2 text-[length:var(--text-small)] text-foreground leading-relaxed font-sans">
+                    {selectedCase.practicalValue ?? selectedCase.rationale}
+                  </p>
                 </div>
               </div>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border">
                 <p className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
-                  Concept Build · Designed by Jakai Flagg
+                  Self-Initiated Concept Build · Demo Data Only
                 </p>
                 <button
                   type="button"
                   onClick={handleNavigateToContact}
                   className="btn-primary btn-accent-sweep active:scale-[0.98] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground cursor-pointer"
                 >
-                  <span className="btn-label">
-                    {selectedCase.title.includes("ShineLine")
-                      ? "Work directly with Jakai. Get the scope and price in writing before you pay a deposit."
-                      : "Build Similar Platform For Your Business"}
-                  </span>
+                  <span className="btn-label">Request a Quote for a Similar Build</span>
                 </button>
               </div>
             </motion.div>
@@ -678,4 +724,3 @@ export default function GalleryWordPanels({
     </section>
   );
 }
-

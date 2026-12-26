@@ -13,31 +13,29 @@ type ProcessBentoPanelsProps = {
   className?: string;
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 const DEFAULT_STEPS: Step[] = [
   {
     title: "Discover",
-    description: "Uncovering your business positioning, audience expectations, conversion friction points, and technical scope.",
+    description: "Clarifying your services, local audience, customer questions, and the exact scope—from website pages to optional SEO, CRM, or marketing needs.",
   },
   {
     title: "Shape",
-    description: "Designing asymmetrical layout grids, spatial typography systems, and high-contrast editorial brand direction.",
+    description: "Structuring clear service pages, mobile-first layouts, and an intuitive quote or booking flow that builds trust right away.",
   },
   {
     title: "Build & Refine",
-    description: "Developing clean, high-performance TypeScript code, interactive motion physics, and custom 3D web stages.",
+    description: "Developing clean, responsive code with tested inquiry forms, crawlable service copy, and revisions aligned with your approved scope.",
   },
   {
     title: "Launch & Handover",
-    description: "You own your domain. Your proposal lists the files and accounts included in your handoff and any hosting requirements.",
+    description: "You own your domain. Your proposal lists the files and accounts included in your handoff, any hosting requirements, and optional Care plans.",
   },
 ];
 
 export default function ProcessBentoPanels({
-  tag = "THE FOUR-STEP METHODOLOGY",
+  tag = "HOW WE WORK",
   title = "Our Process.",
-  description = "A deliberate, founder-guided journey from strategy to live digital flagship.",
+  description = "A clear, founder-guided path from discovery to a launched website built to capture and track inquiries.",
   items = DEFAULT_STEPS,
   ariaLabel,
   className,
@@ -98,7 +96,7 @@ export default function ProcessBentoPanels({
           {/* Steps List */}
           <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pl-8 md:pl-0">
             {items.map((item, index) => (
-              <StepCard key={index} item={item} index={index} total={items.length} scrollYProgress={scrollYProgress} reduce={reduce} />
+              <StepCard key={item.title} item={item} index={index} total={items.length} scrollYProgress={scrollYProgress} reduce={reduce} />
             ))}
           </ol>
         </div>
@@ -123,25 +121,24 @@ function StepCard({
   const cardRef = useRef<HTMLLIElement>(null);
 
   const opacity = useTransform(scrollYProgress, (v: number) => (reduce ? 1 : v >= index / total - 0.05 ? 1 : 0.6));
-  const borderOpacity = useTransform(scrollYProgress, (v: number) => (reduce ? 1 : v >= index / total - 0.05 ? 1 : 0.3));
+  const dotOpacity = useTransform(scrollYProgress, (v: number) => (reduce ? 1 : v >= index / total - 0.05 ? 1 : 0.35));
 
   return (
     <motion.li
       ref={cardRef}
       style={{ opacity: reduce ? 1 : opacity }}
-      className="relative flex flex-col gap-4 border border-border bg-card p-5 lg:p-6 transition-all duration-300 hover:border-foreground/50"
+      className="relative flex flex-col gap-4 border border-border bg-card p-5 lg:p-6 transition-colors duration-300 hover:border-foreground/50"
     >
-      {/* Step Node Dot for Mobile / Desktop */}
+      {/* Step header with meaningful step count */}
       <div className="flex items-center justify-between border-b border-border/60 pb-3">
-        <motion.p
-          style={{ opacity: reduce ? 1 : borderOpacity }}
-          className="whitespace-nowrap font-mono text-[length:var(--text-label)] font-semibold text-foreground tracking-wider"
-        >
-          {`[ ${pad(index + 1)} ]`}
-        </motion.p>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.04em] text-foreground">
           Step {index + 1} of {total}
         </span>
+        <motion.span
+          aria-hidden="true"
+          style={{ opacity: reduce ? 1 : dotOpacity }}
+          className="size-1.5 rounded-full bg-accent"
+        />
       </div>
 
       <div className="flex flex-col gap-2 pt-1">

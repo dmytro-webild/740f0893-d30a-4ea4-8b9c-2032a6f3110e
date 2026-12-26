@@ -18,14 +18,18 @@ export default function HomePage() {
         <HeroShapeSplit
           tag="KYZYNE STUDIO — SOUTH FLORIDA"
           title="Make it easier for customers to request a quote."
-          description="Kyzyne builds websites for South Florida service businesses. Show your best work and give customers a clear way to request a quote."
+          description="Kyzyne is a digital-growth studio connecting custom websites, SEO, CRM follow-up, and marketing campaigns—so service businesses get found, earn trust, and capture better inquiries."
           primaryButton={{
             text: "Request a Quote",
             href: "#contact"
           }}
           secondaryButton={{
-            text: "Try the detailing demo",
+            text: "Explore Demo",
             href: "#gallery"
+          }}
+          tertiaryButton={{
+            text: "Book a Consultation",
+            href: "#contact"
           }}
           scrollLabel="Scroll to explore"
           introDelay={0}
@@ -34,26 +38,26 @@ export default function HomePage() {
 
       <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
         <GalleryWordPanels
-          label="FLAGSHIP WORK"
+          label="CONCEPT SHOWCASE"
           title="Concept Builds"
         />
       </div>
 
       <div id="about" data-webild-section="AboutStatementBand" data-webild-section-id="AboutStatementBand-1" data-section="about" className="relative z-[45]">
         <AboutStatementBand
-          tag="FOUNDER-LED STUDIO"
-          title="Direct collaboration with founder Jakai Flagg. Zero agency layers."
-          description="Based in South Florida and serving ambitious local businesses nationwide. We engineer high-converting digital flagships that turn passive visitors into loyal clients."
+          tag="DIGITAL-GROWTH STUDIO"
+          title="Direct collaboration with founder Jakai Flagg. Built to connect the whole inquiry path."
+          description="Based in South Florida and partnering with service businesses nationwide. Instead of handing you an isolated website, Kyzyne aligns design, search visibility, customer follow-up, and marketing around one practical goal: turning visits into qualified inquiries."
           button={{
-            text: "Our process",
-            href: "#process"
+            text: "Book a Consultation",
+            href: "#contact"
           }}
-          visionTag="CORE PHILOSOPHY"
+          visionTag="CONNECTED FOCUS"
           items={[
-            { title: "PRECISION" },
-            { title: "PRESENCE" },
-            { title: "CONVERSION" },
-            { title: "SYSTEMS" }
+            { title: "WEBSITES" },
+            { title: "SEO" },
+            { title: "CRM FOLLOW-UP" },
+            { title: "MARKETING" }
           ]}
           line="✦ Precision becoming presence."
         />
@@ -61,17 +65,17 @@ export default function HomePage() {
 
       <div id="services" data-webild-section="PricingScopeColumns" data-webild-section-id="PricingScopeColumns-1" data-section="services" className="relative z-[45]">
         <PricingScopeColumns
-          tag="TIERED INVESTMENT SCOPE"
+          tag="WEBSITE PACKAGES & SCOPE"
           title="Transparent scope. Direct investment."
-          description="No bloated agency retainers. Every build includes direct founder engineering and responsive optimization. You own your domain. Your proposal lists the files and accounts included in your handoff and any hosting requirements."
+          description="No bloated agency retainers. Every build includes direct founder collaboration and mobile-first optimization. You own your domain. Your proposal lists the files and accounts included in your handoff and any hosting requirements."
         />
       </div>
 
       <div id="process" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="process" className="relative z-[45]">
         <ProcessBentoPanels
-          tag="THE FOUR-STEP METHODOLOGY"
+          tag="HOW WE WORK"
           title="Our Process."
-          description="A deliberate, founder-guided journey from strategy to live digital flagship."
+          description="A clear, founder-guided path from discovery to a launched website built to capture and track inquiries."
         />
       </div>
 
@@ -85,7 +89,7 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45]">
         <ContactUnderlineForm
           tag="DIRECT FOUNDER INQUIRY"
-          title="Request a quote for your project."
+          title="Request a quote or book a consultation."
         />
       </div>
     </>

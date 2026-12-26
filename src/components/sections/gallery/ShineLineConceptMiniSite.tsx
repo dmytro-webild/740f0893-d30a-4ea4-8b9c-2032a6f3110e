@@ -101,12 +101,12 @@ export default function ShineLineConceptMiniSite({
               <span className="text-[#64CFFF] font-mono text-xs font-medium uppercase tracking-widest block">
                 SHINELINE DETAIL CO.
               </span>
-              <h1 className="text-3xl lg:text-4xl font-heading font-light text-[#F4F2EE] leading-[1.15] tracking-[-0.035em] break-words">
+              <h3 className="text-3xl lg:text-4xl font-heading font-light text-[#F4F2EE] leading-[1.15] tracking-[-0.035em] break-words">
                 A sharper finish. <br />
                 <span className="text-[#64CFFF] font-normal">Right in your driveway.</span>
-              </h1>
+              </h3>
               <p className="text-base text-[#AAB1BA] leading-relaxed max-w-xl font-sans break-words">
-                Bespoke mobile paint correction, multi-stage ceramic coatings, and interior restoration delivered straight to your home or office with 100% self-contained water and power.
+                Bespoke mobile paint correction, multi-stage ceramic coatings, and interior restoration delivered straight to your home or office with self-contained water and power.
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-4 min-w-0">
                 <button
@@ -117,7 +117,7 @@ export default function ShineLineConceptMiniSite({
                   Try the quote flow ↓
                 </button>
                 <div className="text-xs text-[#AAB1BA] flex items-center gap-2 font-mono shrink-0">
-                  <span className="text-[#64CFFF]">✓</span> Direct Studio Booking
+                  <span className="text-[#64CFFF]">✓</span> Sample Booking Flow
                 </div>
               </div>
             </div>
@@ -125,14 +125,14 @@ export default function ShineLineConceptMiniSite({
               <div className="relative aspect-[4/3] border border-[#22262B] bg-[#14171A] overflow-hidden w-full box-border">
                 <img
                   src="https://img.b2bpic.net/free-photo/superhero-car-vintage-style_23-2151636143.jpg"
-                  alt="Superhero car in vintage style"
+                  alt="dark luxury automotive detailing studio polished black sports car overhead hex lights"
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#101215]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3 text-[11px] text-[#F4F2EE] bg-[#101215]/90 backdrop-blur-sm p-2.5 border border-[#22262B] flex flex-wrap justify-between items-center gap-1 font-mono min-w-0">
-                  <span className="truncate">PAINT CORRECTION & CERAMIC</span>
-                  <span className="text-[#64CFFF] shrink-0">MOBILE STUDIO</span>
+                  <span className="truncate">PAINT CORRECTION &amp; CERAMIC</span>
+                  <span className="text-[#64CFFF] shrink-0">CONCEPT DEMO</span>
                 </div>
               </div>
             </div>
@@ -143,10 +143,10 @@ export default function ShineLineConceptMiniSite({
             <span className="text-[#64CFFF] font-mono text-xs font-medium uppercase tracking-widest block break-words">
               SHINELINE DETAIL CO.
             </span>
-            <h1 className="text-2xl font-heading font-light text-[#F4F2EE] leading-[1.15] tracking-[-0.035em] break-words">
+            <h3 className="text-2xl font-heading font-light text-[#F4F2EE] leading-[1.15] tracking-[-0.035em] break-words">
               A sharper finish. <br />
               <span className="text-[#64CFFF] font-normal">Right in your driveway.</span>
-            </h1>
+            </h3>
             <p className="text-sm text-[#AAB1BA] leading-relaxed font-sans break-words">
               Mobile detailing at your home or office.
             </p>
@@ -161,14 +161,14 @@ export default function ShineLineConceptMiniSite({
             </div>
             <div className="relative aspect-[16/10] border border-[#22262B] bg-[#14171A] overflow-hidden mt-3 w-full box-border min-w-0">
               <img
-                src="https://img.b2bpic.net/free-photo/details-car-with-sunset-sky-reflecting-it_181624-43732.jpg"
-                alt="Details of a car with the sunset sky reflecting in it"
+                src="https://img.b2bpic.net/free-photo/front-side-vintage-amethyst-color-sedan-car_114579-4389.jpg"
+                alt="Front side of a vintage amethyst color sedan car"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-2 left-2 right-2 text-[10px] text-[#F4F2EE] bg-[#101215]/90 p-2 border border-[#22262B] flex flex-wrap justify-between gap-1 font-mono min-w-0">
                 <span className="truncate">SHINELINE MOBILE</span>
-                <span className="text-[#64CFFF] shrink-0">EDITORIAL STUDIO</span>
+                <span className="text-[#64CFFF] shrink-0">CONCEPT DEMO</span>
               </div>
             </div>
           </div>
@@ -181,9 +181,9 @@ export default function ShineLineConceptMiniSite({
               <span className="text-[#64CFFF] font-mono text-xs font-medium uppercase tracking-widest block mb-1">
                 CURATED SERVICES
               </span>
-              <h2 className="text-lg sm:text-2xl font-heading font-light text-[#F4F2EE] break-words">
+              <h4 className="text-lg sm:text-2xl font-heading font-light text-[#F4F2EE] break-words">
                 Precision Mobile Detailing Tiers
-              </h2>
+              </h4>
             </div>
             <span className="text-xs text-[#AAB1BA] font-sans break-words">
               Select service tiers to build your scope
