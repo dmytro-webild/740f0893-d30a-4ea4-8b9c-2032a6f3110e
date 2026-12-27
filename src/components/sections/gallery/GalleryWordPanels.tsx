@@ -176,13 +176,13 @@ const DEFAULT_ITEMS: CaseStudy[] = [
         label: "Ceramic Coating & Studio Process",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/modern-laptop-with-blank-white-screen-isolated-black-background-close-up_169016-63906.jpg",
-        alt: "Modern laptop with blank white screen isolated on black background Close up",
+        src: "https://img.b2bpic.net/free-photo/headlight-lamp-car_1339-3081.jpg",
+        alt: "Close-up of a polished car headlight showing clean detailing finish",
         label: "Inspection Lighting & Tooling",
       },
       {
-        src: "https://img.b2bpic.net/free-photo/modern-laptop-with-blank-white-screen-isolated-black-background-close-up_169016-63906.jpg",
-        alt: "Modern laptop with blank white screen isolated on black background Close up",
+        src: "https://img.b2bpic.net/free-photo/stylish-rear-light-new-dark-auto_23-2147963018.jpg",
+        alt: "Dark automobile rear taillight and glossy bodywork after detailing",
         label: "Finished Vehicle & Delivery View",
       },
     ],
@@ -403,6 +403,8 @@ export default function GalleryWordPanels({
                     <img
                       src={shineLine.phoneSrc ?? shineLine.images?.[0]?.src ?? shineLine.imageSrc}
                       alt={shineLine.images?.[0]?.alt ?? shineLine.imageAlt ?? "ShineLine Detail Co. mobile detailing preview"}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>

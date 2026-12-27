@@ -237,6 +237,21 @@ export default function ContactUnderlineForm({
                   className="w-full sm:w-auto sm:self-start"
                 />
 
+                {form.sent && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="border border-accent/40 bg-accent/10 p-4 text-sm text-foreground flex flex-col gap-1 font-mono"
+                  >
+                    <p className="font-medium text-accent">
+                      Inquiry received — Jakai will follow up directly.
+                    </p>
+                    <p className="text-muted-foreground text-xs">
+                      No booking or start date is confirmed yet. You will receive scope and pricing in writing before paying any deposit.
+                    </p>
+                  </div>
+                )}
+
                 {form.failed && (
                   <div className="border border-red-500/30 bg-red-500/10 p-4 rounded text-sm text-foreground flex flex-col gap-1.5 font-mono">
                     <p className="font-medium text-red-400">

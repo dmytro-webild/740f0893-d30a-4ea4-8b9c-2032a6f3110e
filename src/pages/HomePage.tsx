@@ -14,7 +14,7 @@ export default function HomePage() {
     <>
       <ParticleDriftStage variant="orbit" />
 
-      <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
+      <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45] scroll-mt-24">
         <LoaderWordmarkHandoff brand="KYZYNE" />
         <HeroShapeSplit
           tag="KYZYNE STUDIO — SOUTH FLORIDA"
@@ -37,7 +37,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
+      <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45] scroll-mt-24" data-scene>
         <GalleryWordPanels
           label="CONCEPT SHOWCASE"
           title="Concept Builds"
@@ -52,11 +52,11 @@ export default function HomePage() {
           scrollBoost={0.7}
           firstBand={{ background: "#64CFFF", text: "#0E1114" }}
           secondBand={{ background: "#14171A", text: "#F4F2EE" }}
-          className="py-10 md:py-16"
+          className="py-7 md:py-11"
         />
       </div>
 
-      <div id="about" data-webild-section="AboutStatementBand" data-webild-section-id="AboutStatementBand-1" data-section="about" className="relative z-[45]">
+      <div id="about" data-webild-section="AboutStatementBand" data-webild-section-id="AboutStatementBand-1" data-section="about" className="relative z-[45] scroll-mt-24">
         <AboutStatementBand
           tag="DIGITAL-GROWTH STUDIO"
           title="Direct collaboration with founder Jakai Flagg. Built to connect the whole inquiry path."
@@ -76,7 +76,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="services" data-webild-section="PricingScopeColumns" data-webild-section-id="PricingScopeColumns-1" data-section="services" className="relative z-[45]">
+      <div id="services" data-webild-section="PricingScopeColumns" data-webild-section-id="PricingScopeColumns-1" data-section="services" className="relative z-[45] scroll-mt-24">
         <PricingScopeColumns
           tag="WEBSITE PACKAGES & SCOPE"
           title="Transparent scope. Direct investment."
@@ -84,7 +84,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="process" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="process" className="relative z-[45]">
+      <div id="process" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="process" className="relative z-[45] scroll-mt-24">
         <ProcessBentoPanels
           tag="HOW WE WORK"
           title="Our Process."
@@ -92,14 +92,14 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" className="relative z-[45]">
+      <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" className="relative z-[45] scroll-mt-24">
         <FaqHairlineIndex
           tag="FREQUENTLY ASKED QUESTIONS"
           title="Clear answers before kickoff."
         />
       </div>
 
-      <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45]">
+      <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45] scroll-mt-24">
         <ContactUnderlineForm
           tag="DIRECT FOUNDER INQUIRY"
           title="Request a quote or consultation."

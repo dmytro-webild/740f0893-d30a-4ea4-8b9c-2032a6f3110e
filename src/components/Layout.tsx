@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import MorphingDockMenu from "@/components/showcase/MorphingDockMenu";
 import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLanding";
-import CursorTrail from "@/components/kit/CursorTrail";
+import VelocityCursor from "@/components/library/osmo/cursor/VelocityCursor";
 import LightThreadsAccent from "@/components/kit/LightThreadsAccent";
 
 export default function Layout() {
@@ -12,7 +12,7 @@ export default function Layout() {
       data-card="filled"
       data-pattern="none"
     >
-      <CursorTrail />
+      <VelocityCursor />
       <LightThreadsAccent />
 
       <div data-webild-section="Header">

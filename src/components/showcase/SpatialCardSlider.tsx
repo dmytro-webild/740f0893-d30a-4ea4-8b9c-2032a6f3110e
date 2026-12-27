@@ -238,7 +238,7 @@ export default function SpatialCardSlider<T extends SpatialCardItem>({
                   src={item.imageSrc}
                   alt={item.imageAlt ?? item.title}
                   draggable={false}
-                  loading={isClone ? "lazy" : "eager"}
+                  loading="lazy"
                   decoding="async"
                   className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />

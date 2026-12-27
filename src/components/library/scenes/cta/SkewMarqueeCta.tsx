@@ -37,12 +37,12 @@ const Band = ({ text, direction, run, velocity, skew, speed, angle, tone, colors
   });
 
   return (
-    <div aria-hidden="true" style={{ transform: `rotate(${angle}deg)`, background: colors?.background, color: colors?.text }} className={cn("relative w-[130%] -translate-x-[11.5%] py-[clamp(8px,1.4vw,20px)]", tone === "primary" ? "bg-primary text-primary-foreground" : tone === "accent" ? "bg-accent text-accent-foreground" : "bg-foreground text-background")}>
+    <div aria-hidden="true" style={{ transform: `rotate(${angle}deg)`, background: colors?.background, color: colors?.text }} className={cn("relative w-[130%] -translate-x-[11.5%] py-[clamp(6px,1vw,14px)]", tone === "primary" ? "bg-primary text-primary-foreground" : tone === "accent" ? "bg-accent text-accent-foreground" : "bg-foreground text-background")}>
       <motion.div style={{ x, skewX: run ? skewX : 0 }} className="flex w-max will-change-transform">
         {Array.from({ length: 2 }, (_, half) => (
           <div key={half} className="flex shrink-0">
             {Array.from({ length: Math.max(4, Math.ceil(40 / Math.max(1, text.length))) }, (_, i) => (
-              <div key={i} className="flex shrink-0 items-center gap-[0.4em] whitespace-nowrap pr-[0.4em] text-[clamp(3rem,10vw,10rem)] font-semibold uppercase leading-[1.1] tracking-tight">
+              <div key={i} className="flex shrink-0 items-center gap-[0.4em] whitespace-nowrap pr-[0.4em] text-[clamp(2.1rem,7vw,7rem)] font-semibold uppercase leading-[1.1] tracking-tight">
                 {text}
                 <div className="size-[0.22em] shrink-0 rotate-45 bg-current" />
               </div>
@@ -89,12 +89,12 @@ const SkewMarqueeCta = ({ text = "Let's talk", speed = 2.4, secondSpeed = 0.85, 
 
   return (
     <div ref={bleedRef} className="relative mx-[calc(50%-50vw+var(--sbw,0px)/2)] w-[calc(100vw-var(--sbw,0px))] max-w-none">
-      <div ref={ref} className={cn("relative w-full overflow-x-clip py-[clamp(48px,10svh,120px)]", className)}>
+      <div ref={ref} className={cn("relative w-full overflow-x-clip py-[clamp(34px,7svh,84px)]", className)}>
         <p className="sr-only">{text}</p>
         <div ref={firstRef} className="relative z-10 w-full">
           <Band text={text} direction={1} run={run} velocity={velocity} skew={skew} speed={speed} angle={-4} tone="primary" colors={firstBand} />
         </div>
-        <div ref={secondRef} className="relative -mt-[clamp(24px,4vw,64px)] w-full">
+        <div ref={secondRef} className="relative -mt-[clamp(17px,2.8vw,45px)] w-full">
           <Band text={text} direction={-1} run={run} velocity={velocity} skew={skew} speed={speed * secondSpeed} angle={4} tone={clash ? "accent" : "ink"} colors={secondBand} />
         </div>
       </div>
