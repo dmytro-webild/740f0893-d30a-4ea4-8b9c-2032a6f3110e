@@ -200,10 +200,14 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     const host = wrap.closest("main");
     if (host) observer.observe(host, { attributes: true });
 
-    const sections = () =>
-      Array.from(document.querySelectorAll<HTMLElement>("[data-drift]"))
+    let cachedSections: { el: HTMLElement; k: number }[] = [];
+    const readSections = () => {
+      cachedSections = Array.from(document.querySelectorAll<HTMLElement>("[data-drift]"))
         .map((el) => ({ el, k: ROLES.indexOf(el.dataset.drift as DriftRole) }))
         .filter((s) => s.k >= 0);
+    };
+    readSections();
+    const sections = () => cachedSections;
 
     const listPos = (list: { el: HTMLElement }[]) => {
       if (!list.length) return 0;
@@ -243,6 +247,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     document.documentElement.addEventListener("pointerleave", onLeave);
 
     const resize = () => {
+      readSections();
       renderer.setSize(innerWidth, innerHeight, false);
       camera.aspect = innerWidth / innerHeight;
       camera.position.z = camera.aspect < 0.8 ? 17 : 11;
