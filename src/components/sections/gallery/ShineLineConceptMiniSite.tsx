@@ -285,26 +285,33 @@ export default function ShineLineConceptMiniSite({
 
             <div className="flex flex-col gap-4 w-full box-border min-w-0">
               <div className="w-full box-border min-w-0">
-                <label className="block text-xs font-sans text-[#AAB1BA] mb-1.5 font-medium">
+                <label htmlFor="shineline-demo-vehicle" className="block text-xs font-sans text-[#AAB1BA] mb-1.5 font-medium">
                   Vehicle Year / Make / Model
                 </label>
                 <input
+                  id="shineline-demo-vehicle"
                   type="text"
                   value={vehicleDetails}
                   onChange={(e) => setVehicleDetails(e.target.value)}
+                  maxLength={80}
+                  autoComplete="off"
                   placeholder="e.g. 2023 Porsche 911 GT3"
                   className="w-full max-w-full box-border bg-[#101215] border border-[#22262B] px-3.5 py-2.5 text-sm font-sans text-[#F4F2EE] leading-[1.45] tracking-normal focus:outline-none focus:border-[#64CFFF] transition-colors placeholder:text-[#AAB1BA]/40"
                 />
               </div>
 
               <div className="w-full box-border min-w-0">
-                <label className="block text-xs font-sans text-[#AAB1BA] mb-1.5 font-medium">
+                <label htmlFor="shineline-demo-zip" className="block text-xs font-sans text-[#AAB1BA] mb-1.5 font-medium">
                   Service ZIP Code
                 </label>
                 <input
+                  id="shineline-demo-zip"
                   type="text"
+                  inputMode="numeric"
                   value={zipCode}
                   onChange={(e) => setZipCode(e.target.value)}
+                  maxLength={10}
+                  autoComplete="off"
                   placeholder="e.g. 33139"
                   className="w-full max-w-full box-border bg-[#101215] border border-[#22262B] px-3.5 py-2.5 text-sm font-sans text-[#F4F2EE] leading-[1.45] tracking-normal focus:outline-none focus:border-[#64CFFF] transition-colors placeholder:text-[#AAB1BA]/40"
                 />

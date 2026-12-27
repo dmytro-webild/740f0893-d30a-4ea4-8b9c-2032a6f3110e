@@ -10,6 +10,7 @@ type Field = {
   placeholder?: string;
   required?: boolean;
   autoComplete?: string;
+  maxLength?: number;
 };
 
 export type PackageOption = {
@@ -46,10 +47,10 @@ type ContactUnderlineFormProps = {
 };
 
 const DEFAULT_FIELDS: Field[] = [
-  { name: "name", label: "Full Name", placeholder: "Enter your name here", required: true, autoComplete: "name" },
-  { name: "email", label: "Email Address", type: "email", placeholder: "you@example.com", required: true, autoComplete: "email" },
-  { name: "phone", label: "Phone number (optional, for a callback)", type: "tel", placeholder: "(555) 123-4567", required: false, autoComplete: "tel" },
-  { name: "business", label: "Business / Brand Name", placeholder: "Your company or local business", required: false, autoComplete: "organization" },
+  { name: "name", label: "Full Name", placeholder: "Enter your name here", required: true, autoComplete: "name", maxLength: 120 },
+  { name: "email", label: "Email Address", type: "email", placeholder: "you@example.com", required: true, autoComplete: "email", maxLength: 254 },
+  { name: "phone", label: "Phone number (optional, for a callback)", type: "tel", placeholder: "(555) 123-4567", required: false, autoComplete: "tel", maxLength: 32 },
+  { name: "business", label: "Business / Brand Name", placeholder: "Your company or local business", required: false, autoComplete: "organization", maxLength: 140 },
   {
     name: "project",
     label: "Tell me a little about your project.",
@@ -57,6 +58,7 @@ const DEFAULT_FIELDS: Field[] = [
     placeholder: "What does your business do, and what do you want your website to help you accomplish? If you have a site already, feel free to include the link.",
     required: true,
     autoComplete: "off",
+    maxLength: 2000,
   },
 ];
 
@@ -235,6 +237,7 @@ export default function ContactUnderlineForm({
                       id="local_area"
                       name="local_area"
                       type="text"
+                      maxLength={100}
                       placeholder="e.g., Fort Lauderdale, Miami, West Palm Beach"
                       autoComplete="address-level2"
                       className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground focus-visible:ring-1 focus-visible:ring-foreground placeholder:text-muted-foreground/70"
@@ -336,6 +339,7 @@ export default function ContactUnderlineForm({
                     name={field.name}
                     placeholder={field.placeholder}
                     required={field.required}
+                    maxLength={field.maxLength ?? 2000}
                     autoComplete={field.autoComplete ?? "off"}
                     rows={4}
                     className="w-full border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground focus-visible:ring-1 focus-visible:ring-foreground placeholder:text-muted-foreground/55 placeholder:opacity-[0.55]"
@@ -345,6 +349,10 @@ export default function ContactUnderlineForm({
                     id={field.name}
                     name={field.name}
                     type={field.type ?? "text"}
+                    inputMode={field.type === "tel" ? "tel" : field.type === "email" ? "email" : undefined}
+                    spellCheck={field.type === "email" ? false : undefined}
+                    autoCapitalize={field.type === "email" ? "none" : undefined}
+                    maxLength={field.maxLength ?? 200}
                     placeholder={field.placeholder}
                     required={field.required}
                     autoComplete={field.autoComplete ?? (field.type === "email" ? "email" : field.name === "name" ? "name" : field.name === "phone" ? "tel" : "on")}
