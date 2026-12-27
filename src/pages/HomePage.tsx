@@ -19,7 +19,7 @@ export default function HomePage() {
         <HeroShapeSplit
           tag="KYZYNE STUDIO — SOUTH FLORIDA"
           title="Make it easier for customers to request a quote."
-          description="Kyzyne is a digital-growth studio connecting custom websites, SEO, CRM follow-up, and marketing campaigns—so service businesses get found, earn trust, and capture better inquiries."
+          description="A founder-led South Florida digital-growth studio helping service businesses nationwide connect custom websites, search visibility, customer relationships, and marketing—built to earn trust and capture clearer inquiries."
           primaryButton={{
             text: "Request a Quote",
             href: "#contact"
@@ -60,7 +60,7 @@ export default function HomePage() {
         <AboutStatementBand
           tag="DIGITAL-GROWTH STUDIO"
           title="Direct collaboration with founder Jakai Flagg. Built to connect the whole inquiry path."
-          description="Based in South Florida and partnering with service businesses nationwide. Instead of handing you an isolated website, Kyzyne aligns design, search visibility, customer follow-up, and marketing around one practical goal: turning visits into qualified inquiries."
+          description="Based in South Florida and helping service businesses nationwide. Instead of handing you an isolated website, Kyzyne connects websites, search visibility, customer relationships, and marketing around one practical goal: clearer, better-fit inquiries."
           button={{
             text: "Request a Consultation",
             href: "#contact"
@@ -88,7 +88,7 @@ export default function HomePage() {
         <ProcessBentoPanels
           tag="HOW WE WORK"
           title="Our Process."
-          description="A clear, founder-guided path from discovery to a launched website built to capture and track inquiries."
+          description="A clear, founder-guided path from discovery and written scope to launch, handoff, and optional ongoing care."
         />
       </div>
 

@@ -237,9 +237,14 @@ export default function PricingScopeColumns({
           ))}
         </div>
 
-        <BlurReveal delay={0.15} className="border border-border bg-card/70 px-5 py-4 text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
-          <span className="font-mono uppercase text-[length:var(--text-label)] text-foreground mr-2">Optional &amp; Separately Scoped:</span>
-          Ongoing SEO campaigns, CRM integrations and automated follow-up, marketing campaigns, custom booking tools, e-commerce, and full copywriting are quoted separately based on your goals.
+        <BlurReveal delay={0.15} className="border border-border bg-card/70 px-5 py-4 text-[length:var(--text-small)] leading-[1.6] text-muted-foreground space-y-1.5">
+          <p>
+            <span className="font-mono uppercase text-[length:var(--text-label)] text-foreground mr-2">Optional &amp; Quoted Separately:</span>
+            Ongoing SEO campaigns, CRM setup and customer follow-up, workflow integrations, marketing campaigns and landing pages, booking tools, e-commerce, and full copywriting are scoped separately from core website packages based on your goals.
+          </p>
+          <p className="text-xs font-mono text-muted-foreground">
+            Basic on-page SEO setup is included in core packages. No guarantees are made regarding revenue, search rankings, or lead volume.
+          </p>
         </BlurReveal>
 
         {carePlans && carePlans.length > 0 && (

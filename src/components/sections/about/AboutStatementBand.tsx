@@ -17,28 +17,28 @@ type Pillar = {
 
 const GROWTH_PILLARS: Pillar[] = [
   {
-    title: "Custom Website Creation",
+    title: "Custom Websites & Quote Capture",
     outcome: "Earn trust & capture inquiries",
-    description: "Clear service pages, mobile-first layouts, and structured quote forms built to turn visitors into qualified leads.",
-    scope: "Core packages",
+    description: "Custom responsive websites, clear service pages, and structured lead or quote capture built for mobile-first visitors.",
+    scope: "Core website packages",
   },
   {
     title: "SEO & Discoverability",
-    outcome: "Get found locally",
-    description: "Clean heading hierarchy, crawlable service copy, metadata, and structured setup so search engines understand what you offer.",
-    scope: "Basic setup included · Campaigns separate",
+    outcome: "Help customers find you",
+    description: "Clean heading hierarchy, crawlable service copy, metadata, and basic on-page SEO setup so search engines understand what you offer.",
+    scope: "Basic on-page setup in core · Campaigns quoted separately",
   },
   {
     title: "CRM & Customer Follow-Up",
     outcome: "Respond & stay organized",
-    description: "Connect inquiries to your inbox or CRM workflow so leads are tracked, answered quickly, and followed up consistently.",
-    scope: "Optional / scoped separately",
+    description: "CRM setup, customer follow-up flows, and workflow integrations so inquiries are routed, tracked, and answered consistently.",
+    scope: "Optional · Quoted separately",
   },
   {
-    title: "Marketing Campaigns",
-    outcome: "Reach ready buyers & measure",
-    description: "Focused landing pages, campaign links, and inquiry tracking that show which outreach actually brings real conversations.",
-    scope: "Optional / scoped separately",
+    title: "Marketing Campaigns & Measurement",
+    outcome: "Reach buyers & measure",
+    description: "Focused landing pages, campaign links, and practical inquiry measurement to see which outreach starts real conversations.",
+    scope: "Optional · Quoted separately",
   },
 ];
 
@@ -143,7 +143,7 @@ type AboutStatementBandProps = {
 export default function AboutStatementBand({
   tag = "DIGITAL-GROWTH STUDIO",
   title = "Direct collaboration with founder Jakai Flagg. Built to connect the whole inquiry path.",
-  description = "Based in South Florida and partnering with service businesses nationwide. Instead of handing you an isolated website, Kyzyne aligns design, search visibility, customer follow-up, and marketing around one practical goal: turning visits into qualified inquiries.",
+  description = "Based in South Florida and helping service businesses nationwide. Instead of handing you an isolated website, Kyzyne connects websites, search visibility, customer relationships, and marketing around one practical goal: clearer, better-fit inquiries.",
   button = { text: "Request a Consultation", href: "#contact" },
   visionTag = "CONNECTED FOCUS",
   line = "✦ Precision becoming presence.",
@@ -258,7 +258,7 @@ export default function AboutStatementBand({
             )}
 
             <p className="font-sans text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
-              Every project is built directly with the founder—no handoffs to junior teams or account layers. Website builds include clear pricing up front, and ongoing SEO, CRM, or marketing work is scoped separately only when you need it.
+              Every project is built directly with founder Jakai Flagg—no handoffs to junior teams or account layers. Website builds include clear pricing up front, and ongoing SEO, CRM, workflow integrations, or marketing campaigns are quoted separately only when you need them. We do not guarantee specific revenue, search rankings, or lead volume.
             </p>
 
             {button && (
