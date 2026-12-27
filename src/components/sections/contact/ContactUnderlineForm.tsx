@@ -1,7 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import DotArrowFillButton from "@/components/showcase/DotArrowFillButton";
 import { useSiteForm } from "@/components/kit/submitForm";
+import {
+  trackInquirySubmitted,
+  trackPackageSelected,
+  type ConsultationPreference,
+} from "@/utils/analytics";
 
 type Field = {
   name: string;
@@ -89,7 +94,26 @@ export default function ContactUnderlineForm({
     defaultPackageIndex !== -1 ? defaultPackageIndex : packages.length > 3 ? 3 : 0;
   const [activePackage, setActivePackage] = useState(initialIndex);
   const [consultationPref, setConsultationPref] = useState<string>("Not sure");
-  const form = useSiteForm();
+  const leadTrackedRef = useRef(false);
+  const form = useSiteForm<Record<string, string>>((submittedFields) => {
+    if (leadTrackedRef.current) return;
+    leadTrackedRef.current = true;
+    const matchedPref = CONSULTATION_OPTIONS.find(
+      (opt) => opt.value === submittedFields.consultation_preference
+    )?.value;
+    const consultationPreference: ConsultationPreference =
+      matchedPref === "Virtual" || matchedPref === "In-person South Florida"
+        ? matchedPref
+        : "Not sure";
+    const packageName =
+      packages.find(
+        (pkg) =>
+          (pkg.value ?? pkg.name) === submittedFields.package ||
+          pkg.name === submittedFields.package
+      )?.name ?? "Unknown";
+
+    trackInquirySubmitted({ packageName, consultationPreference });
+  });
 
   useEffect(() => {
     const handleSelectPackage = (e: Event) => {
@@ -277,7 +301,12 @@ export default function ContactUnderlineForm({
                         type="button"
                         role="radio"
                         aria-checked={isSelected}
-                        onClick={() => setActivePackage(i)}
+                        onClick={() => {
+                          if (i !== activePackage) {
+                            setActivePackage(i);
+                            trackPackageSelected(pkg.name, "contact_form");
+                          }
+                        }}
                         className={`group relative flex flex-col justify-between gap-3 border p-4 text-left transition-all duration-150 cursor-pointer active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                           isSelected
                             ? "border-foreground bg-[color-mix(in_srgb,var(--foreground)_25%,var(--background))] text-foreground shadow-sm"

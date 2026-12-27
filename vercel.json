@@ -36,7 +36,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.webild.io; frame-ancestors 'self' https://webild.io https://*.webild.io; script-src 'self' 'unsafe-inline' https://analytics.webild.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://img.b2bpic.net https://images.pexels.com https://storage.googleapis.com; connect-src 'self' https://api.webild.io https://analytics.webild.io https://storage.googleapis.com; media-src 'self' https://storage.googleapis.com blob: data:; worker-src 'self' blob:; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.webild.io; frame-ancestors 'self' https://webild.io https://*.webild.io; script-src 'self' 'unsafe-inline' https://analytics.webild.io https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://img.b2bpic.net https://images.pexels.com https://storage.googleapis.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.webild.io https://analytics.webild.io https://storage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self' https://storage.googleapis.com blob: data:; worker-src 'self' blob:; upgrade-insecure-requests"
         }
       ]
     }

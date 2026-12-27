@@ -8,6 +8,7 @@ import SpatialCardSlider from "@/components/showcase/SpatialCardSlider";
 import WeightShiftHeading from "@/components/showcase/WeightShiftHeading";
 import DotArrowFillButton from "@/components/showcase/DotArrowFillButton";
 import ShineLineConceptMiniSite from "./ShineLineConceptMiniSite";
+import { trackDemoOpen, type DemoSource } from "@/utils/analytics";
 
 export type CaseStudy = CaseStudyTile & {
   phoneSrc?: string;
@@ -203,13 +204,22 @@ export default function GalleryWordPanels({
   const scrollYRef = useRef<number>(0);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const isShineLineOpenRef = useRef(false);
   const lenis = useLenis();
 
-  const handleSelectCase = (item: CaseStudy, e?: React.SyntheticEvent) => {
+  const handleSelectCase = (
+    item: CaseStudy,
+    e?: React.SyntheticEvent,
+    source: DemoSource = "showcase_slider"
+  ) => {
     if (e?.target) {
       openerRef.current = e.target as HTMLElement;
     } else {
       openerRef.current = document.activeElement as HTMLElement;
+    }
+    if (item.title.includes("ShineLine") && !isShineLineOpenRef.current) {
+      isShineLineOpenRef.current = true;
+      trackDemoOpen(source);
     }
     setSelectedCase(item);
     setActiveImageIdx(0);
@@ -217,6 +227,7 @@ export default function GalleryWordPanels({
   };
 
   const handleClose = (restoreFocus = true) => {
+    isShineLineOpenRef.current = false;
     setSelectedCase(null);
     if (restoreFocus && openerRef.current?.isConnected) {
       openerRef.current.focus({ preventScroll: true });
@@ -289,7 +300,7 @@ export default function GalleryWordPanels({
     const handleOpenShineLine = () => {
       const shineLine = items.find((item) => item.title.includes("ShineLine")) ?? items[3];
       if (shineLine) {
-        handleSelectCase(shineLine);
+        handleSelectCase(shineLine, undefined, "hero_cta");
       }
     };
     window.addEventListener("kyzyne:open-shineline", handleOpenShineLine);
@@ -382,11 +393,11 @@ export default function GalleryWordPanels({
           return (
             <BlurReveal delay={0.1}>
               <div
-                onClick={(e) => handleSelectCase(shineLine, e)}
+                onClick={(e) => handleSelectCase(shineLine, e, "featured_card")}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    handleSelectCase(shineLine, e);
+                    handleSelectCase(shineLine, e, "featured_card");
                   }
                 }}
                 role="button"
