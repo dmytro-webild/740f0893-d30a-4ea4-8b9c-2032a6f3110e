@@ -19,7 +19,7 @@ type HeroShapeSplitProps = {
 export default function HeroShapeSplit({
   tag = "KYZYNE STUDIO — SOUTH FLORIDA",
   title = "Make it easier for customers to request a quote.",
-  description = "Kyzyne is a digital-growth studio connecting custom websites, SEO, CRM follow-up, and marketing campaigns—so service businesses get found, earn trust, and capture better inquiries.",
+  description = "A founder-led South Florida digital-growth studio helping service businesses nationwide connect custom websites, search visibility, customer relationships, and marketing—built to earn trust and capture clearer inquiries.",
   primaryButton = { text: "Request a Quote", href: "#contact" },
   secondaryButton = { text: "Explore Demo", href: "#gallery" },
   tertiaryButton = { text: "Request a Consultation", href: "#contact" },

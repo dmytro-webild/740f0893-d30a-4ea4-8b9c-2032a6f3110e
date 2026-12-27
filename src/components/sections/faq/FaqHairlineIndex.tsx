@@ -15,27 +15,35 @@ type FaqHairlineIndexProps = {
 const DEFAULT_QUESTIONS: Question[] = [
   {
     title: "Where is Kyzyne Studio based, and do you take non-Florida clients?",
-    description: "Kyzyne is based in South Florida. We partner with local service businesses throughout South Florida as well as businesses nationwide.",
+    description: "Kyzyne Studio is based in South Florida. We work with local service businesses across South Florida as well as service businesses nationwide.",
+  },
+  {
+    title: "How do consultations work—virtual or in person?",
+    description: "Virtual discovery consultations are available nationwide. In-person discovery is available by request for serious South Florida prospects, subject to availability and an agreed location (such as your business or a public meeting place). There is no walk-in office. Submitting the form requests a consultation—it is not confirmed until personally arranged by Jakai.",
   },
   {
     title: "Who will we work with directly during our build?",
-    description: "You work directly with founder Jakai Flagg from kickoff to launch. No account managers, middle layers, or handoffs to junior developers.",
+    description: "You work directly with founder Jakai Flagg from discovery to launch. No account managers, middle layers, or handoffs to junior teams.",
   },
   {
     title: "Are SEO, CRM follow-up, and marketing included in website packages?",
-    description: "Core website packages include basic SEO setup and mobile-first inquiry capture. Ongoing SEO campaigns, CRM integrations and customer follow-up, marketing campaigns, custom booking tools, e-commerce, and full copywriting are optional and quoted separately based on your goals.",
+    description: "Core website packages include custom responsive design, lead/quote capture, and basic on-page SEO setup. Ongoing SEO campaigns, CRM setup and customer follow-up, workflow integrations, marketing campaigns, landing pages, booking tools, e-commerce, and full copywriting are optional and quoted separately. We do not guarantee revenue, search rankings, or lead volume.",
   },
   {
     title: "What is the typical timeline for a studio build?",
     description: "Starter Sites typically take 5–7 calendar days, Growth Sites 7–14 calendar days, and Premium Custom Builds 3–4 weeks. Timelines start once we have your deposit and all required content. Custom features and delays in feedback can extend the schedule.",
   },
   {
-    title: "What is included in project handoff and hosting?",
-    description: "You own your domain. Your proposal lists the files and accounts included in your handoff and any hosting requirements.",
+    title: "How does payment work, and are Care plans required?",
+    description: "Website builds are 50% to book the project and 50% after final approval, before launch. Care ($59/mo) and Care Plus ($99/mo) are optional and month-to-month—you never have to commit to a long-term retainer.",
+  },
+  {
+    title: "What is included in project handoff and client ownership?",
+    description: "You own your domain. Your written proposal lists the exact deliverables, approved scope, files, accounts included in your handoff, and any hosting requirements before any deposit is paid.",
   },
   {
     title: "How do we request a quote or consultation?",
-    description: "Use the inquiry form below, email founder Jakai Flagg directly at Kyzyne.studio@gmail.com, or call 240-802-0625.",
+    description: "Use the inquiry form below (you can choose virtual, in-person South Florida, or not sure), email founder Jakai Flagg directly at Kyzyne.studio@gmail.com, or call 240-802-0625.",
   },
 ];
 
@@ -74,21 +82,23 @@ export default function FaqHairlineIndex({
           {items.map((item, i) => {
             const expanded = open === i;
             return (
-              <li key={i} className="border-b border-border">
-                <button
-                  type="button"
-                  id={`${id}-q${i}`}
-                  aria-expanded={expanded}
-                  aria-controls={`${id}-a${i}`}
-                  onClick={() => setOpen(expanded ? null : i)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-3 sm:gap-5 py-4 sm:py-5 text-left text-[length:var(--text-label)] uppercase tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-                >
-                  <p className="text-balance font-mono text-[length:var(--text-small)] font-normal text-foreground">{item.title}</p>
-                  <div aria-hidden="true" className="relative size-3 flex-none">
-                    <div className="absolute inset-x-0 top-1/2 h-px bg-current" />
-                    <div className={`absolute inset-x-0 top-1/2 h-px bg-current transition-transform duration-[400ms] ease-[var(--ease-out)] ${expanded ? "rotate-0" : "rotate-90"}`} />
-                  </div>
-                </button>
+              <li key={item.title} className="border-b border-border">
+                <h3 className="m-0 font-normal">
+                  <button
+                    type="button"
+                    id={`${id}-q${i}`}
+                    aria-expanded={expanded}
+                    aria-controls={`${id}-a${i}`}
+                    onClick={() => setOpen(expanded ? null : i)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 sm:gap-5 py-4 sm:py-5 text-left text-[length:var(--text-label)] uppercase tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                  >
+                    <span className="text-balance font-mono text-[length:var(--text-small)] font-normal text-foreground">{item.title}</span>
+                    <span aria-hidden="true" className="relative size-3 flex-none block">
+                      <span className="absolute inset-x-0 top-1/2 h-px bg-current block" />
+                      <span className={`absolute inset-x-0 top-1/2 h-px bg-current transition-transform duration-[400ms] ease-[var(--ease-out)] block ${expanded ? "rotate-0" : "rotate-90"}`} />
+                    </span>
+                  </button>
+                </h3>
                 <div
                   id={`${id}-a${i}`}
                   role="region"

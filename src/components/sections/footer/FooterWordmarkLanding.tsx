@@ -260,10 +260,15 @@ export default function FooterWordmarkLanding({
                             <li>Full Name</li>
                             <li>Email Address</li>
                             <li>Phone number (optional, for a callback)</li>
-                            <li>Business or Brand Name</li>
+                            <li>Business or Brand Name (optional)</li>
+                            <li>Consultation preference (Virtual, In-person South Florida, or Not sure)</li>
+                            <li>Preferred South Florida general area (optional, only if you request an in-person meeting)</li>
                             <li>Project details</li>
                             <li>Selected package choice</li>
                           </ul>
+                          <p>
+                            Please do not submit passwords, payment details, or sensitive personal data through the inquiry form.
+                          </p>
                           <h4 className="font-mono font-medium text-foreground uppercase text-[length:var(--text-label)] pt-2">
                             How Inquiries Are Handled
                           </h4>
@@ -271,10 +276,16 @@ export default function FooterWordmarkLanding({
                             Inquiries are processed and handled with assistance from Webild platform tools and Gmail to receive, evaluate, and respond to your messages. Phone numbers provided in the form are used solely to reach out for a requested callback regarding your project inquiry.
                           </p>
                           <h4 className="font-mono font-medium text-foreground uppercase text-[length:var(--text-label)]">
+                            Site Analytics
+                          </h4>
+                          <p>
+                            This site uses basic Webild website analytics to understand aggregate page visits and improve site clarity. We do not use advertising pixels or sell visitor data.
+                          </p>
+                          <h4 className="font-mono font-medium text-foreground uppercase text-[length:var(--text-label)]">
                             Data Protection &amp; Privacy
                           </h4>
                           <p>
-                            Your information is used solely to evaluate your project scope and provide estimates. We never sell, rent, or share your contact details or inquiry data with third-party advertisers or data brokers.
+                            Your information is used solely to evaluate your project scope, coordinate requested consultations, and provide estimates. We never sell, rent, or share your contact details or inquiry data with third-party advertisers or data brokers.
                           </p>
                         </div>
                       </div>

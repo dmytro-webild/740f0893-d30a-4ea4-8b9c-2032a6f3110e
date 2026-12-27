@@ -16,27 +16,35 @@ type ProcessBentoPanelsProps = {
 
 const DEFAULT_STEPS: Step[] = [
   {
-    title: "Discover",
-    description: "Clarifying your services, local audience, customer questions, and the exact scope—from website pages to optional SEO, CRM, or marketing needs.",
+    title: "Discovery",
+    description: "Discuss your business goals, services, design direction, demo walkthrough, and functionality—virtually nationwide or in person in South Florida by request.",
   },
   {
-    title: "Shape",
-    description: "Structuring clear service pages, mobile-first layouts, and an intuitive quote or booking flow that builds trust right away.",
+    title: "Scope & Proposal",
+    description: "Receive a written scope outlining deliverables, timeline, price, optional add-ons, client ownership, files, accounts, and hosting requirements before any deposit.",
   },
   {
-    title: "Build & Refine",
-    description: "Developing clean, responsive code with tested inquiry forms, crawlable service copy, and revisions aligned with your approved scope.",
+    title: "Design & Build",
+    description: "Direct founder design and development of your responsive pages, mobile-first layout, basic on-page SEO setup, and inquiry or quote capture.",
   },
   {
-    title: "Launch & Handover",
-    description: "You own your domain. Your proposal lists the files and accounts included in your handoff, any hosting requirements, and optional Care plans.",
+    title: "Review & Testing",
+    description: "Walk through revisions aligned with your approved scope, verify mobile and desktop layouts, and test links and inquiry forms before launch.",
+  },
+  {
+    title: "Launch & Handoff",
+    description: "Final approval, remaining 50% balance, and launch. You own your domain, and your proposal lists the exact files and accounts included in handoff.",
+  },
+  {
+    title: "Optional Ongoing Care",
+    description: "Add month-to-month Care ($59/mo) or Care Plus ($99/mo) for hosting, HTTPS, monitoring, and small edits—or request quoted SEO, CRM, or campaign support.",
   },
 ];
 
 export default function ProcessBentoPanels({
   tag = "HOW WE WORK",
   title = "Our Process.",
-  description = "A clear, founder-guided path from discovery to a launched website built to capture and track inquiries.",
+  description = "A clear, founder-guided path from discovery and written scope to launch, handoff, and optional ongoing care.",
   items = DEFAULT_STEPS,
   ariaLabel,
   className,
@@ -102,7 +110,7 @@ export default function ProcessBentoPanels({
           </div>
 
           {/* Steps List */}
-          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pl-8 md:pl-0">
+          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pl-8 md:pl-0">
             {items.map((item, index) => (
               <StepCard key={item.title} item={item} index={index} total={items.length} scrollYProgress={scrollYProgress} reduce={reduce} />
             ))}
