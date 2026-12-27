@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import BlurReveal from "@/components/kit/BlurReveal";
+import WeightShiftHeading from "@/components/showcase/WeightShiftHeading";
 
 type Question = { title: string; description: string };
 
@@ -61,9 +62,14 @@ export default function FaqHairlineIndex({
             {tag}
           </BlurReveal>
         )}
-        <BlurReveal as="h2" className="max-w-3xl text-balance text-center text-[length:var(--text-h2)] font-light">
-          {title}
-        </BlurReveal>
+        <WeightShiftHeading
+          lines={[title ?? "Clear answers before kickoff."]}
+          as="h2"
+          min={300}
+          max={600}
+          reach={2.6}
+          className="max-w-3xl text-center font-heading text-[length:var(--text-h2)] font-light text-foreground whitespace-normal sm:whitespace-nowrap"
+        />
         <ul className="mt-[clamp(1.5rem,3vw,3rem)] w-full max-w-[42rem]">
           {items.map((item, i) => {
             const expanded = open === i;

@@ -7,6 +7,7 @@ import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
+import SkewMarqueeCta from "@/components/library/scenes/cta/SkewMarqueeCta";
 
 export default function HomePage() {
   return (
@@ -40,6 +41,18 @@ export default function HomePage() {
         <GalleryWordPanels
           label="CONCEPT SHOWCASE"
           title="Concept Builds"
+        />
+      </div>
+
+      <div data-section="marquee-band" className="relative z-[40] overflow-x-clip">
+        <SkewMarqueeCta
+          text="WEBSITE CREATION · SEO · CRM · MARKETING CAMPAIGNS"
+          speed={1.35}
+          secondSpeed={0.82}
+          scrollBoost={0.7}
+          firstBand={{ background: "#64CFFF", text: "#0E1114" }}
+          secondBand={{ background: "#14171A", text: "#F4F2EE" }}
+          className="py-10 md:py-16"
         />
       </div>
 

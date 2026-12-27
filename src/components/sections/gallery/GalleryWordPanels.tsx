@@ -3,7 +3,10 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { useLenis } from "lenis/react";
 import BlurReveal from "@/components/kit/BlurReveal";
-import PerspectiveTiles, { type CaseStudyTile } from "@/components/showcase/PerspectiveTiles";
+import { type CaseStudyTile } from "@/components/showcase/PerspectiveTiles";
+import SpatialCardSlider from "@/components/showcase/SpatialCardSlider";
+import WeightShiftHeading from "@/components/showcase/WeightShiftHeading";
+import DotArrowFillButton from "@/components/showcase/DotArrowFillButton";
 import ShineLineConceptMiniSite from "./ShineLineConceptMiniSite";
 
 export type CaseStudy = CaseStudyTile & {
@@ -358,7 +361,14 @@ export default function GalleryWordPanels({
                 {label}
               </BlurReveal>
             )}
-            <BlurReveal as="h2" words={title} delay={0.05} className="max-w-3xl text-balance text-[length:var(--text-h2)] font-light" />
+            <WeightShiftHeading
+              lines={[title ?? "Concept Builds"]}
+              as="h2"
+              min={300}
+              max={620}
+              reach={2.6}
+              className="max-w-3xl font-heading text-[length:var(--text-h2)] font-light text-foreground whitespace-normal sm:whitespace-nowrap"
+            />
           </div>
           <BlurReveal delay={0.15} className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">
             Self-Initiated Concepts · <span className="hidden sm:inline">Select any build to explore</span><span className="sm:hidden">Tap any build to explore</span>
@@ -443,12 +453,12 @@ export default function GalleryWordPanels({
           );
         })()}
 
-        {/* Turning Showcase Carousel */}
-        <div className="py-4">
-          <PerspectiveTiles
+        {/* Curved Project Strip */}
+        <div className="py-2">
+          <SpatialCardSlider
             items={items}
             onSelect={(item) => handleSelectCase(item)}
-            ariaLabel="Interactive Concept Builds Carousel"
+            ariaLabel="Interactive Concept Builds Curved Strip"
           />
         </div>
       </div>
@@ -741,13 +751,11 @@ export default function GalleryWordPanels({
                       <p className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
                         Self-Initiated Concept Build · Demo Data Only
                       </p>
-                      <button
-                        type="button"
+                      <DotArrowFillButton
+                        text="Request a Quote for a Similar Build"
                         onClick={handleNavigateToContact}
-                        className="btn-primary btn-accent-sweep active:scale-[0.98] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground cursor-pointer"
-                      >
-                        <span className="btn-label">Request a Quote for a Similar Build</span>
-                      </button>
+                        size="sm"
+                      />
                     </div>
                   </div>
                 </motion.div>

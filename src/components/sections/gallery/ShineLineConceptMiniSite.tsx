@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import RollingNumber from "@/components/kit/RollingNumber";
 
 type Service = {
   id: string;
@@ -271,8 +272,14 @@ export default function ShineLineConceptMiniSite({
                 <span className="text-[#64CFFF] font-mono text-xs font-medium uppercase tracking-wider block">Interactive Scope Builder</span>
                 <h3 className="text-lg font-heading font-light text-[#F4F2EE] mt-0.5 break-words">Build a sample request</h3>
               </div>
-              <div className="text-xs text-[#AAB1BA] font-mono bg-[#101215] px-3 py-1.5 border border-[#22262B] self-start sm:self-auto shrink-0">
-                Estimated Scope Total: <span className="text-[#64CFFF] font-bold text-sm ml-1">${calculatedTotal}</span>
+              <div className="text-xs text-[#AAB1BA] font-mono bg-[#101215] px-3 py-1.5 border border-[#22262B] self-start sm:self-auto shrink-0 inline-flex items-baseline gap-1.5">
+                <span>Estimated Scope Total:</span>
+                <RollingNumber
+                  value={calculatedTotal}
+                  prefix="$"
+                  triggerOnView={false}
+                  className="text-[#64CFFF] font-bold text-sm"
+                />
               </div>
             </div>
 
@@ -366,9 +373,13 @@ export default function ShineLineConceptMiniSite({
 
             <div className="pt-3.5 border-t border-[#22262B] flex items-baseline justify-between gap-2 w-full min-w-0">
               <span className="text-xs font-sans text-[#AAB1BA]">Sample estimate</span>
-              <span className="text-[#64CFFF] font-mono font-bold text-lg text-right shrink-0">
-                ${calculatedTotal}.00
-              </span>
+              <RollingNumber
+                value={calculatedTotal}
+                prefix="$"
+                suffix=".00"
+                triggerOnView={false}
+                className="text-[#64CFFF] font-mono font-bold text-lg text-right shrink-0"
+              />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#22262B]/60 min-w-0 text-left">

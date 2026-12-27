@@ -1,44 +1,39 @@
 import { Outlet } from "react-router-dom";
-import NavbarMenuPill from "@/components/navbars/NavbarMenuPill";
+import MorphingDockMenu from "@/components/showcase/MorphingDockMenu";
 import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLanding";
+import CursorTrail from "@/components/kit/CursorTrail";
+import LightThreadsAccent from "@/components/kit/LightThreadsAccent";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
+    <div
+      className="relative isolate min-h-svh flex flex-col bg-background text-foreground"
+      data-button="default"
+      data-card="filled"
+      data-pattern="none"
+    >
+      <CursorTrail />
+      <LightThreadsAccent />
+
       <div data-webild-section="Header">
-        <NavbarMenuPill
+        <MorphingDockMenu
           brand="Kyzyne"
-          navItems={[
-            {
-              name: "Work",
-              href: "#gallery"
-            },
-            {
-              name: "Approach",
-              href: "#about"
-            },
-            {
-              name: "Services",
-              href: "#services"
-            },
-            {
-              name: "Process",
-              href: "#process"
-            },
-            {
-              name: "Contact",
-              href: "#contact"
-            }
+          homeHref="#hero"
+          links={[
+            { name: "Work", href: "#gallery" },
+            { name: "Approach", href: "#about" },
+            { name: "Services", href: "#services" },
+            { name: "Process", href: "#process" },
+            { name: "Contact", href: "#contact" },
           ]}
-          contact={{
-            text: "Kyzyne.studio@gmail.com",
-            href: "mailto:Kyzyne.studio@gmail.com"
-          }}
+          cta={{ text: "Request a Quote", href: "#contact" }}
         />
       </div>
-      <main className="flex-grow" data-button="default" data-card="filled" data-pattern="none">
+
+      <main className="relative z-10 flex-grow" data-button="default" data-card="filled" data-pattern="none">
         <Outlet />
       </main>
+
       <div data-webild-section="Footer" data-section="footer" className="relative z-[45]">
         <FooterWordmarkLanding
           brand="KYZYNE"
@@ -46,17 +41,17 @@ export default function Layout() {
             {
               text: "Privacy Policy",
               href: "#privacy",
-              action: "privacy"
+              action: "privacy",
             },
             {
               text: "Terms of Service",
               href: "#terms",
-              action: "terms"
+              action: "terms",
             },
             {
               text: "Request a Quote",
-              href: "#contact"
-            }
+              href: "#contact",
+            },
           ]}
           tagline="Precision becoming presence."
           copyright="© 2026 Kyzyne Studio. All rights reserved."

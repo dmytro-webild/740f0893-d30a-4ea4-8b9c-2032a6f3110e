@@ -1,4 +1,21 @@
 import BlurReveal from "@/components/kit/BlurReveal";
+import RollingNumber from "@/components/kit/RollingNumber";
+import DotArrowFillButton from "@/components/showcase/DotArrowFillButton";
+
+const renderAnimatedPrice = (price: string) => {
+  const match = price.match(/^(.*?)\$(\d[\d,]*(?:\.\d+)?)(.*)$/);
+  if (!match) return price;
+  const [, before, numStr, after] = match;
+  const num = Number(numStr.replace(/,/g, ""));
+  if (!Number.isFinite(num)) return price;
+  const decimals = numStr.includes(".") ? numStr.split(".")[1].length : 0;
+  return (
+    <span className="inline-flex items-baseline flex-wrap gap-x-1">
+      {before && <span>{before.trim()}</span>}
+      <RollingNumber value={num} prefix="$" suffix={after} decimals={decimals} />
+    </span>
+  );
+};
 
 type Spec = { label: string; value: string };
 
@@ -166,7 +183,9 @@ export default function PricingScopeColumns({
 
               {item.price && (
                 <div className="flex flex-col gap-1.5 border-l border-border pl-3.5 min-w-0">
-                  <p className="min-w-0 max-w-full text-[clamp(1.15rem,0.85rem+0.75vw,var(--text-h2))] font-light leading-[1.1] tracking-[-0.035em] tabular-nums text-foreground whitespace-nowrap [overflow-wrap:anywhere]">{item.price}</p>
+                  <p className="min-w-0 max-w-full text-[clamp(1.15rem,0.85rem+0.75vw,var(--text-h2))] font-light leading-[1.1] tracking-[-0.035em] tabular-nums text-foreground whitespace-nowrap [overflow-wrap:anywhere]">
+                    {renderAnimatedPrice(item.price)}
+                  </p>
                   {item.period && <p className="whitespace-nowrap text-[length:var(--text-small)] font-mono text-muted-foreground">{item.period}</p>}
                   {item.timeline && <p className="whitespace-nowrap text-[length:var(--text-small)] font-mono text-muted-foreground font-medium">{item.timeline}</p>}
                 </div>
@@ -185,25 +204,35 @@ export default function PricingScopeColumns({
                 </ul>
               )}
 
-              {item.button && (
-                <a
-                  href={item.button.href}
-                  onClick={() => {
-                    window.dispatchEvent(
-                      new CustomEvent("kyzyne:select-package", {
-                        detail: { packageIndex: index, packageName: item.title },
-                      })
-                    );
-                  }}
-                  className={
-                    item.highlighted
-                      ? "btn-primary btn-accent-sweep mt-auto w-full justify-center transition-transform duration-100 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-                      : "btn-secondary btn-accent-sweep mt-auto w-full justify-center transition-transform duration-100 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-                  }
-                >
-                  <span className="btn-label">{item.button.text}</span>
-                </a>
-              )}
+              {item.button &&
+                (item.highlighted ? (
+                  <DotArrowFillButton
+                    text={item.button.text}
+                    href={item.button.href}
+                    onClick={() => {
+                      window.dispatchEvent(
+                        new CustomEvent("kyzyne:select-package", {
+                          detail: { packageIndex: index, packageName: item.title },
+                        }),
+                      );
+                    }}
+                    className="mt-auto w-full"
+                  />
+                ) : (
+                  <a
+                    href={item.button.href}
+                    onClick={() => {
+                      window.dispatchEvent(
+                        new CustomEvent("kyzyne:select-package", {
+                          detail: { packageIndex: index, packageName: item.title },
+                        }),
+                      );
+                    }}
+                    className="btn-secondary btn-accent-sweep mt-auto w-full justify-center transition-transform duration-100 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                  >
+                    <span className="btn-label">{item.button.text}</span>
+                  </a>
+                ))}
             </BlurReveal>
           ))}
         </div>
@@ -238,7 +267,9 @@ export default function PricingScopeColumns({
                     <div className="flex items-baseline justify-between gap-4 border-b border-border pb-3">
                       <h4 className="text-[length:var(--text-h3)] font-light text-foreground">{plan.title}</h4>
                       <div className="flex items-baseline gap-1">
-                        <span className="text-[length:var(--text-h2)] font-light tracking-[-0.035em] text-foreground">{plan.price}</span>
+                        <span className="text-[length:var(--text-h2)] font-light tracking-[-0.035em] text-foreground">
+                          {renderAnimatedPrice(plan.price)}
+                        </span>
                         {plan.period && <span className="font-mono text-[length:var(--text-small)] text-muted-foreground">{plan.period}</span>}
                       </div>
                     </div>

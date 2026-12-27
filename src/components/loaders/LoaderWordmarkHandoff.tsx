@@ -31,8 +31,10 @@ export default function LoaderWordmarkHandoff({
       return;
     }
 
-    // 600ms continuous entrance animation sequence
-    const timer = setTimeout(() => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
       setStage("settled");
       try {
         sessionStorage.setItem("kyzyne-orbit-intro-played", "true");
@@ -40,9 +42,21 @@ export default function LoaderWordmarkHandoff({
         // ignore storage restrictions
       }
       onComplete?.();
-    }, 600);
+    };
 
-    return () => clearTimeout(timer);
+    const raf = requestAnimationFrame(() => {
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(finish).catch(finish);
+      } else {
+        finish();
+      }
+    });
+    const safety = window.setTimeout(finish, 280);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(safety);
+    };
   }, [reduced, onComplete]);
 
   const isSettled = stage === "settled" || reduced;

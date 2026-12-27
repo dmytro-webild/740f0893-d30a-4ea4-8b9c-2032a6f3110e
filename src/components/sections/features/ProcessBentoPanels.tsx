@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import BlurReveal from "@/components/kit/BlurReveal";
+import WeightShiftHeading from "@/components/showcase/WeightShiftHeading";
 
 type Step = { title: string; description?: string };
 
@@ -67,7 +68,14 @@ export default function ProcessBentoPanels({
               {tag}
             </BlurReveal>
           )}
-          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-3xl text-balance font-heading text-[length:var(--text-h2)] font-light" />
+          <WeightShiftHeading
+            lines={[title ?? "Our Process."]}
+            as="h2"
+            min={300}
+            max={620}
+            reach={2.5}
+            className="max-w-3xl font-heading text-[length:var(--text-h2)] font-light text-foreground whitespace-normal sm:whitespace-nowrap"
+          />
           {description && (
             <BlurReveal as="p" delay={0.15} className="max-w-[65ch] text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">
               {description}
