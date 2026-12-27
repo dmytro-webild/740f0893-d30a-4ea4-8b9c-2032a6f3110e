@@ -1,8 +1,9 @@
-import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Component, lazy, Suspense, useEffect, useRef, type ErrorInfo, type ReactNode } from 'react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { ReactLenis } from 'lenis/react'
 import { routes } from './routes'
 import Layout from './components/Layout'
+import { trackPageView } from './utils/analytics'
 
 const pages = import.meta.glob('./pages/*.tsx')
 
@@ -210,10 +211,22 @@ function useExternalLinksNewTab() {
   }, [])
 }
 
+function useGa4PageViews() {
+  const { pathname } = useLocation()
+  const lastTrackedPath = useRef<string | null>(null)
+
+  useEffect(() => {
+    if (lastTrackedPath.current === pathname) return
+    lastTrackedPath.current = pathname
+    trackPageView(pathname)
+  }, [pathname])
+}
+
 function App() {
   useWebildSelectionBridge()
   useExternalLinksNewTab()
   useRenderProbe()
+  useGa4PageViews()
   return (
     <ReactLenis root options={{ naiveDimensions: true }}>
       <RenderErrorBoundary>

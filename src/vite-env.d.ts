@@ -6,6 +6,8 @@ declare global {
   interface Window {
     __getVisualEditScript?: () => string
     __webildEditorInitialized?: boolean
+    dataLayer?: unknown[]
+    gtag?: (...args: unknown[]) => void
   }
 }
 

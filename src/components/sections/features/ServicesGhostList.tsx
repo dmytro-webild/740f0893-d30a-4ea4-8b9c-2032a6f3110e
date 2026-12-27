@@ -1,5 +1,6 @@
 import BlurReveal from "@/components/kit/BlurReveal";
 import DepthTiltCard from "@/components/library/effects/DepthTiltCard";
+import { trackPackageSelected } from "@/utils/analytics";
 
 export type Service = {
   title: string;
@@ -84,6 +85,7 @@ export default function ServicesGhostList({
                   <a
                     href={item.button.href}
                     onClick={() => {
+                      trackPackageSelected(item.title, "services_section");
                       window.dispatchEvent(
                         new CustomEvent("kyzyne:select-package", {
                           detail: { packageIndex: index, packageName: item.title },

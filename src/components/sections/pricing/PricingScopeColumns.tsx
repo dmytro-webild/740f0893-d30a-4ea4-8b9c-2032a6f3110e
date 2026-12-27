@@ -1,6 +1,7 @@
 import BlurReveal from "@/components/kit/BlurReveal";
 import RollingNumber from "@/components/kit/RollingNumber";
 import DotArrowFillButton from "@/components/showcase/DotArrowFillButton";
+import { trackPackageSelected } from "@/utils/analytics";
 
 const renderAnimatedPrice = (price: string) => {
   const match = price.match(/^(.*?)\$(\d[\d,]*(?:\.\d+)?)(.*)$/);
@@ -210,6 +211,7 @@ export default function PricingScopeColumns({
                     text={item.button.text}
                     href={item.button.href}
                     onClick={() => {
+                      trackPackageSelected(item.title, "pricing_section");
                       window.dispatchEvent(
                         new CustomEvent("kyzyne:select-package", {
                           detail: { packageIndex: index, packageName: item.title },
@@ -222,6 +224,7 @@ export default function PricingScopeColumns({
                   <a
                     href={item.button.href}
                     onClick={() => {
+                      trackPackageSelected(item.title, "pricing_section");
                       window.dispatchEvent(
                         new CustomEvent("kyzyne:select-package", {
                           detail: { packageIndex: index, packageName: item.title },
