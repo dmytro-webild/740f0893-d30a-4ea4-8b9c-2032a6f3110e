@@ -44,12 +44,12 @@ const GROWTH_PILLARS: Pillar[] = [
 
 const CAPABILITY_PILLS = [
   { label: "Websites" },
+  { label: "Marketing" },
   { label: "SEO" },
   { label: "CRM" },
-  { label: "Marketing" },
-  { label: "Mobile" },
   { label: "Booking" },
   { label: "Quotes" },
+  { label: "Mobile" },
   { label: "Speed" },
 ];
 
@@ -169,7 +169,7 @@ export default function AboutStatementBand({
       aria-label={ariaLabel ?? title}
       className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}
     >
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_88%,transparent)] p-6 lg:p-8 backdrop-blur-[14px]">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_92%,transparent)] p-6 lg:p-8">
         <div className="flex flex-col gap-4">
           {tag && (
             <BlurReveal
@@ -340,20 +340,20 @@ export default function AboutStatementBand({
           </div>
         </div>
 
-        {/* Compact Interactive Capability Tray (Bouncing Falling Objects) */}
+        {/* Connected Capabilities Grid (Kyzyne Stack) */}
         <div className="flex flex-col gap-3 border-t border-border pt-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
               Connected Capabilities
             </span>
             <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">
-              Drag &amp; toss capabilities
+              Select a pillar to explore
             </span>
           </div>
           <FallingObjects
             lines={["KYZYNE STACK"]}
             items={CAPABILITY_PILLS}
-            ariaLabel="Interactive studio capabilities tray"
+            ariaLabel="Connected capabilities — Kyzyne Stack"
             size="md"
           />
         </div>

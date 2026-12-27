@@ -138,7 +138,7 @@ export default function FooterWordmarkLanding({
 
   return (
     <footer aria-label={ariaLabel ?? "Footer"} className={`relative pb-[var(--gutter)] pt-[clamp(2.5rem,1.8rem+2.8vw,3rem)] ${className ?? ""}`}>
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-6 sm:gap-8 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-5 sm:p-6 lg:p-8 backdrop-blur-[14px]">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-6 sm:gap-8 border border-border bg-[color-mix(in_srgb,var(--background)_92%,transparent)] p-5 sm:p-6 lg:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
           <a href="#hero" className="flex items-center gap-2.5 font-mono text-[length:var(--text-h2)] font-light tracking-[-0.035em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
             <svg viewBox="0 0 18 18" aria-hidden="true" className="size-[22px]">

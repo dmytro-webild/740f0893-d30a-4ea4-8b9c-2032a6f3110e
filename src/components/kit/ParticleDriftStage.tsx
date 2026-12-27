@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { driftCount, publishDriftStats } from "@/components/kit/driftStats";
 import * as THREE from "three";
-import { stageHush } from "@/components/kit/stageHush";
 import { useWebildHold } from "@/components/kit/webildReady";
 import { DRIFT_SETS, type DriftSet } from "@/components/kit/driftShapes";
 
@@ -83,9 +82,11 @@ void main(){
   vec3 pa = role(int(uFrom + .5), ca), pb = role(int(uTo + .5), cb);
   vec3 p = mix(pa, pb, local);
   float mid = sin(local * 3.14159) * uCalm * step(.5, abs(uTo - uFrom));
-  float trailScale = (uSize < 2.5) ? 0.35 : 0.7;
-  vec3 noiseTrail = vec3(snoise(p * .5 + 3.1), snoise(p * .5 + 7.7), snoise(p * .5 + 1.3));
-  p += noiseTrail * mid * trailScale;
+  if (mid > 0.001) {
+    float trailScale = (uSize < 2.5) ? 0.35 : 0.7;
+    vec3 noiseTrail = vec3(snoise(p * .5 + 3.1), snoise(p * .5 + 7.7), snoise(p * .5 + 1.3));
+    p += noiseTrail * mid * trailScale;
+  }
   vec3 col = mix(ca, cb, local);
   float burstPulse = sin(local * 3.14159) * uCalm;
   float spark = step(0.91, aSeed.y) * burstPulse;
@@ -119,223 +120,324 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
   const ready = useWebildHold(wrapRef);
 
   useEffect(() => {
-    const wrap = wrapRef.current!;
-    const canvas = canvasRef.current!;
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!wrap || !canvas) return;
     const set = custom ?? DRIFT_SETS[variant] ?? DRIFT_SETS.drift;
-    const t0 = performance.now();
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const small = !matchMedia("(min-width: 880px)").matches;
-    const N = driftCount();
+    let disposed = false;
+    let cleanupFn: (() => void) | null = null;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    camera.position.set(0, 0, 11);
+    const init = () => {
+      if (disposed) return;
+      const t0 = performance.now();
+      const N = driftCount();
 
-    const built = new Map<unknown, Float32Array>();
-    const build = (b: (n: number) => Float32Array) => {
-      if (!built.has(b)) built.set(b, b(N));
-      return built.get(b)!;
-    };
-    const seed = new Float32Array(N * 2);
-    for (let i = 0; i < N * 2; i++) seed[i] = Math.random();
-    const hero = build(set.hero);
-    const stars = build(set.stars);
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(hero, 3));
-    geo.setAttribute("aHero", new THREE.BufferAttribute(hero, 3));
-    geo.setAttribute("aGalaxy", new THREE.BufferAttribute(build(set.galaxy), 3));
-    geo.setAttribute("aStars", new THREE.BufferAttribute(stars, 3));
-    geo.setAttribute("aModel", new THREE.BufferAttribute(build(set.model), 3));
-    geo.setAttribute("aClose", new THREE.BufferAttribute(build(set.close), 3));
-    geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 2));
-    geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 20);
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.5));
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, 0, 11);
 
-    const mat = new THREE.ShaderMaterial({
-      uniforms: {
-        uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uRing: { value: set.heroRing },
-        uPointer: { value: new THREE.Vector3(99, 99, 0) }, uPower: { value: 0 }, uTilt: { value: new THREE.Vector2() },
-        uSize: { value: small ? 2.2 : 2.8 }, uPR: { value: renderer.getPixelRatio() }, uCalm: { value: reduced ? 0 : 1 },
-        uHeroDim: { value: small ? 0.42 : 0.68 },
-        teal: { value: new THREE.Color() }, blue: { value: new THREE.Color() }, violet: { value: new THREE.Color() }, pink: { value: new THREE.Color() },
-      },
-      vertexShader: VERTEX,
-      fragmentShader: FRAGMENT,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    const u = mat.uniforms;
-    const points = new THREE.Points(geo, mat);
-    scene.add(points);
+      const built = new Map<unknown, Float32Array>();
+      const build = (b: (n: number) => Float32Array) => {
+        if (!built.has(b)) built.set(b, b(N));
+        return built.get(b)!;
+      };
+      const seed = new Float32Array(N * 2);
+      for (let i = 0; i < N * 2; i++) seed[i] = Math.random();
+      const hero = build(set.hero);
+      const stars = build(set.stars);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(hero, 3));
+      geo.setAttribute("aHero", new THREE.BufferAttribute(hero, 3));
+      geo.setAttribute("aGalaxy", new THREE.BufferAttribute(build(set.galaxy), 3));
+      geo.setAttribute("aStars", new THREE.BufferAttribute(stars, 3));
+      geo.setAttribute("aModel", new THREE.BufferAttribute(build(set.model), 3));
+      geo.setAttribute("aClose", new THREE.BufferAttribute(build(set.close), 3));
+      geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 2));
+      geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 20);
 
-    const moteGeo = new THREE.BufferGeometry().setAttribute(
-      "position",
-      new THREE.BufferAttribute(Float32Array.from({ length: 90 * 3 }, (_, i) => (i % 3 === 2 ? -6 - Math.random() * 8 : (Math.random() - 0.5) * 26)), 3),
-    );
-    const moteMat = new THREE.PointsMaterial({ size: 0.09, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending });
-    const motes = new THREE.Points(moteGeo, moteMat);
-    scene.add(motes);
-
-    const raw = (cs: CSSStyleDeclaration, name: string, out: THREE.Color) => {
-      const v = cs.getPropertyValue(name).trim();
-      if (v) out.setStyle(v).convertLinearToSRGB();
-    };
-    let colorKey = "";
-    const readColors = () => {
-      const cs = getComputedStyle(wrap);
-      const key = ["--particle-a", "--particle-b", "--particle-c", "--particle-d"].map((n) => cs.getPropertyValue(n)).join();
-      if (key === colorKey) return;
-      colorKey = key;
-      raw(cs, "--particle-a", u.teal.value);
-      raw(cs, "--particle-b", u.violet.value);
-      raw(cs, "--particle-c", u.pink.value);
-      raw(cs, "--particle-d", u.blue.value);
-      moteMat.color.copy(u.violet.value).lerp(u.blue.value, 0.5);
-    };
-    readColors();
-    const observer = new MutationObserver(readColors);
-    observer.observe(document.documentElement, { attributes: true });
-    const host = wrap.closest("main");
-    if (host) observer.observe(host, { attributes: true });
-
-    let cachedSections: { el: HTMLElement; k: number }[] = [];
-    const readSections = () => {
-      cachedSections = Array.from(document.querySelectorAll<HTMLElement>("[data-drift]"))
-        .map((el) => ({ el, k: ROLES.indexOf(el.dataset.drift as DriftRole) }))
-        .filter((s) => s.k >= 0);
-    };
-    readSections();
-    const sections = () => cachedSections;
-
-    const listPos = (list: { el: HTMLElement }[]) => {
-      if (!list.length) return 0;
-      const mid = innerHeight / 2;
-      const ys = list.map(({ el }) => {
-        const r = el.getBoundingClientRect();
-        return r.top + Math.min(r.height, innerHeight) / 2;
+      const mat = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uRing: { value: set.heroRing },
+          uPointer: { value: new THREE.Vector3(99, 99, 0) }, uPower: { value: 0 }, uTilt: { value: new THREE.Vector2() },
+          uSize: { value: small ? 2.4 : 3.0 }, uPR: { value: renderer.getPixelRatio() }, uCalm: { value: reduced ? 0 : 1 },
+          uHeroDim: { value: small ? 0.42 : 0.68 },
+          teal: { value: new THREE.Color() }, blue: { value: new THREE.Color() }, violet: { value: new THREE.Color() }, pink: { value: new THREE.Color() },
+        },
+        vertexShader: VERTEX,
+        fragmentShader: FRAGMENT,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
       });
-      if (mid <= ys[0]) return 0;
-      for (let i = 0; i < ys.length - 1; i++) {
-        if (mid >= ys[i] && mid <= ys[i + 1]) return i + THREE.MathUtils.smoothstep((mid - ys[i]) / (ys[i + 1] - ys[i]), 0.35, 0.65);
-      }
-      return ys.length - 1;
-    };
+      const u = mat.uniforms;
+      const points = new THREE.Points(geo, mat);
+      scene.add(points);
 
-    const ndc = new THREE.Vector2();
-    const ray = new THREE.Raycaster();
-    const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
-    const hit = new THREE.Vector3();
-    const tilt = new THREE.Vector2();
-    let pointerOn = false;
-    let power = 0;
-    const onPointer = (e: PointerEvent) => {
-      const px = e.clientX / innerWidth;
-      const py = e.clientY / innerHeight;
-      ndc.set(px * 2 - 1, -py * 2 + 1);
-      pointerOn = true;
-      ray.setFromCamera(ndc, camera);
-      if (ray.ray.intersectPlane(plane, hit)) u.uPointer.value.copy(hit);
-      if (!reduced && auroraRef.current) {
-        auroraRef.current.style.setProperty("--lx", `${(30 + px * 40).toFixed(1)}%`);
-        auroraRef.current.style.setProperty("--ly", `${(22 + py * 44).toFixed(1)}%`);
-      }
-    };
-    const onLeave = () => (pointerOn = false);
-    addEventListener("pointermove", onPointer, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeave);
+      const moteCount = small ? 36 : 64;
+      const moteGeo = new THREE.BufferGeometry().setAttribute(
+        "position",
+        new THREE.BufferAttribute(Float32Array.from({ length: moteCount * 3 }, (_, i) => (i % 3 === 2 ? -6 - Math.random() * 8 : (Math.random() - 0.5) * 26)), 3),
+      );
+      const moteMat = new THREE.PointsMaterial({ size: 0.09, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending });
+      const motes = new THREE.Points(moteGeo, moteMat);
+      scene.add(motes);
 
-    const resize = () => {
-      readSections();
-      renderer.setSize(innerWidth, innerHeight, false);
-      camera.aspect = innerWidth / innerHeight;
-      camera.position.z = camera.aspect < 0.8 ? 17 : 11;
-      camera.updateProjectionMatrix();
-    };
-    addEventListener("resize", resize);
-    resize();
+      const raw = (cs: CSSStyleDeclaration, name: string, out: THREE.Color) => {
+        const v = cs.getPropertyValue(name).trim();
+        if (v) out.setStyle(v).convertLinearToSRGB();
+      };
+      let colorKey = "";
+      const readColors = () => {
+        const cs = getComputedStyle(wrap);
+        const key = ["--particle-a", "--particle-b", "--particle-c", "--particle-d"].map((n) => cs.getPropertyValue(n)).join();
+        if (key === colorKey) return;
+        colorKey = key;
+        raw(cs, "--particle-a", u.teal.value);
+        raw(cs, "--particle-b", u.violet.value);
+        raw(cs, "--particle-c", u.pink.value);
+        raw(cs, "--particle-d", u.blue.value);
+        moteMat.color.copy(u.violet.value).lerp(u.blue.value, 0.5);
+      };
+      readColors();
+      const observer = new MutationObserver(readColors);
+      observer.observe(document.documentElement, { attributes: true });
+      const host = wrap.closest("main");
+      if (host) observer.observe(host, { attributes: true });
 
-    publish({ count: N, frameMs: 0, firstFrame: 0, fps: 0 });
-    let frames = 0, acc = 0, firstFrame = 0;
-    let pos = 0;
-    let last = performance.now();
-    let raf = 0;
-    const frame = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 1 / 20);
-      last = now;
-      canvas.style.opacity = String(stageHush('[data-drift="none"]'));
-      const list = sections();
-      const target = listPos(list);
-      pos += (target - pos) * Math.min(1, dt * (reduced ? 20 : 4));
-      const i = Math.min(Math.floor(pos), Math.max(list.length - 1, 0));
-      const from = list[i]?.k ?? 0;
-      const to = list[Math.min(i + 1, list.length - 1)]?.k ?? from;
-      const f = THREE.MathUtils.clamp(pos - i, 0, 1);
-      u.uFrom.value = from;
-      u.uTo.value = to;
-      u.uMix.value = f;
-      u.uTime.value = now / 1000;
-      power += ((pointerOn ? 1 : 0) - power) * Math.min(1, dt * 5);
-      u.uPower.value = power * (reduced ? 0.4 : 1);
-      tilt.x += ((pointerOn ? ndc.x * 0.35 : 0) - tilt.x) * Math.min(1, dt * 2.5);
-      tilt.y += ((pointerOn ? -ndc.y * 0.2 : 0) - tilt.y) * Math.min(1, dt * 2.5);
-      u.uTilt.value.copy(tilt);
-      const heroWeight = (from === 0 ? 1 - f : 0) + (to === 0 ? f : 0);
-      const isLowHeight = innerHeight < 900;
-      const isMobile = innerWidth < 880;
-      const halfWidthAtZ = camera.aspect * Math.tan(((camera.fov ?? 38) * Math.PI) / 360) * camera.position.z;
-      let shift = isMobile ? heroWeight * Math.min(halfWidthAtZ * 0.25, 0.9) : heroWeight * Math.min(halfWidthAtZ * 0.48, 2.55);
-      if (isLowHeight && !isMobile && heroWeight > 0.05) {
-        shift = Math.max(shift, halfWidthAtZ * 0.5);
-      }
-      const targetY = isMobile ? heroWeight * 1.15 : heroWeight * 0.2;
-      points.position.x += (shift - points.position.x) * Math.min(1, dt * 4);
-      points.position.y += (targetY - points.position.y) * Math.min(1, dt * 4);
-      const targetScale = heroWeight > 0.05 ? (isMobile ? 0.68 : isLowHeight ? 0.8 : 0.88) : 1.0;
-      const currentScale = points.scale.x + (targetScale - points.scale.x) * Math.min(1, dt * 4);
-      points.scale.set(currentScale, currentScale, currentScale);
-      const targetDim = THREE.MathUtils.lerp(1.0, isMobile ? 0.42 : 0.68, heroWeight);
-      u.uHeroDim.value += (targetDim - u.uHeroDim.value) * Math.min(1, dt * 4);
-      motes.rotation.y += dt * 0.01;
+      // Cache section document Y bounds to avoid getBoundingClientRect() on every frame
+      let cachedSections: { k: number; top: number; height: number }[] = [];
+      let hushBounds: { top: number; bottom: number }[] = [];
+      let vw = innerWidth;
+      let vh = innerHeight;
+      let scrollY = window.scrollY;
 
-      renderer.render(scene, camera);
-      ready();
-      if (!firstFrame) {
-        firstFrame = (performance.now() - t0) / 1000;
-        publish({ firstFrame });
-      }
-      frames++;
-      acc += dt;
-      if (acc > 0.5) {
-        publish({ fps: Math.round(frames / acc), frameMs: (acc / frames) * 1000 });
-        frames = 0;
-        acc = 0;
-      }
+      const measureLayout = () => {
+        vw = innerWidth;
+        vh = innerHeight;
+        scrollY = window.scrollY;
+        cachedSections = Array.from(document.querySelectorAll<HTMLElement>("[data-drift]"))
+          .map((el) => {
+            const k = ROLES.indexOf(el.dataset.drift as DriftRole);
+            const r = el.getBoundingClientRect();
+            return { k, top: r.top + scrollY, height: r.height };
+          })
+          .filter((s) => s.k >= 0);
+        hushBounds = Array.from(document.querySelectorAll<HTMLElement>('[data-drift="none"]')).map((el) => {
+          const r = el.getBoundingClientRect();
+          return { top: r.top + scrollY, bottom: r.bottom + scrollY };
+        });
+      };
+
+      const listPos = () => {
+        if (!cachedSections.length) return 0;
+        const mid = scrollY + vh / 2;
+        const ys = cachedSections.map((s) => s.top + Math.min(s.height, vh) / 2);
+        if (mid <= ys[0]) return 0;
+        for (let i = 0; i < ys.length - 1; i++) {
+          if (mid >= ys[i] && mid <= ys[i + 1]) return i + THREE.MathUtils.smoothstep((mid - ys[i]) / (ys[i + 1] - ys[i]), 0.35, 0.65);
+        }
+        return ys.length - 1;
+      };
+
+      const getHushOpacity = () => {
+        if (!hushBounds.length) return 1;
+        const mid = scrollY + vh / 2;
+        const band = vh * 0.35;
+        let hush = 0;
+        for (let i = 0; i < hushBounds.length; i++) {
+          const b = hushBounds[i];
+          const d = mid < b.top ? b.top - mid : mid > b.bottom ? mid - b.bottom : 0;
+          const t = 1 - Math.min(1, d / band);
+          hush = Math.max(hush, t * t * (3 - 2 * t));
+        }
+        return 1 - hush;
+      };
+
+      const ndc = new THREE.Vector2();
+      const ray = new THREE.Raycaster();
+      const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+      const hit = new THREE.Vector3();
+      const tilt = new THREE.Vector2();
+      let pointerOn = false;
+      let pointerDirty = false;
+      let lastPx = 0.5;
+      let lastPy = 0.5;
+      let power = 0;
+      let lastOpacity = -1;
+      let raf = 0;
+
+      const onPointer = (e: PointerEvent) => {
+        if (e.pointerType === "touch") return;
+        lastPx = e.clientX / vw;
+        lastPy = e.clientY / vh;
+        pointerOn = true;
+        pointerDirty = true;
+        if (reduced && !raf && !document.hidden) {
+          last = performance.now();
+          raf = requestAnimationFrame(frame);
+        }
+      };
+      const onLeave = () => {
+        pointerOn = false;
+        if (reduced && !raf && !document.hidden) {
+          last = performance.now();
+          raf = requestAnimationFrame(frame);
+        }
+      };
+      const onScroll = () => {
+        scrollY = window.scrollY;
+        if (reduced && !raf && !document.hidden) {
+          last = performance.now();
+          raf = requestAnimationFrame(frame);
+        }
+      };
+
+      addEventListener("pointermove", onPointer, { passive: true });
+      addEventListener("scroll", onScroll, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onLeave);
+
+      const resize = () => {
+        measureLayout();
+        renderer.setSize(vw, vh, false);
+        camera.aspect = vw / Math.max(1, vh);
+        camera.position.z = camera.aspect < 0.8 ? 17 : 11;
+        camera.updateProjectionMatrix();
+        if (reduced && !raf && !document.hidden) {
+          last = performance.now();
+          raf = requestAnimationFrame(frame);
+        }
+      };
+      const ro = new ResizeObserver(() => {
+        measureLayout();
+      });
+      ro.observe(document.body);
+      addEventListener("resize", resize, { passive: true });
+      resize();
+
+      publish({ count: N, frameMs: 0, firstFrame: 0, fps: 0 });
+      let frames = 0, acc = 0, firstFrame = 0;
+      let pos = listPos();
+      let last = performance.now();
+
+      const frame = (now: number) => {
+        raf = 0;
+        if (document.hidden || disposed) return;
+        const dt = Math.min((now - last) / 1000, 1 / 20);
+        last = now;
+
+        if (pointerDirty) {
+          pointerDirty = false;
+          ndc.set(lastPx * 2 - 1, -lastPy * 2 + 1);
+          ray.setFromCamera(ndc, camera);
+          if (ray.ray.intersectPlane(plane, hit)) u.uPointer.value.copy(hit);
+          if (!reduced && auroraRef.current) {
+            auroraRef.current.style.setProperty("--lx", `${(30 + lastPx * 40).toFixed(1)}%`);
+            auroraRef.current.style.setProperty("--ly", `${(22 + lastPy * 44).toFixed(1)}%`);
+          }
+        }
+
+        const nextOpacity = getHushOpacity();
+        if (Math.abs(nextOpacity - lastOpacity) > 0.005) {
+          lastOpacity = nextOpacity;
+          canvas.style.opacity = nextOpacity.toFixed(3);
+        }
+
+        const target = listPos();
+        pos += (target - pos) * Math.min(1, dt * (reduced ? 20 : 4));
+        const i = Math.min(Math.floor(pos), Math.max(cachedSections.length - 1, 0));
+        const from = cachedSections[i]?.k ?? 0;
+        const to = cachedSections[Math.min(i + 1, cachedSections.length - 1)]?.k ?? from;
+        const f = THREE.MathUtils.clamp(pos - i, 0, 1);
+        u.uFrom.value = from;
+        u.uTo.value = to;
+        u.uMix.value = f;
+        u.uTime.value = now / 1000;
+        power += ((pointerOn ? 1 : 0) - power) * Math.min(1, dt * 5);
+        u.uPower.value = power * (reduced ? 0.4 : 1);
+        tilt.x += ((pointerOn ? ndc.x * 0.35 : 0) - tilt.x) * Math.min(1, dt * 2.5);
+        tilt.y += ((pointerOn ? -ndc.y * 0.2 : 0) - tilt.y) * Math.min(1, dt * 2.5);
+        u.uTilt.value.copy(tilt);
+        const heroWeight = (from === 0 ? 1 - f : 0) + (to === 0 ? f : 0);
+        const isLowHeight = vh < 900;
+        const isMobile = vw < 880;
+        const halfWidthAtZ = camera.aspect * Math.tan(((camera.fov ?? 38) * Math.PI) / 360) * camera.position.z;
+        let shift = isMobile ? heroWeight * Math.min(halfWidthAtZ * 0.25, 0.9) : heroWeight * Math.min(halfWidthAtZ * 0.48, 2.55);
+        if (isLowHeight && !isMobile && heroWeight > 0.05) {
+          shift = Math.max(shift, halfWidthAtZ * 0.5);
+        }
+        const targetY = isMobile ? heroWeight * 1.15 : heroWeight * 0.2;
+        points.position.x += (shift - points.position.x) * Math.min(1, dt * 4);
+        points.position.y += (targetY - points.position.y) * Math.min(1, dt * 4);
+        const targetScale = heroWeight > 0.05 ? (isMobile ? 0.68 : isLowHeight ? 0.8 : 0.88) : 1.0;
+        const currentScale = points.scale.x + (targetScale - points.scale.x) * Math.min(1, dt * 4);
+        points.scale.set(currentScale, currentScale, currentScale);
+        const targetDim = THREE.MathUtils.lerp(1.0, isMobile ? 0.42 : 0.68, heroWeight);
+        u.uHeroDim.value += (targetDim - u.uHeroDim.value) * Math.min(1, dt * 4);
+        if (!reduced) motes.rotation.y += dt * 0.01;
+
+        renderer.render(scene, camera);
+        ready();
+        if (!firstFrame) {
+          firstFrame = (performance.now() - t0) / 1000;
+          publish({ firstFrame });
+        }
+        frames++;
+        acc += dt;
+        if (acc > 0.5) {
+          publish({ fps: Math.round(frames / acc), frameMs: (acc / frames) * 1000 });
+          frames = 0;
+          acc = 0;
+        }
+
+        const settled = reduced && Math.abs(target - pos) < 0.002 && Math.abs(power - (pointerOn ? 1 : 0)) < 0.01 && Math.abs(shift - points.position.x) < 0.01;
+        if (!settled) {
+          raf = requestAnimationFrame(frame);
+        }
+      };
+
+      const onVisibility = () => {
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+        if (!document.hidden && !disposed) {
+          last = performance.now();
+          raf = requestAnimationFrame(frame);
+        }
+      };
+      document.addEventListener("visibilitychange", onVisibility);
       raf = requestAnimationFrame(frame);
+
+      cleanupFn = () => {
+        if (raf) cancelAnimationFrame(raf);
+        document.removeEventListener("visibilitychange", onVisibility);
+        removeEventListener("pointermove", onPointer);
+        removeEventListener("scroll", onScroll);
+        document.documentElement.removeEventListener("pointerleave", onLeave);
+        removeEventListener("resize", resize);
+        ro.disconnect();
+        observer.disconnect();
+        geo.dispose();
+        mat.dispose();
+        moteGeo.dispose();
+        moteMat.dispose();
+        renderer.dispose();
+      };
     };
-    const onVisibility = () => {
-      cancelAnimationFrame(raf);
-      if (!document.hidden) {
-        last = performance.now();
-        raf = requestAnimationFrame(frame);
-      }
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-    raf = requestAnimationFrame(frame);
+
+    // Defer decorative WebGL startup until after initial text & navigation paint
+    const timer = window.setTimeout(() => {
+      init();
+    }, 60);
 
     return () => {
-      cancelAnimationFrame(raf);
-      document.removeEventListener("visibilitychange", onVisibility);
-      removeEventListener("pointermove", onPointer);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
-      removeEventListener("resize", resize);
-      observer.disconnect();
-      geo.dispose();
-      mat.dispose();
-      moteGeo.dispose();
-      moteMat.dispose();
-      renderer.dispose();
+      disposed = true;
+      window.clearTimeout(timer);
+      cleanupFn?.();
     };
   }, [variant, custom, ready]);
 

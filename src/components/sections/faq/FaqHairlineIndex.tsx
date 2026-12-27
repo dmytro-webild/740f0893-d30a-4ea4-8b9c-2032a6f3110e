@@ -53,7 +53,7 @@ export default function FaqHairlineIndex({
 
   return (
     <section data-drift="stars" aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] text-foreground ${className ?? ""}`}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-6 lg:p-8 backdrop-blur-[14px]">
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center border border-border bg-[color-mix(in_srgb,var(--background)_92%,transparent)] p-6 lg:p-8">
         <svg viewBox="0 0 22 22" aria-hidden="true" className="mb-[1.125rem] size-[1.125rem] text-foreground">
           <path d={STAR} stroke="currentColor" strokeWidth="1.4" fill="none" />
         </svg>
