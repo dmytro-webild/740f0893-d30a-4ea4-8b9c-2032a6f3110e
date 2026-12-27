@@ -1,5 +1,5 @@
 import BlurReveal from "@/components/kit/BlurReveal";
-import StarButton from "@/components/kit/StarButton";
+import DotArrowFillButton from "@/components/showcase/DotArrowFillButton";
 
 type Button = { text: string; href: string };
 
@@ -96,7 +96,12 @@ export default function HeroShapeSplit({
                   </a>
                 )}
                 {primaryButton && (
-                  <StarButton text={primaryButton.text} href={primaryButton.href} onClick={handlePrimaryClick} className="w-full sm:w-auto" />
+                  <DotArrowFillButton
+                    text={primaryButton.text}
+                    href={primaryButton.href}
+                    onClick={handlePrimaryClick}
+                    className="w-full sm:w-auto"
+                  />
                 )}
               </div>
               {tertiaryButton && (

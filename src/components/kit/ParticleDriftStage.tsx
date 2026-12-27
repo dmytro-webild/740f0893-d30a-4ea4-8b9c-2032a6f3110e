@@ -114,6 +114,7 @@ type ParticleDriftStageProps = { variant?: string; set?: DriftSet; className?: s
 
 export default function ParticleDriftStage({ variant = "drift", set: custom, className }: ParticleDriftStageProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const auroraRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ready = useWebildHold(wrapRef);
 
@@ -226,10 +227,16 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     let pointerOn = false;
     let power = 0;
     const onPointer = (e: PointerEvent) => {
-      ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+      const px = e.clientX / innerWidth;
+      const py = e.clientY / innerHeight;
+      ndc.set(px * 2 - 1, -py * 2 + 1);
       pointerOn = true;
       ray.setFromCamera(ndc, camera);
       if (ray.ray.intersectPlane(plane, hit)) u.uPointer.value.copy(hit);
+      if (!reduced && auroraRef.current) {
+        auroraRef.current.style.setProperty("--lx", `${(30 + px * 40).toFixed(1)}%`);
+        auroraRef.current.style.setProperty("--ly", `${(22 + py * 44).toFixed(1)}%`);
+      }
     };
     const onLeave = () => (pointerOn = false);
     addEventListener("pointermove", onPointer, { passive: true });
@@ -329,7 +336,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
 
   return (
     <div ref={wrapRef} aria-hidden="true" className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background ${className ?? ""}`}>
-      <div className="drift-aurora absolute inset-0 overflow-hidden">
+      <div ref={auroraRef} className="drift-aurora absolute inset-0 overflow-hidden">
         <div />
         <div />
         <div />

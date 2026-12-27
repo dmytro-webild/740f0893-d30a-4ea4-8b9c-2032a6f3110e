@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import BlurReveal from "@/components/kit/BlurReveal";
+import DotArrowFillButton from "@/components/showcase/DotArrowFillButton";
 import { useSiteForm } from "@/components/kit/submitForm";
 
 type Field = {
@@ -229,9 +230,12 @@ export default function ContactUnderlineForm({
 
             {button && (
               <BlurReveal className="pt-4 flex flex-col gap-3">
-                <button type="submit" disabled={form.sent || form.sending} className="btn-primary w-full sm:w-auto">
-                  <span className="btn-label">{form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : button.text}</span>
-                </button>
+                <DotArrowFillButton
+                  type="submit"
+                  disabled={form.sent || form.sending}
+                  text={form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : button.text}
+                  className="w-full sm:w-auto sm:self-start"
+                />
 
                 {form.failed && (
                   <div className="border border-red-500/30 bg-red-500/10 p-4 rounded text-sm text-foreground flex flex-col gap-1.5 font-mono">
