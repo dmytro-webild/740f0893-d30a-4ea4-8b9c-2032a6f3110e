@@ -52,10 +52,14 @@ const VelocityCursor = ({
     const inner = [regular, pointer];
     let current = 0;
     let target = 0;
+    let px = 0;
+    let py = 0;
     let lastX = 0;
     let lastTime = performance.now();
     let hasPos = false;
+    let posDirty = false;
     let visible = false;
+    let isPointerMode = false;
     let raf = 0;
 
     const setCursorVisible = (show: boolean) => {
@@ -65,11 +69,18 @@ const VelocityCursor = ({
     };
 
     const setPointerMode = (isPointer: boolean) => {
+      if (isPointerMode === isPointer) return;
+      isPointerMode = isPointer;
       regular.style.display = isPointer ? "none" : "block";
       pointer.style.display = isPointer ? "block" : "none";
     };
 
     const animate = () => {
+      raf = 0;
+      if (posDirty) {
+        posDirty = false;
+        cursor.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+      }
       current += (target - current) * 0.14;
       target *= 0.88;
       if (Math.abs(current) < 0.05 && Math.abs(target) < 0.05) {
@@ -78,7 +89,6 @@ const VelocityCursor = ({
         for (const el of inner) {
           el.style.transform = "rotate(0deg)";
         }
-        raf = 0;
         return;
       }
       const rot = `rotate(${current.toFixed(2)}deg)`;
@@ -105,12 +115,12 @@ const VelocityCursor = ({
         return;
       }
 
-      // Position directly with GPU translate3d so movement has zero lag
-      cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      px = e.clientX;
+      py = e.clientY;
+      posDirty = true;
       setCursorVisible(true);
 
-      const isInteractive = !!targetEl?.closest(hoverSelector);
-      setPointerMode(isInteractive);
+      setPointerMode(!!targetEl?.closest(hoverSelector));
 
       const now = performance.now();
       if (hasPos) {
@@ -118,12 +128,12 @@ const VelocityCursor = ({
         if (dt > 0) {
           const velocity = ((e.clientX - lastX) / dt) * 32;
           target = Math.max(Math.min(velocity, maxRotation), -maxRotation);
-          wake();
         }
       }
       lastX = e.clientX;
       lastTime = now;
       hasPos = true;
+      wake();
     };
 
     const onLeave = () => {

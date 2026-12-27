@@ -82,6 +82,8 @@ const LanyardBadge = ({ imageSrc, title, description, label, tag, code, strapTex
       anchorX = stage.clientWidth / 2;
       cardW = card.offsetWidth;
       cardH = card.offsetHeight;
+      shadow.style.width = `${cardW}px`;
+      shadow.style.height = `${cardH}px`;
       const rope = Math.max(110, stage.clientHeight * 0.28);
       for (let i = 0; i < SEGMENTS; i++) lengths[i] = rope / SEGMENTS;
       lengths[SEGMENTS] = CLIP + card.offsetHeight;
@@ -182,8 +184,6 @@ const LanyardBadge = ({ imageSrc, title, description, label, tag, code, strapTex
       card.style.transform = `translate3d(${x[clip] - cardW / 2}px, ${y[clip] + CLIP}px, ${lift * 60}px) rotate(${-angle}rad) rotateY(${ry}deg) rotateX(${rx}deg)`;
       card.style.setProperty("--ex", `${Math.sin((ry * Math.PI) / 180) * -5}px`);
       card.style.setProperty("--ey", `${Math.sin((rx * Math.PI) / 180) * 5 + 1.5}px`);
-      shadow.style.width = `${cardW}px`;
-      shadow.style.height = `${cardH}px`;
       shadow.style.opacity = `${0.55 - lift * 0.2}`;
       shadow.style.transform = `translate3d(${x[clip] - cardW / 2 + 22 + lift * 34 - ry * 0.6}px, ${y[clip] + CLIP + 30 + lift * 46}px, 0) rotate(${-angle}rad) scale(${Math.max(Math.cos((ry * Math.PI) / 180), 0.3) * (1 + lift * 0.05)}, ${1 + lift * 0.05})`;
       strapShadow.style.transform = `translate(${12 + lift * 10}px, ${16 + lift * 14}px)`;
@@ -294,11 +294,11 @@ const LanyardBadge = ({ imageSrc, title, description, label, tag, code, strapTex
     <div ref={stageRef} className={cn("relative w-full overflow-hidden perspective-[1200px]", className)}>
       <div ref={shadowRef} aria-hidden="true" className="absolute top-0 left-0 origin-[50%_-20px] rounded-xl bg-[color-mix(in_oklab,black_70%,transparent)] blur-xl pointer-events-none will-change-transform" />
       <svg aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible pointer-events-none">
-        <path ref={strapShadowRef} fill="none" strokeWidth={20} strokeLinecap="round" className="stroke-[color-mix(in_oklab,black_45%,transparent)] blur-[5px]" />
+        <path ref={strapShadowRef} fill="none" strokeWidth={20} strokeLinecap="round" className="stroke-[color-mix(in_oklab,black_32%,transparent)]" />
         <path ref={pathRef} id={pathId} fill="none" strokeWidth={20} strokeLinecap="round" className="stroke-[#1a1f26]" />
         {strapText && (
           <text className="fill-accent text-[8.5px] font-mono font-medium uppercase tracking-[0.28em]" dominantBaseline="central">
-            <textPath href={`#${pathId}`}>{`${strapText}  •  `.repeat(40)}</textPath>
+            <textPath href={`#${pathId}`}>{`${strapText}  •  `.repeat(10)}</textPath>
           </text>
         )}
       </svg>

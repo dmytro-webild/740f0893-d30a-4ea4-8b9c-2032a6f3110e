@@ -88,13 +88,11 @@ export default function LoaderWordmarkHandoff({
               <stop offset="100%" stopColor="#7a52ff" stopOpacity="0.8" />
             </linearGradient>
 
-            <filter id="light-catch-glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
+            <radialGradient id="light-catch-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.85" />
+              <stop offset="40%" stopColor="#2fdbb8" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#2fdbb8" stopOpacity="0" />
+            </radialGradient>
           </defs>
 
           {/* Faint ambient guide orbit */}
@@ -129,13 +127,13 @@ export default function LoaderWordmarkHandoff({
           {/* Light catch spark at top-right curve */}
           <g
             transform="translate(325, 52)"
-            className={`transition-all duration-300 ${
+            className={`transition-[opacity,transform] duration-300 ${
               isSettled
                 ? "opacity-80 scale-100"
-                : "opacity-0 scale-50 animate-[pulse_0.4s_ease-out_480ms_forwards]"
+                : "opacity-0 scale-50"
             }`}
-            filter="url(#light-catch-glow)"
           >
+            <circle cx="0" cy="0" r="18" fill="url(#light-catch-halo)" />
             {/* 4-point star spark */}
             <path
               d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z"
@@ -147,7 +145,7 @@ export default function LoaderWordmarkHandoff({
 
         {/* Central White KYZYNE Wordmark */}
         <div className="relative z-10 flex items-center justify-center pointer-events-none select-none">
-          <span className="font-sans font-light tracking-[0.28em] text-[length:clamp(1.25rem,0.95rem+1.6vw,2.25rem)] text-white/75 uppercase drop-shadow-[0_2px_10px_rgba(255,255,255,0.16)]">
+          <span className="font-sans font-light tracking-[0.28em] text-[length:clamp(1.25rem,0.95rem+1.6vw,2.25rem)] text-white/75 uppercase">
             {brand}
           </span>
         </div>

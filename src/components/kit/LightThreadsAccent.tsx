@@ -82,14 +82,10 @@ export default function LightThreadsAccent() {
 
   useEffect(() => {
     if (!enabled) return;
-    const lengths = pathRefs.current.map((p) => (p ? p.getTotalLength() : 0));
-    pathRefs.current.forEach((p, i) => {
-      if (!p) return;
-      p.style.strokeDasharray = `${lengths[i]}`;
-      p.style.strokeDashoffset = `${lengths[i] * 0.82}`;
-    });
-
     let raf = 0;
+    let lengths: number[] = [];
+    let lastOffsets: number[] = [];
+
     const sync = () => {
       raf = 0;
       const doc = document.documentElement;
@@ -97,21 +93,35 @@ export default function LightThreadsAccent() {
       const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       const drawAmt = 0.18 + progress * 0.82;
       pathRefs.current.forEach((p, i) => {
-        if (!p) return;
+        if (!p || !lengths[i]) return;
         const len = lengths[i];
         const eased = Math.min(1, drawAmt * threads[i].lag);
-        p.style.strokeDashoffset = `${(len * (1 - eased)).toFixed(1)}`;
+        const nextOffset = len * (1 - eased);
+        if (Math.abs(nextOffset - (lastOffsets[i] ?? -1)) < 0.5) return;
+        lastOffsets[i] = nextOffset;
+        p.style.strokeDashoffset = nextOffset.toFixed(1);
       });
     };
+
+    const initRaf = requestAnimationFrame(() => {
+      lengths = pathRefs.current.map((p) => (p ? p.getTotalLength() : 0));
+      lastOffsets = lengths.map((l) => l * 0.82);
+      pathRefs.current.forEach((p, i) => {
+        if (!p || !lengths[i]) return;
+        p.style.strokeDasharray = `${lengths[i]}`;
+        p.style.strokeDashoffset = `${lastOffsets[i]}`;
+      });
+      sync();
+    });
 
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(sync);
     };
 
-    sync();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
+      cancelAnimationFrame(initRaf);
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
@@ -124,6 +134,10 @@ export default function LightThreadsAccent() {
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[5] overflow-hidden opacity-80"
+      style={{
+        maskImage: "linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.85) 22%, rgba(0,0,0,0.8) 78%, rgba(0,0,0,0.2) 100%)",
+        WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.85) 22%, rgba(0,0,0,0.8) 78%, rgba(0,0,0,0.2) 100%)",
+      }}
     >
       <svg
         ref={svgRef}
@@ -132,18 +146,7 @@ export default function LightThreadsAccent() {
         className="h-full w-full"
         fill="none"
       >
-        <defs>
-          <linearGradient id="kyzyne-thread-fade" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="white" stopOpacity="0.15" />
-            <stop offset="22%" stopColor="white" stopOpacity="0.85" />
-            <stop offset="78%" stopColor="white" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="white" stopOpacity="0.2" />
-          </linearGradient>
-          <mask id="kyzyne-thread-mask">
-            <rect width="1000" height="1000" fill="url(#kyzyne-thread-fade)" />
-          </mask>
-        </defs>
-        <g mask="url(#kyzyne-thread-mask)">
+        <g>
           {threads.map((t, i) => (
             <path
               key={t.id}
